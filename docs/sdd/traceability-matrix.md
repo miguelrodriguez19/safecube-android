@@ -115,6 +115,14 @@ el ancho responsive queda explícitamente aplazado. Verificación detallada en e
 Core UI: 19 tests y compilación debug/release/lint PASS. Suite ampliada Android 11: 24/25 PASS;
 todos los checks de snackbar pasan (contraste, píxeles de icono/texto, timeout, acción y cierre).
 El único fallo es el selector `Password` del test existente de filtros, ajeno al snackbar.
+Refinamiento de contadores: solo se muestran grupos con valor positivo; todos a cero muestran
+`No changes` / `Sin cambios`. `VaultHomeSemanticsTest` cubre las ocho combinaciones en EN claro
+y ES oscuro, incluidos iconos/labels ausentes para ceros, sin alterar el resultado funcional.
+Verificación enfocada final: 9/9 tests Android 11 PASS (35s), incluidos todos los contadores,
+contraste, timeout accesible, ausencia de reanuncios y acciones/cierre del host compartido.
+`ciVerify`: 799 tests JVM PASS; mismos 29/57 fallos visuales que la evidencia anterior,
+sin casos adicionales ni cambios en PNG de referencia. M143 conserva sus pendientes manuales.
+Release, lint de app/Vault/core UI, `verifyKover` y geometría del logo completados aparte: PASS.
 
 ### Account entry SCDK-M141 — 2026-11-10
 

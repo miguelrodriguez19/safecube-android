@@ -49,20 +49,24 @@ internal fun VaultSyncSnackbar(
             horizontalArrangement = Arrangement.spacedBy(SafeCubeSpacing.Medium),
             verticalArrangement = Arrangement.spacedBy(SafeCubeSpacing.ExtraSmall),
         ) {
-            VaultSyncSnackbarCount(
-                icon = SafeCubeIcons.Upload,
-                iconDescription = stringResource(
-                    VaultR.string.vault_home_sync_uploaded_icon_description,
-                ),
-                label = visuals.uploadedLabel,
-            )
-            VaultSyncSnackbarCount(
-                icon = SafeCubeIcons.Download,
-                iconDescription = stringResource(
-                    VaultR.string.vault_home_sync_downloaded_icon_description,
-                ),
-                label = visuals.downloadedLabel,
-            )
+            visuals.uploadedLabel?.let { label ->
+                VaultSyncSnackbarCount(
+                    icon = SafeCubeIcons.Upload,
+                    iconDescription = stringResource(
+                        VaultR.string.vault_home_sync_uploaded_icon_description,
+                    ),
+                    label = label,
+                )
+            }
+            visuals.downloadedLabel?.let { label ->
+                VaultSyncSnackbarCount(
+                    icon = SafeCubeIcons.Download,
+                    iconDescription = stringResource(
+                        VaultR.string.vault_home_sync_downloaded_icon_description,
+                    ),
+                    label = label,
+                )
+            }
             visuals.conflictLabel?.let { label ->
                 VaultSyncSnackbarCount(
                     icon = SafeCubeIcons.SyncProblem,
@@ -72,6 +76,13 @@ internal fun VaultSyncSnackbar(
                     label = label,
                     contentColor = SafeCubeSnackbarDefaults.errorContentColor,
                 )
+            }
+            if (
+                visuals.uploadedLabel == null &&
+                visuals.downloadedLabel == null &&
+                visuals.conflictLabel == null
+            ) {
+                Text(text = visuals.message)
             }
         }
     }
@@ -177,5 +188,21 @@ private fun VaultSyncSnackbarConflictSpanishPreview() {
 private fun VaultSyncSnackbarPreview(visuals: VaultHomeSyncSnackbarVisuals) {
     SafeCubeTheme {
         VaultSyncSnackbar(visuals = visuals)
+    }
+}
+
+@Preview(name = "Sync snackbar · EN light · No changes", locale = "en", uiMode = Configuration.UI_MODE_NIGHT_NO)
+@Preview(name = "Snackbar de sync · ES oscuro · Sin cambios", locale = "es", uiMode = Configuration.UI_MODE_NIGHT_YES)
+@Composable
+private fun VaultSyncSnackbarNoChangesPreview() {
+    SafeCubeTheme {
+        VaultSyncSnackbar(
+            visuals = VaultHomeSyncSnackbarVisuals(
+                message = stringResource(VaultR.string.vault_home_sync_no_changes),
+                uploadedLabel = null,
+                downloadedLabel = null,
+                conflictLabel = null,
+            ),
+        )
     }
 }

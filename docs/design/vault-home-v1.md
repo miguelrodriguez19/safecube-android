@@ -54,6 +54,10 @@ dark red on the light snackbar and light red on the dark snackbar. Readable them
 colors are retained; otherwise the approved brand error tone for that inverse surface is used.
 Upload/download content retains the inverse foreground. This extraction preserves the existing
 width and FlowRow spacing; content-fit/responsive sizing is deferred.
+Only counters greater than zero are rendered, including their icon and accessible label. When
+upload, download and conflict counts are all zero, the snackbar shows only localized “No changes”
+/ “Sin cambios”. The result message likewise contains only the performed actions. The existing
+sync result, manual-intent guard and accessible duration are unchanged.
 
 Remote error/protocol and pending banners have an upper-right close action. Dismissal hides the
 current notice during that screen composition,

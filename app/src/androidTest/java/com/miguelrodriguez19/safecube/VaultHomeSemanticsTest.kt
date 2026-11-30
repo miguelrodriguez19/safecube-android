@@ -633,6 +633,83 @@ class VaultHomeSemanticsTest {
     }
 
     @Test
+    fun successSnackbarShowsOnlyPerformedActionsInEnglish() {
+        assertSnackbarPerformedActions(localeTag = "en", mode = AppearanceMode.Light)
+    }
+
+    @Test
+    fun successSnackbarShowsOnlyPerformedActionsInSpanishDarkTheme() {
+        assertSnackbarPerformedActions(localeTag = "es", mode = AppearanceMode.Dark)
+    }
+
+    private fun assertSnackbarPerformedActions(localeTag: String, mode: AppearanceMode) {
+        val state = mutableStateOf(vaultHomeVisualState(VaultHomeVisualScenario.Content))
+        val requests = mutableListOf<Unit>()
+        setVaultHomeContent(
+            uiState = state,
+            onSyncNow = {
+                requests += Unit
+                state.value = state.value.copy(isSyncing = true)
+            },
+            localeTag = localeTag,
+            mode = mode,
+        )
+        val configuration = Configuration(targetContext().resources.configuration).apply {
+            setLocale(Locale.forLanguageTag(localeTag))
+        }
+        val resources = targetContext().createConfigurationContext(configuration).resources
+        val results = listOf(
+            VaultSyncResult.Success(0, 0, 0),
+            VaultSyncResult.Success(2, 0, 0),
+            VaultSyncResult.Success(0, 2, 0),
+            VaultSyncResult.Success(0, 0, 2),
+            VaultSyncResult.Success(1, 2, 0),
+            VaultSyncResult.Success(1, 0, 2),
+            VaultSyncResult.Success(0, 1, 2),
+            VaultSyncResult.Success(1, 2, 3),
+        )
+        results.forEach { result ->
+            runManualSyncAndComplete(state, result, requests)
+            composeRule.onNodeWithTag(SYNC_RESULT_TAG).assertIsDisplayed()
+            val counters = listOf(
+                Triple(
+                    result.uploadedCount,
+                    CoreUiR.plurals.sync_uploaded_count,
+                    VaultR.string.vault_home_sync_uploaded_icon_description,
+                ),
+                Triple(
+                    result.downloadedCount,
+                    CoreUiR.plurals.sync_downloaded_count,
+                    VaultR.string.vault_home_sync_downloaded_icon_description,
+                ),
+                Triple(
+                    result.conflictCount,
+                    CoreUiR.plurals.sync_conflict_count,
+                    VaultR.string.vault_home_sync_conflict_icon_description,
+                ),
+            )
+            counters.forEach { (count, plural, iconDescription) ->
+                val icon = composeRule.onNodeWithContentDescription(resources.getString(iconDescription))
+                val label = composeRule.onNodeWithText(resources.getQuantityString(plural, count, count))
+                if (count > 0) {
+                    icon.assertIsDisplayed()
+                    label.assertIsDisplayed()
+                } else {
+                    icon.assertDoesNotExist()
+                    label.assertDoesNotExist()
+                }
+            }
+            val noChanges = composeRule.onNodeWithText(resources.getString(VaultR.string.vault_home_sync_no_changes))
+            if (result.uploadedCount == 0 && result.downloadedCount == 0 && result.conflictCount == 0) {
+                noChanges.assertIsDisplayed()
+            } else {
+                noChanges.assertDoesNotExist()
+            }
+        }
+        assertEquals(results.size, requests.size)
+    }
+
+    @Test
     fun successSnackbarConflictIconAndLabelUseReadableErrorColorInLightTheme() {
         assertSnackbarConflictColors(AppearanceMode.Light)
     }
@@ -751,6 +828,7 @@ class VaultHomeSemanticsTest {
         onSyncNow: () -> Unit = {},
         initialCreateSheetVisible: Boolean = false,
         localeTag: String = "en",
+        mode: AppearanceMode = AppearanceMode.Light,
         fontScale: Float = 1f,
         mediumWindowWidth: Dp? = null,
         mediumWindowHeight: Dp? = null,
@@ -759,7 +837,7 @@ class VaultHomeSemanticsTest {
     ) {
         composeRule.setContent {
             VaultHomeVisualTheme(
-                mode = AppearanceMode.Light,
+                mode = mode,
                 localeTag = localeTag,
                 fontScale = fontScale,
                 windowWidthDp = mediumWindowWidth?.value?.toInt(),

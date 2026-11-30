@@ -14,8 +14,7 @@
     <string name="vault_home_sync_pending_description">Local changes are waiting to sync.</string>
     <string name="vault_home_draft_sync_failure">This local change could not be synced.</string>
     <string name="vault_home_item_state_with_status">%1$s · %2$s</string>
-    <string name="vault_home_sync_complete_counts">Synced just now: %1$s, %2$s.</string>
-    <string name="vault_home_sync_result_counts">Sync completed: %1$s, %2$s, %3$s. Some local changes still need attention.</string>
+    <string name="vault_home_sync_no_changes">Sync: no changes</string>
     <string name="vault_home_sync_uploaded_icon_description">Uploaded</string>
     <string name="vault_home_sync_downloaded_icon_description">Downloaded</string>
     <string name="vault_home_sync_conflict_icon_description">Conflicts</string>
