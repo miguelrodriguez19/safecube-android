@@ -39,6 +39,8 @@ class MainActivity : FragmentActivity() {
         splashScreen.setKeepOnScreenCondition(::shouldKeepSplashOnScreen)
 
         window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
+        // Compose owns both palettes; automatic recoloring can break inverse snackbar contrast.
+        window.decorView.isForceDarkAllowed = false
         enableEdgeToEdge()
         setAppContent()
     }

@@ -165,14 +165,14 @@
     <string name="draft_last_sync_error_with_reason">Último error de sincronización del borrador: %1$s</string>
 
     <plurals name="sync_uploaded_count">
-        <item quantity="one">%1$d elemento subido</item>
-        <item quantity="many">%1$d elementos subidos</item>
-        <item quantity="other">%1$d elementos subidos</item>
+        <item quantity="one">%1$d subido</item>
+        <item quantity="many">%1$d subidos</item>
+        <item quantity="other">%1$d subidos</item>
     </plurals>
     <plurals name="sync_downloaded_count">
-        <item quantity="one">%1$d elemento descargado</item>
-        <item quantity="many">%1$d elementos descargados</item>
-        <item quantity="other">%1$d elementos descargados</item>
+        <item quantity="one">%1$d descargado</item>
+        <item quantity="many">%1$d descargados</item>
+        <item quantity="other">%1$d descargados</item>
     </plurals>
     <plurals name="sync_conflict_count">
         <item quantity="one">%1$d conflicto</item>

@@ -1,5 +1,6 @@
 package com.miguelrodriguez19.safecube
 
+import android.content.res.Configuration
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.State
@@ -9,7 +10,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.AccessibilityManager
 import androidx.compose.ui.platform.LocalAccessibilityManager
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.text.TextLayoutResult
@@ -22,6 +26,7 @@ import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertWidthIsAtLeast
+import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.isHeading
@@ -529,7 +534,7 @@ class VaultHomeSemanticsTest {
 
         composeRule.setContent {
             VaultHomeVisualTheme(mode = AppearanceMode.Dark) {
-                expectedContentColor = SafeCubeDarkColorScheme.onSurface
+                expectedContentColor = SafeCubeDarkColorScheme.inverseOnSurface
                 ResilienceVaultHomeContent(
                     uiState = state.value,
                     onCreatePassword = {},
@@ -538,7 +543,10 @@ class VaultHomeSemanticsTest {
                     onEditNote = {},
                     onVault = {},
                     onSettings = {},
-                    onSyncNow = { syncRequests += Unit },
+                    onSyncNow = {
+                        syncRequests += Unit
+                        state.value = state.value.copy(isSyncing = true)
+                    },
                     modifier = Modifier,
                 )
             }
@@ -556,25 +564,70 @@ class VaultHomeSemanticsTest {
             2,
             2,
         )
-        val conflicts = targetContext().resources.getQuantityString(
-            CoreUiR.plurals.sync_conflict_count,
-            0,
-            0,
-        )
-        val message = targetContext().getString(
-            VaultR.string.vault_home_sync_complete_counts,
-            uploaded,
-            downloaded,
-            conflicts,
-        )
+        composeRule.onNodeWithContentDescription(
+            targetContext().getString(VaultR.string.vault_home_sync_uploaded_icon_description),
+        ).assertIsDisplayed()
+        composeRule.onNodeWithContentDescription(
+            targetContext().getString(VaultR.string.vault_home_sync_downloaded_icon_description),
+        ).assertIsDisplayed()
+        composeRule.onNodeWithContentDescription(
+            targetContext().getString(VaultR.string.vault_home_sync_conflict_icon_description),
+        ).assertDoesNotExist()
 
-        composeRule.onNodeWithText(message).performSemanticsAction(
+        composeRule.onNodeWithText(uploaded).performSemanticsAction(
+            SemanticsActions.GetTextLayoutResult,
+        ) { action -> action(layouts) }
+        composeRule.onNodeWithText(downloaded).performSemanticsAction(
             SemanticsActions.GetTextLayoutResult,
         ) { action -> action(layouts) }
         assertTrue("Snackbar text must expose its rendered layout", layouts.isNotEmpty())
         layouts.forEach { layout ->
             assertEquals(expectedContentColor, layout.layoutInput.style.color)
         }
+    }
+
+    @Test
+    fun successSnackbarUsesLightBackgroundAndDarkTextWhenFollowingSystemDarkMode() {
+        val success = VaultSyncResult.Success(1, 2, 0)
+        val state = mutableStateOf(vaultHomeVisualState(VaultHomeVisualScenario.Content))
+        val requests = mutableListOf<Unit>()
+        val layouts = mutableListOf<TextLayoutResult>()
+        composeRule.setContent {
+            val configuration = Configuration(LocalConfiguration.current).apply {
+                uiMode = (uiMode and Configuration.UI_MODE_NIGHT_MASK.inv()) or Configuration.UI_MODE_NIGHT_YES
+            }
+            CompositionLocalProvider(LocalConfiguration provides configuration) {
+                VaultHomeVisualTheme(mode = AppearanceMode.System) {
+                    ResilienceVaultHomeContent(
+                        uiState = state.value,
+                        onCreatePassword = {}, onCreateNote = {},
+                        onEditPassword = {}, onEditNote = {},
+                        onVault = {}, onSettings = {},
+                        onSyncNow = {
+                            requests += Unit
+                            state.value = state.value.copy(isSyncing = true)
+                        },
+                    )
+                }
+            }
+        }
+        runManualSyncAndComplete(state, success, requests)
+
+        val uploaded = targetContext().resources.getQuantityString(CoreUiR.plurals.sync_uploaded_count, 1, 1)
+        composeRule.onNodeWithText(uploaded).performSemanticsAction(SemanticsActions.GetTextLayoutResult) {
+            action -> action(layouts)
+        }
+        val scheme = SafeCubeDarkColorScheme
+        assertTrue(layouts.isNotEmpty())
+        layouts.forEach { assertEquals(scheme.inverseOnSurface, it.layoutInput.style.color) }
+        val contrast = (scheme.inverseSurface.luminance() + 0.05f) /
+            (scheme.inverseOnSurface.luminance() + 0.05f)
+        assertTrue("The inverse snackbar pair must retain AA text contrast", contrast >= 4.5f)
+
+        val image = composeRule.onNodeWithTag(SYNC_RESULT_TAG).captureToImage()
+        val pixels = IntArray(image.width * image.height).also { image.readPixels(it) }
+        assertTrue("Snackbar must render its light inverse surface", pixels.contains(scheme.inverseSurface.toArgb()))
+        assertTrue("Snackbar content must render dark foreground pixels", pixels.contains(scheme.inverseOnSurface.toArgb()))
     }
 
     @Test

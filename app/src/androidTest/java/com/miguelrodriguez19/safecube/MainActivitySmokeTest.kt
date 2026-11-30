@@ -1,6 +1,8 @@
 package com.miguelrodriguez19.safecube
 
 import android.view.WindowManager
+import android.content.res.Configuration
+import android.view.ContextThemeWrapper
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertHasClickAction
 import androidx.compose.ui.test.assertIsDisplayed
@@ -17,6 +19,7 @@ import androidx.test.platform.app.InstrumentationRegistry
 import com.miguelrodriguez19.safecube.app.entrypoint.MainActivity
 import com.miguelrodriguez19.safecube.feature.auth.presentation.AuthTestTags
 import org.junit.Assert.assertTrue
+import org.junit.Assert.assertFalse
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.RuleChain
@@ -91,6 +94,33 @@ class MainActivitySmokeTest {
         composeRule.onNodeWithTag(AuthTestTags.SIGNUP_SCREEN).assertIsDisplayed()
         composeRule.onNodeWithTag(AuthTestTags.SIGNUP_LOGIN_ACTION).performScrollTo().performClick()
         composeRule.onNodeWithTag(AuthTestTags.LOGIN_SCREEN).assertIsDisplayed()
+    }
+
+    @Test
+    fun composeWindowDisablesAutomaticForceDarkRecoloring() {
+        composeRule.activityRule.scenario.onActivity { activity ->
+            assertFalse(activity.window.decorView.isForceDarkAllowed)
+        }
+    }
+
+    @Test
+    fun nativeThemesDisableForceDarkInBothSystemModes() {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        listOf(Configuration.UI_MODE_NIGHT_NO, Configuration.UI_MODE_NIGHT_YES).forEach { nightMode ->
+            val configuration = Configuration(context.resources.configuration).apply {
+                uiMode = (uiMode and Configuration.UI_MODE_NIGHT_MASK.inv()) or nightMode
+            }
+            val configuredContext = context.createConfigurationContext(configuration)
+            listOf(R.style.Theme_SafeCube, R.style.Theme_SafeCube_Starting).forEach { style ->
+                val theme = ContextThemeWrapper(configuredContext, style)
+                val attributes = theme.obtainStyledAttributes(intArrayOf(android.R.attr.forceDarkAllowed))
+                try {
+                    assertFalse(attributes.getBoolean(0, true))
+                } finally {
+                    attributes.recycle()
+                }
+            }
+        }
     }
 
     @Test

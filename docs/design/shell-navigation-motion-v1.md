@@ -24,6 +24,12 @@ Product destinations remain exactly Bóveda and Ajustes.
 The app applies its root surface and system-bar icon brightness only after appearance resolves.
 Brightness follows the resolved theme surface, including explicit light/dark and dynamic color.
 The native splash stays installed during appearance loading; `FLAG_SECURE` is retained.
+The native starting/content themes explicitly opt out of Android Force Dark in both resource
+configurations, and MainActivity disables it on the decor-view subtree before drawing Compose.
+SafeCube already supplies both palettes, including inverse surfaces such as snackbars; automatic
+recoloring must not reinterpret that foreground/background pair. This does not disable System
+appearance selection or replace the brand palettes. See
+[Android Force Dark](https://developer.android.com/develop/ui/views/theming/darktheme#force_dark).
 The Compose session gate uses the existing static brand mark and localized accessible progress,
 without navigation controls or an artificial minimum display time.
 

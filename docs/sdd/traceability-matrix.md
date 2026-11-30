@@ -95,6 +95,21 @@ fin de vuelta sin bloquear input, escala cero y navegación compacta. Se inspecc
 PNG afectados (15 Home + 7 navegación/shell); las otras 35 referencias conservan su SHA-256.
 Las dos regresiones de sync inicial fallaron antes de corregir la guarda y pasan después.
 
+Seguimiento de contraste (2026-11-30, `FR-UI-002`, `NFR-UI-003`): los temas nativos claro/oscuro,
+incluido splash, y la ventana de MainActivity excluyen Force Dark. Compose mantiene el modo Auto
+y la pareja inversa del snackbar (fondo claro, contenido oscuro en modo oscuro). Cinco pruebas
+instrumentadas PASS en Android 11/API 30: estilos nativos, ventana, contraste oscuro explícito,
+Auto con sistema oscuro y no reanuncio del resultado. El test de Auto verifica color resuelto,
+píxeles y contraste AA. La confirmación específica de MIUI en el Redmi sigue pendiente; la
+hipótesis de recoloreado del fabricante no se declara causa reproducida en AOSP.
+`ciVerify` del seguimiento: 797 tests JVM PASS, pero 29/57 goldens fallan. La comparación usando
+los estilos nativos originales conserva exactamente los mismos 29 casos fallidos; se restauró
+la corrección y no se regeneraron referencias ajenas al arreglo del snackbar.
+Los builds finales debug/release, lint de app, tests de core UI y `koverVerify` pasan con la
+corrección restaurada. La comprobación visual específica de MIUI sigue pendiente.
+El contenido del snackbar de éxito ocupa el ancho disponible y centra cada línea del FlowRow,
+conservando el salto de línea y los colores inversos.
+
 ### Account entry SCDK-M141 — 2026-11-10
 
 Contrato de composición: [auth entry v1](../design/auth-entry-v1.md). Evidencia y estado real por

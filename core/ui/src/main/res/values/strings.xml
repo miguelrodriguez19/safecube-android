@@ -166,12 +166,12 @@
     <string name="draft_last_sync_error_with_reason">Last draft sync error: %1$s</string>
 
     <plurals name="sync_uploaded_count">
-        <item quantity="one">%1$d item uploaded</item>
-        <item quantity="other">%1$d items uploaded</item>
+        <item quantity="one">%1$d uploaded</item>
+        <item quantity="other">%1$d uploaded</item>
     </plurals>
     <plurals name="sync_downloaded_count">
-        <item quantity="one">%1$d item downloaded</item>
-        <item quantity="other">%1$d items downloaded</item>
+        <item quantity="one">%1$d downloaded</item>
+        <item quantity="other">%1$d downloaded</item>
     </plurals>
     <plurals name="sync_conflict_count">
         <item quantity="one">%1$d conflict</item>

@@ -1,7 +1,8 @@
 package com.miguelrodriguez19.safecube.feature.vault.presentation.home.ui
 
-import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarDuration
+import androidx.compose.material3.SnackbarVisuals
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -38,6 +39,17 @@ internal data class VaultHomeSyncFeedback(
     val dismissBanner: () -> Unit,
 )
 
+internal data class VaultHomeSyncSnackbarVisuals(
+    override val message: String,
+    val uploadedLabel: String,
+    val downloadedLabel: String,
+    val conflictLabel: String?,
+) : SnackbarVisuals {
+    override val actionLabel: String? = null
+    override val withDismissAction: Boolean = false
+    override val duration: SnackbarDuration = SnackbarDuration.Short
+}
+
 private data class PendingDraftIdentity(
     val itemId: UUID,
     val type: SecureItemDraftType?,
@@ -60,8 +72,8 @@ internal fun rememberVaultHomeSyncFeedback(
     val snackbarHostState = remember { SnackbarHostState() }
     val coroutineScope = rememberCoroutineScope()
     val latestIsSyncing by rememberUpdatedState(uiState.isSyncing)
-    val manualSuccessMessage = (uiState.lastSyncResult as? VaultSyncResult.Success)
-        ?.toManualSnackbarMessage(isDirty = uiState.isDirty)
+    val manualSuccessVisuals = (uiState.lastSyncResult as? VaultSyncResult.Success)
+        ?.toManualSnackbarVisuals()
     val error = uiState.syncErrorCategory
         ?: uiState.lastSyncError?.toUiCategory()
         ?: (uiState.lastSyncResult as? VaultSyncResult.Error)?.reason?.toUiCategory()
@@ -100,11 +112,8 @@ internal fun rememberVaultHomeSyncFeedback(
             }
         } else if (manualSyncWasObserved) {
             manualSyncWasObserved = false
-            manualSuccessMessage?.let { message ->
-                snackbarHostState.showSnackbar(
-                    message = message,
-                    duration = SnackbarDuration.Short,
-                )
+            manualSuccessVisuals?.let { visuals ->
+                snackbarHostState.showSnackbar(visuals)
             }
         }
     }
@@ -133,7 +142,7 @@ internal fun rememberVaultHomeSyncFeedback(
 }
 
 @Composable
-private fun VaultSyncResult.Success.toManualSnackbarMessage(isDirty: Boolean): String {
+private fun VaultSyncResult.Success.toManualSnackbarVisuals(): VaultHomeSyncSnackbarVisuals {
     val uploadedLabel = pluralStringResource(
         UiR.plurals.sync_uploaded_count,
         uploadedCount,
@@ -144,15 +153,27 @@ private fun VaultSyncResult.Success.toManualSnackbarMessage(isDirty: Boolean): S
         downloadedCount,
         downloadedCount,
     )
-    val conflictLabel = pluralStringResource(
-        UiR.plurals.sync_conflict_count,
-        conflictCount,
-        conflictCount,
-    )
-    val resultResource = if (isDirty || conflictCount > 0) {
-        VaultR.string.vault_home_sync_result_counts
-    } else {
-        VaultR.string.vault_home_sync_complete_counts
+    val conflictLabel = conflictCount.takeIf { it > 0 }?.let {
+        pluralStringResource(UiR.plurals.sync_conflict_count, it, it)
     }
-    return stringResource(resultResource, uploadedLabel, downloadedLabel, conflictLabel)
+    val message = if (conflictLabel == null) {
+        stringResource(
+            VaultR.string.vault_home_sync_complete_counts,
+            uploadedLabel,
+            downloadedLabel,
+        )
+    } else {
+        stringResource(
+            VaultR.string.vault_home_sync_result_counts,
+            uploadedLabel,
+            downloadedLabel,
+            conflictLabel,
+        )
+    }
+    return VaultHomeSyncSnackbarVisuals(
+        message = message,
+        uploadedLabel = uploadedLabel,
+        downloadedLabel = downloadedLabel,
+        conflictLabel = conflictLabel,
+    )
 }

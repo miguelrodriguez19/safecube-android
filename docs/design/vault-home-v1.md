@@ -39,9 +39,17 @@ Syncing hides remote banners; remote failures precede pending feedback. Idle has
 Only a retryable error changes the top action to retry. There is no duplicate banner retry.
 Manual sync guards and terminal-operation policy are preserved.
 
-Successful user-requested sync uses transient accessible snackbar feedback, not a persistent
-success header or replay of historical results. Remote error/protocol and pending banners have
-an upper-right close action. Dismissal hides the current notice during that screen composition,
+Successful user-requested sync uses transient accessible snackbar feedback, without a persistent
+success header or replay of historical results. Its inverse surface and inverse foreground are
+paired: light background with
+dark text/icons under the dark palette, and the reverse under the light palette. The native
+window opts out of automatic Force Dark so platform rendering does not reinterpret these colors.
+The Android 11/System-dark regression checks resolved text color and rendered foreground/background
+pixels; a vendor-specific MIUI report still requires a real-device confirmation.
+Sync counters occupy the available snackbar content width and are centered on each wrapped line.
+
+Remote error/protocol and pending banners have an upper-right close action. Dismissal hides the
+current notice during that screen composition,
 without clearing errors or drafts; another sync cycle or relevant condition change permits a
 new notice. Closing returns focus to Sync. Local-read failures remain distinct persistent
 explanations. Sync feedback does not rely on Toast.

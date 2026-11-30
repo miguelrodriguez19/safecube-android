@@ -5,6 +5,8 @@ import androidx.compose.material.icons.rounded.CloudOff
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Description
 import androidx.compose.material.icons.rounded.Edit
+import androidx.compose.material.icons.rounded.ArrowDownward
+import androidx.compose.material.icons.rounded.ArrowUpward
 import androidx.compose.material.icons.rounded.FilterList
 import androidx.compose.material.icons.rounded.Key
 import androidx.compose.material.icons.rounded.SyncProblem
@@ -29,6 +31,8 @@ object SafeCubeIcons {
     val Settings: ImageVector = Icons.Rounded.Settings
     val Search: ImageVector = Icons.Rounded.Search
     val Filter: ImageVector = Icons.Rounded.FilterList
+    val Upload: ImageVector = Icons.Rounded.ArrowUpward
+    val Download: ImageVector = Icons.Rounded.ArrowDownward
     val Back: ImageVector = Icons.AutoMirrored.Rounded.ArrowBack
     val Sync: ImageVector = Icons.Rounded.Sync
 }
