@@ -1,5 +1,10 @@
 package com.miguelrodriguez19.safecube.core.ui.component
 
+import android.content.res.Configuration
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -11,8 +16,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
 import com.miguelrodriguez19.safecube.core.ui.R
 import com.miguelrodriguez19.safecube.core.ui.theme.SafeCubeSpacing
+import com.miguelrodriguez19.safecube.core.ui.theme.SafeCubeTheme
 
 @Composable
 fun SafeCubeTextField(
@@ -50,4 +58,39 @@ fun SafeCubeTextField(
         singleLine = true,
         interactionSource = interactionSource,
     )
+}
+
+@Preview(
+    name = "Text fields · EN light",
+    locale = "en",
+    uiMode = Configuration.UI_MODE_NIGHT_NO,
+)
+@Preview(
+    name = "Text fields · ES dark",
+    locale = "es",
+    uiMode = Configuration.UI_MODE_NIGHT_YES,
+)
+@Composable
+private fun SafeCubeTextFieldPreview() {
+    SafeCubeTheme {
+        Column(
+            modifier = Modifier.padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(SafeCubeSpacing.Medium),
+        ) {
+            SafeCubeTextField(
+                value = "mail.example.test",
+                onValueChange = {},
+                label = "Email",
+                modifier = Modifier.fillMaxWidth(),
+            )
+            SafeCubeTextField(
+                value = "",
+                onValueChange = {},
+                label = "Email",
+                isError = true,
+                supportingText = "Enter a valid email address",
+                modifier = Modifier.fillMaxWidth(),
+            )
+        }
+    }
 }
