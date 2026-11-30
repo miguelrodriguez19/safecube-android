@@ -1,13 +1,18 @@
 package com.miguelrodriguez19.safecube.core.ui.component
 
+import android.content.res.Configuration
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.CloudOff
@@ -33,12 +38,15 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
 import com.miguelrodriguez19.safecube.core.ui.R
 import com.miguelrodriguez19.safecube.core.ui.theme.SafeCubeElevation
 import com.miguelrodriguez19.safecube.core.ui.theme.SafeCubeIconSize
+import com.miguelrodriguez19.safecube.core.ui.theme.SafeCubeIcons
 import com.miguelrodriguez19.safecube.core.ui.theme.SafeCubeShape
 import com.miguelrodriguez19.safecube.core.ui.theme.SafeCubeSpacing
-import com.miguelrodriguez19.safecube.core.ui.theme.SafeCubeIcons
+import com.miguelrodriguez19.safecube.core.ui.theme.SafeCubeTheme
 
 enum class SafeCubeBannerVariant {
     Info,
@@ -95,7 +103,7 @@ fun SafeCubeBanner(
             verticalArrangement = Arrangement.spacedBy(SafeCubeSpacing.Small),
         ) {
             Row(
-                verticalAlignment = Alignment.Top,
+                verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(SafeCubeSpacing.Medium),
             ) {
                 Icon(
@@ -103,27 +111,29 @@ fun SafeCubeBanner(
                     contentDescription = null,
                     modifier = Modifier.size(SafeCubeIconSize.Default),
                 )
-                Column(
+                Text(
+                    text = stateLabel,
                     modifier = Modifier.weight(1f),
-                    verticalArrangement = Arrangement.spacedBy(SafeCubeSpacing.ExtraSmall),
-                ) {
-                    Text(
-                        text = stateLabel,
-                        style = MaterialTheme.typography.labelLarge,
-                    )
-                    Text(
-                        text = message,
-                        style = MaterialTheme.typography.bodyMedium,
-                    )
-                }
+                    style = MaterialTheme.typography.labelLarge,
+                )
                 if (onDismiss != null) {
                     SafeCubeIconButton(
-                        modifier = Modifier.align(Alignment.Top),
                         imageVector = SafeCubeIcons.Close,
                         contentDescription = dismissLabel,
                         onClick = onDismiss,
                     )
                 }
+            }
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(SafeCubeSpacing.Medium),
+            ) {
+                Spacer(
+                    modifier = Modifier.width(SafeCubeIconSize.Default + SafeCubeSpacing.Medium),
+                )
+                Text(
+                    text = message,
+                    style = MaterialTheme.typography.bodyMedium,
+                )
             }
             if (actionLabel != null && onAction != null) {
                 SafeCubeButton(
@@ -447,6 +457,236 @@ private fun SafeCubeBannerVariant.palette(): SafeCubeFeedbackPalette {
         SafeCubeBannerVariant.Success -> SafeCubeFeedbackPalette(
             container = colors.secondaryContainer,
             content = colors.onSecondaryContainer,
+        )
+    }
+}
+
+@Preview(
+    name = "Banner · Info · EN light",
+    locale = "en",
+    uiMode = Configuration.UI_MODE_NIGHT_NO,
+)
+@Preview(
+    name = "Banner · Info · ES dark",
+    locale = "es",
+    uiMode = Configuration.UI_MODE_NIGHT_YES,
+)
+@Composable
+private fun SafeCubeBannerInfoPreview() = SafeCubeBannerCasePreview(SafeCubeBannerVariant.Info)
+
+@Preview(name = "Banner · Warning · EN light", locale = "en", uiMode = Configuration.UI_MODE_NIGHT_NO)
+@Preview(name = "Banner · Warning · ES dark", locale = "es", uiMode = Configuration.UI_MODE_NIGHT_YES)
+@Composable
+private fun SafeCubeBannerWarningPreview() = SafeCubeBannerCasePreview(SafeCubeBannerVariant.Warning)
+
+@Preview(name = "Banner · Error · EN light", locale = "en", uiMode = Configuration.UI_MODE_NIGHT_NO)
+@Preview(name = "Banner · Error · ES dark", locale = "es", uiMode = Configuration.UI_MODE_NIGHT_YES)
+@Composable
+private fun SafeCubeBannerErrorPreview() = SafeCubeBannerCasePreview(SafeCubeBannerVariant.Error)
+
+@Preview(name = "Banner · Offline · EN light", locale = "en", uiMode = Configuration.UI_MODE_NIGHT_NO)
+@Preview(name = "Banner · Offline · ES dark", locale = "es", uiMode = Configuration.UI_MODE_NIGHT_YES)
+@Composable
+private fun SafeCubeBannerOfflinePreview() = SafeCubeBannerCasePreview(SafeCubeBannerVariant.Offline)
+
+@Preview(name = "Banner · Draft · EN light", locale = "en", uiMode = Configuration.UI_MODE_NIGHT_NO)
+@Preview(name = "Banner · Draft · ES dark", locale = "es", uiMode = Configuration.UI_MODE_NIGHT_YES)
+@Composable
+private fun SafeCubeBannerDraftPreview() = SafeCubeBannerCasePreview(SafeCubeBannerVariant.Draft)
+
+@Preview(name = "Banner · Conflict · EN light", locale = "en", uiMode = Configuration.UI_MODE_NIGHT_NO)
+@Preview(name = "Banner · Conflict · ES dark", locale = "es", uiMode = Configuration.UI_MODE_NIGHT_YES)
+@Composable
+private fun SafeCubeBannerConflictPreview() = SafeCubeBannerCasePreview(SafeCubeBannerVariant.Conflict)
+
+@Preview(name = "Banner · Success · EN light", locale = "en", uiMode = Configuration.UI_MODE_NIGHT_NO)
+@Preview(name = "Banner · Success · ES dark", locale = "es", uiMode = Configuration.UI_MODE_NIGHT_YES)
+@Composable
+private fun SafeCubeBannerSuccessPreview() = SafeCubeBannerCasePreview(SafeCubeBannerVariant.Success)
+
+@Composable
+private fun SafeCubeBannerCasePreview(variant: SafeCubeBannerVariant) {
+    SafeCubeTheme {
+        SafeCubeBanner(
+            message = "Local changes need your attention. Review the latest status.",
+            variant = variant,
+            actionLabel = "Review",
+            onAction = {},
+            onDismiss = {},
+        )
+    }
+}
+
+@Preview(name = "Progress · EN light", locale = "en", uiMode = Configuration.UI_MODE_NIGHT_NO)
+@Preview(name = "Progress · ES dark", locale = "es", uiMode = Configuration.UI_MODE_NIGHT_YES)
+@Composable
+private fun SafeCubeProgressCasesPreview() {
+    SafeCubeTheme {
+        Column(
+            modifier = Modifier.padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(SafeCubeSpacing.Large),
+        ) {
+            SafeCubeProgress(message = "Syncing your vault")
+            SafeCubeProgress(message = "Sync progress", progress = 0.65f)
+        }
+    }
+}
+
+@Preview(name = "Empty states · EN light", locale = "en", uiMode = Configuration.UI_MODE_NIGHT_NO)
+@Preview(name = "Empty states · ES dark", locale = "es", uiMode = Configuration.UI_MODE_NIGHT_YES)
+@Composable
+private fun SafeCubeEmptyStateCasesPreview() {
+    SafeCubeTheme {
+        Column(
+            modifier = Modifier.padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(SafeCubeSpacing.Large),
+        ) {
+            SafeCubeEmptyState(
+                title = "No saved items",
+                message = "Create an item to keep it available in your vault.",
+            )
+            SafeCubeEmptyState(
+                title = "No saved items",
+                message = "Create an item to keep it available in your vault.",
+                actionLabel = "Create item",
+                onAction = {},
+            )
+        }
+    }
+}
+
+@Preview(
+    name = "Error recovery · EN light",
+    locale = "en",
+    uiMode = Configuration.UI_MODE_NIGHT_NO,
+)
+@Preview(
+    name = "Error recovery · ES dark",
+    locale = "es",
+    uiMode = Configuration.UI_MODE_NIGHT_YES,
+)
+@Composable
+private fun SafeCubeErrorRecoveryCasesPreview() {
+    SafeCubeTheme {
+        Column(
+            modifier = Modifier
+                .padding(16.dp)
+                .verticalScroll(rememberScrollState()),
+            verticalArrangement = Arrangement.spacedBy(SafeCubeSpacing.Medium),
+        ) {
+            SafeCubeRetryableError(
+                title = "Sync interrupted",
+                message = "Check your connection and try again.",
+                onRetry = {},
+            )
+            SafeCubeRetryableError(
+                title = "Sync interrupted",
+                message = "Check your connection and try again.",
+                onRetry = {},
+                retrying = true,
+            )
+            SafeCubeTerminalError(
+                title = "Vault unavailable",
+                message = "This issue cannot be retried right now.",
+            )
+            SafeCubeTerminalError(
+                title = "Vault unavailable",
+                message = "Review your account settings to continue.",
+                actionLabel = "Open settings",
+                onAction = {},
+            )
+        }
+    }
+}
+
+@Preview(
+    name = "Confirmation · EN light",
+    locale = "en",
+    uiMode = Configuration.UI_MODE_NIGHT_NO,
+)
+@Preview(
+    name = "Confirmation · ES dark",
+    locale = "es",
+    uiMode = Configuration.UI_MODE_NIGHT_YES,
+)
+@Composable
+private fun SafeCubeConfirmationNormalPreview() {
+    SafeCubeTheme {
+        SafeCubeConfirmationDialog(
+            title = "Delete item?",
+            message = "This action cannot be undone.",
+            confirmLabel = "Delete",
+            onConfirm = {},
+            onDismiss = {},
+        )
+    }
+}
+
+@Preview(
+    name = "Confirmation destructive · EN light",
+    locale = "en",
+    uiMode = Configuration.UI_MODE_NIGHT_NO,
+)
+@Preview(
+    name = "Confirmation destructive · ES dark",
+    locale = "es",
+    uiMode = Configuration.UI_MODE_NIGHT_YES,
+)
+@Composable
+private fun SafeCubeConfirmationDestructivePreview() {
+    SafeCubeTheme {
+        SafeCubeConfirmationDialog(
+            title = "Delete item?",
+            message = "This action cannot be undone.",
+            confirmLabel = "Delete",
+            onConfirm = {},
+            onDismiss = {},
+            destructive = true,
+        )
+    }
+}
+
+@Preview(
+    name = "Confirmation loading · EN light",
+    locale = "en",
+    uiMode = Configuration.UI_MODE_NIGHT_NO,
+)
+@Preview(
+    name = "Confirmation loading · ES dark",
+    locale = "es",
+    uiMode = Configuration.UI_MODE_NIGHT_YES,
+)
+@Composable
+private fun SafeCubeConfirmationLoadingPreview() {
+    SafeCubeTheme {
+        SafeCubeConfirmationDialog(
+            title = "Deleting item",
+            message = "Please wait.",
+            confirmLabel = "Delete",
+            onConfirm = {},
+            onDismiss = {},
+            destructive = true,
+            loading = true,
+        )
+    }
+}
+
+@Preview(
+    name = "Banner without actions · EN light",
+    locale = "en",
+    uiMode = Configuration.UI_MODE_NIGHT_NO,
+)
+@Preview(
+    name = "Banner without actions · ES dark",
+    locale = "es",
+    uiMode = Configuration.UI_MODE_NIGHT_YES,
+)
+@Composable
+private fun SafeCubeBannerWithoutActionsPreview() {
+    SafeCubeTheme {
+        SafeCubeBanner(
+            message = "Your vault is available on this device.",
+            variant = SafeCubeBannerVariant.Info,
         )
     }
 }
