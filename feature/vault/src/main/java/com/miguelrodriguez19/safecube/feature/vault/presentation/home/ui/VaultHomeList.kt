@@ -3,16 +3,25 @@ package com.miguelrodriguez19.safecube.feature.vault.presentation.home.ui
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.background
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -24,8 +33,10 @@ import androidx.compose.ui.unit.dp
 import com.miguelrodriguez19.safecube.core.ui.component.SafeCubeBanner
 import com.miguelrodriguez19.safecube.core.ui.component.SafeCubeBannerVariant
 import com.miguelrodriguez19.safecube.core.ui.component.SafeCubeEmptyState
+import com.miguelrodriguez19.safecube.core.ui.component.SafeCubeIconButton
 import com.miguelrodriguez19.safecube.core.ui.component.SafeCubeProgress
-import com.miguelrodriguez19.safecube.core.ui.component.SafeCubeTextField
+import com.miguelrodriguez19.safecube.core.ui.component.SafeCubeSearchBar
+import com.miguelrodriguez19.safecube.core.ui.theme.SafeCubeIcons
 import com.miguelrodriguez19.safecube.core.ui.theme.SafeCubeSpacing
 import com.miguelrodriguez19.safecube.core.vault.domain.model.secureitem.SecureItemType
 import com.miguelrodriguez19.safecube.feature.vault.presentation.home.state.VaultHomeContentState
@@ -47,16 +58,14 @@ internal fun VaultHomeList(
     modifier: Modifier = Modifier,
 ) {
     var searchQuery by rememberSaveable { mutableStateOf("") }
+    var filterMenuExpanded by remember { mutableStateOf(false) }
+    var selectedTypeFilter by remember { mutableStateOf<SecureItemType?>(null) }
     val normalizedQuery = searchQuery.trim()
     val passwordLabel = stringResource(UiR.string.vault_item_type_password)
     val noteLabel = stringResource(UiR.string.vault_item_type_note)
     val filteredItems = uiState.items.filter { item ->
-        normalizedQuery.isBlank() ||
-            item.displayHint.contains(normalizedQuery, ignoreCase = true) ||
-            when (item.itemType) {
-                SecureItemType.PASSWORD -> passwordLabel.contains(normalizedQuery, ignoreCase = true)
-                SecureItemType.NOTE -> noteLabel.contains(normalizedQuery, ignoreCase = true)
-            }
+        (selectedTypeFilter == null || item.itemType == selectedTypeFilter) &&
+            (normalizedQuery.isBlank() || item.displayHint.contains(normalizedQuery, ignoreCase = true))
     }
 
     Box(modifier = modifier.fillMaxSize()) {
@@ -86,15 +95,74 @@ internal fun VaultHomeList(
             }
             if (uiState.items.isNotEmpty()) {
                 item(key = "search") {
-                    SafeCubeTextField(
-                        value = searchQuery,
-                        onValueChange = { searchQuery = it },
-                        label = stringResource(VaultR.string.vault_home_search_label),
-                        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .testTag(VaultHomeTestTags.SEARCH),
-                    )
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(SafeCubeSpacing.Small),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        SafeCubeSearchBar(
+                            value = searchQuery,
+                            onValueChange = { searchQuery = it },
+                            placeholder = stringResource(VaultR.string.vault_home_search_label),
+                            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+                            modifier = Modifier
+                                .weight(1f)
+                                .testTag(VaultHomeTestTags.SEARCH),
+                        )
+                        Box {
+                            SafeCubeIconButton(
+                                imageVector = SafeCubeIcons.Filter,
+                                contentDescription = stringResource(
+                                    VaultR.string.vault_home_filter_action,
+                                ),
+                                onClick = { filterMenuExpanded = true },
+                                modifier = Modifier
+                                    .background(
+                                        color = MaterialTheme.colorScheme.surfaceVariant,
+                                        shape = CircleShape,
+                                    )
+                                    .testTag(VaultHomeTestTags.FILTER),
+                            )
+                            DropdownMenu(
+                                expanded = filterMenuExpanded,
+                                onDismissRequest = { filterMenuExpanded = false },
+                            ) {
+                                DropdownMenuItem(
+                                    text = { Text(stringResource(VaultR.string.vault_home_filter_all)) },
+                                    onClick = {
+                                        selectedTypeFilter = null
+                                        filterMenuExpanded = false
+                                    },
+                                )
+                                DropdownMenuItem(
+                                    text = { Text(passwordLabel) },
+                                    leadingIcon = {
+                                        Icon(
+                                            imageVector = SafeCubeIcons.Password,
+                                            contentDescription = null,
+                                        )
+                                    },
+                                    onClick = {
+                                        selectedTypeFilter = SecureItemType.PASSWORD
+                                        filterMenuExpanded = false
+                                    },
+                                )
+                                DropdownMenuItem(
+                                    text = { Text(noteLabel) },
+                                    leadingIcon = {
+                                        Icon(
+                                            imageVector = SafeCubeIcons.Note,
+                                            contentDescription = null,
+                                        )
+                                    },
+                                    onClick = {
+                                        selectedTypeFilter = SecureItemType.NOTE
+                                        filterMenuExpanded = false
+                                    },
+                                )
+                            }
+                        }
+                    }
                 }
             }
             if (uiState.contentState == VaultHomeContentState.Error) {

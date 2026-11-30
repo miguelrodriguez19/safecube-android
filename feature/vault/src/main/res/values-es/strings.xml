@@ -4,6 +4,8 @@
     <string name="vault_home_close_create_sheet">Cerrar creación de item</string>
     <string name="vault_home_retry_sync">Reintentar sincronización</string>
     <string name="vault_home_search_label">Buscar en la bóveda</string>
+    <string name="vault_home_filter_action">Filtrar elementos</string>
+    <string name="vault_home_filter_all">Todos los elementos</string>
     <string name="vault_home_search_empty_title">No hay elementos coincidentes</string>
     <string name="vault_home_search_empty_description">Prueba con otro nombre o tipo de elemento.</string>
     <string name="vault_home_search_clear">Borrar búsqueda</string>
