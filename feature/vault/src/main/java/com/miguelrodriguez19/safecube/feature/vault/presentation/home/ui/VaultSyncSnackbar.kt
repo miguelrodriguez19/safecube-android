@@ -4,6 +4,7 @@ import android.content.res.Configuration
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
@@ -14,10 +15,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import com.miguelrodriguez19.safecube.core.ui.component.SafeCubeSnackbar
 import com.miguelrodriguez19.safecube.core.ui.component.SafeCubeSnackbarDefaults
 import com.miguelrodriguez19.safecube.core.ui.component.SafeCubeSnackbarHost
+import com.miguelrodriguez19.safecube.core.ui.component.SafeCubeSnackbarWidth
 import com.miguelrodriguez19.safecube.core.ui.theme.SafeCubeIconSize
 import com.miguelrodriguez19.safecube.core.ui.theme.SafeCubeIcons
 import com.miguelrodriguez19.safecube.core.ui.theme.SafeCubeSpacing
@@ -28,13 +31,25 @@ import com.miguelrodriguez19.safecube.feature.vault.R as VaultR
 internal fun VaultSyncSnackbarHost(
     hostState: SnackbarHostState,
     modifier: Modifier = Modifier,
+    textAlign: TextAlign = TextAlign.Center,
+    widthMode: SafeCubeSnackbarWidth = SafeCubeSnackbarWidth.Content,
 ) {
     SafeCubeSnackbarHost(hostState = hostState) { data ->
         val visuals = data.visuals as? VaultHomeSyncSnackbarVisuals
         if (visuals == null) {
-            SafeCubeSnackbar(snackbarData = data, modifier = modifier)
+            SafeCubeSnackbar(
+                snackbarData = data,
+                modifier = modifier,
+                textAlign = textAlign,
+                widthMode = widthMode,
+            )
         } else {
-            VaultSyncSnackbar(visuals = visuals, modifier = modifier)
+            VaultSyncSnackbar(
+                visuals = visuals,
+                modifier = modifier,
+                textAlign = textAlign,
+                widthMode = widthMode,
+            )
         }
     }
 }
@@ -43,10 +58,16 @@ internal fun VaultSyncSnackbarHost(
 internal fun VaultSyncSnackbar(
     visuals: VaultHomeSyncSnackbarVisuals,
     modifier: Modifier = Modifier,
+    textAlign: TextAlign = TextAlign.Center,
+    widthMode: SafeCubeSnackbarWidth = SafeCubeSnackbarWidth.Content,
 ) {
-    SafeCubeSnackbar(modifier = modifier) {
+    SafeCubeSnackbar(modifier = modifier, textAlign = textAlign, widthMode = widthMode) {
         FlowRow(
-            horizontalArrangement = Arrangement.spacedBy(SafeCubeSpacing.Medium),
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(
+                SafeCubeSpacing.Medium,
+                SafeCubeSnackbarDefaults.horizontalAlignment(textAlign),
+            ),
             verticalArrangement = Arrangement.spacedBy(SafeCubeSpacing.ExtraSmall),
         ) {
             visuals.uploadedLabel?.let { label ->

@@ -52,8 +52,27 @@ Material host behavior. `VaultSyncSnackbar` composes the localized counters outs
 The conflict icon and label share an error tone with AA contrast on the inverse surface:
 dark red on the light snackbar and light red on the dark snackbar. Readable themed error
 colors are retained; otherwise the approved brand error tone for that inverse surface is used.
-Upload/download content retains the inverse foreground. This extraction preserves the existing
-width and FlowRow spacing; content-fit/responsive sizing is deferred.
+Upload/download content retains the inverse foreground. The shared visual surface fits its
+content, with 12dp outer gutters and the existing Material 600dp maximum container width.
+The Material host centers it horizontally; it still owns the queue, animation, announcements
+and accessible timeout. Long content wraps within the available width and grows vertically.
+Each wrapped counter line is centered, including a lone conflict or no-changes message.
+Shared message/action/dismiss presentation uses canonical controls; actions can wrap and the
+explicit action-on-new-line option is preserved. Intrinsic measurement avoids an initial
+full-width frame or resize effects.
+Both shared overloads and the Vault sync adapter expose `textAlign` (default `TextAlign.Center`)
+and `widthMode` (default `SafeCubeSnackbarWidth.Content`). `Left`, `Right` and `Center` apply to
+text and wrapped groups. `Content` uses the retained 600dp cap; `Screen` fills the available
+parent width, retaining safe insets and 12dp outer gutters, including in medium windows.
+
+```kotlin
+SafeCubeSnackbar(
+    snackbarData = data,
+    textAlign = TextAlign.Left,
+    widthMode = SafeCubeSnackbarWidth.Screen,
+)
+```
+
 Only counters greater than zero are rendered, including their icon and accessible label. When
 upload, download and conflict counts are all zero, the snackbar shows only localized “No changes”
 / “Sin cambios”. The result message likewise contains only the performed actions. The existing

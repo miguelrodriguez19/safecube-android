@@ -1,5 +1,5 @@
 # Package Structure
-Updated: 30-11-2026 07:23:37
+Updated: 30-11-2026 07:41:32
 
 ```
 safecube-android/
@@ -36,6 +36,7 @@ safecube-android/
 │   │   │   ├── ResilienceUiStateTest.kt
 │   │   │   ├── SafeCubeShellSemanticsTest.kt
 │   │   │   ├── ShellSystemBarsTest.kt
+│   │   │   ├── SnackbarSizingTest.kt
 │   │   │   ├── VaultHomeFeedbackComponentsTest.kt
 │   │   │   ├── VaultHomeMotionTest.kt
 │   │   │   ├── VaultHomeSemanticsTest.kt

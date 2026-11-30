@@ -12,6 +12,8 @@ import androidx.compose.ui.platform.AccessibilityManager
 import androidx.compose.ui.platform.LocalAccessibilityManager
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.semantics.SemanticsActions
@@ -61,6 +63,8 @@ import com.miguelrodriguez19.safecube.feature.vault.presentation.home.state.Vaul
 import com.miguelrodriguez19.safecube.feature.vault.testsupport.ResilienceVaultHomeContent
 import java.util.Locale
 import java.util.UUID
+import java.io.File
+import kotlin.math.abs
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -631,6 +635,78 @@ class VaultHomeSemanticsTest {
         assertTrue("Snackbar must render its light inverse surface", pixels.contains(scheme.inverseSurface.toArgb()))
         assertTrue("Snackbar content must render dark foreground pixels", pixels.contains(scheme.inverseOnSurface.toArgb()))
     }
+
+    @Test
+    fun successSnackbarFitsShortContentAndCentersEveryWrappedCounterLine() {
+        val state = mutableStateOf(vaultHomeVisualState(VaultHomeVisualScenario.Content))
+        val requests = mutableListOf<Unit>()
+        setVaultHomeContent(
+            uiState = state,
+            onSyncNow = {
+                requests += Unit
+                state.value = state.value.copy(isSyncing = true)
+            },
+            localeTag = "es",
+            mode = AppearanceMode.Dark,
+            fontScale = 2f,
+        )
+        val configuration = Configuration(targetContext().resources.configuration).apply {
+            setLocale(Locale.forLanguageTag("es"))
+        }
+        val resources = targetContext().createConfigurationContext(configuration).resources
+        runManualSyncAndComplete(state, VaultSyncResult.Success(0, 0, 0), requests)
+
+        val screen = composeRule.onNodeWithTag(SCREEN_TAG).fetchSemanticsNode().boundsInRoot
+        val shortSnackbar = composeRule.onNodeWithTag(SYNC_RESULT_TAG).fetchSemanticsNode().boundsInRoot
+        val noChanges = composeRule.onNodeWithText(resources.getString(VaultR.string.vault_home_sync_no_changes))
+            .fetchSemanticsNode().boundsInRoot
+        assertTrue("Short feedback should shrink to content", shortSnackbar.width < screen.width * 0.8f)
+        assertTrue(abs(shortSnackbar.center.x - screen.center.x) <= 2f)
+        assertTrue(abs(noChanges.center.x - shortSnackbar.center.x) <= 2f)
+        saveSnackbarSizingEvidence("m143-snackbar-short.png")
+
+        runManualSyncAndComplete(state, VaultSyncResult.Success(1, 2, 1), requests)
+        val snackbar = composeRule.onNodeWithTag(SYNC_RESULT_TAG).fetchSemanticsNode().boundsInRoot
+        assertTrue(snackbar.width > shortSnackbar.width)
+        assertTrue(snackbar.left >= screen.left && snackbar.right <= screen.right)
+        val counters = listOf(
+            Triple(1, CoreUiR.plurals.sync_uploaded_count, VaultR.string.vault_home_sync_uploaded_icon_description),
+            Triple(2, CoreUiR.plurals.sync_downloaded_count, VaultR.string.vault_home_sync_downloaded_icon_description),
+            Triple(1, CoreUiR.plurals.sync_conflict_count, VaultR.string.vault_home_sync_conflict_icon_description),
+        ).map { (count, plural, iconDescription) ->
+            val label = composeRule.onNodeWithText(resources.getQuantityString(plural, count, count))
+                .assertIsDisplayed().fetchSemanticsNode().boundsInRoot
+            val icon = composeRule.onNodeWithContentDescription(resources.getString(iconDescription))
+                .assertIsDisplayed().fetchSemanticsNode().boundsInRoot
+            label.enclosing(icon)
+        }
+        val rows = mutableListOf<Rect>()
+        counters.sortedBy { it.top }.forEach { bounds ->
+            val row = rows.indexOfFirst { abs(it.center.y - bounds.center.y) <= 2f }
+            if (row == -1) rows += bounds else rows[row] = rows[row].enclosing(bounds)
+        }
+        assertTrue("Large Spanish counters must exercise wrapping", rows.size >= 2)
+        rows.forEach { bounds ->
+            assertTrue("Every wrapped line must be centered", abs(bounds.center.x - snackbar.center.x) <= 2f)
+            assertTrue(bounds.left >= snackbar.left && bounds.right <= snackbar.right)
+            assertTrue(bounds.top >= snackbar.top && bounds.bottom <= snackbar.bottom)
+        }
+        saveSnackbarSizingEvidence("m143-snackbar-wrapped.png")
+    }
+
+    private fun saveSnackbarSizingEvidence(name: String) {
+        val image = composeRule.onNodeWithTag(SCREEN_TAG).captureToImage().asAndroidBitmap()
+        File(targetContext().cacheDir, name).outputStream().use {
+            image.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it)
+        }
+    }
+
+    private fun Rect.enclosing(other: Rect) = Rect(
+        left = minOf(left, other.left),
+        top = minOf(top, other.top),
+        right = maxOf(right, other.right),
+        bottom = maxOf(bottom, other.bottom),
+    )
 
     @Test
     fun successSnackbarShowsOnlyPerformedActionsInEnglish() {

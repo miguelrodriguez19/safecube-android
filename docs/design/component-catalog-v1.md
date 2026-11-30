@@ -34,7 +34,7 @@ No component defines a feature-specific palette or domain state machine.
 | `SafeCubeTopAppBar` | Title, optional navigation action, action slot | Heading title; named navigation/action controls |
 | `SafeCubeBottomNavigation` | Selected/unselected, focused, pressed, disabled entries; compact 64dp minimum content | Tab role, visible labels, subtle selected-icon background and callback; grows with font scale, owns bottom/horizontal safe insets; no destination resolution |
 | `SafeCubeScaffold` (M140/M143) | Top/bottom bars, snackbar, optional floating action and content slots | Single-owner safe insets and 16dp content margins; FAB sits above navigation; state and navigation remain with callers |
-| `SafeCubeSnackbar`, `SafeCubeSnackbarHost` (M143) | Standard message/action/dismiss or custom content | Inverse surface/foreground and action colors; Material queue, announcements and accessible timeout retained. `SafeCubeSnackbarDefaults.errorContentColor` uses a legible error tone on the inverse surface. Callers own content/results; sizing remains Material's existing behavior |
+| `SafeCubeSnackbar`, `SafeCubeSnackbarHost` (M143) | Standard message/action/dismiss or custom content; configurable alignment/width | `textAlign` defaults to `Center`; supports `Left`/`Right`. `widthMode` defaults to `Content` (600dp cap); `Screen` fills available parent width. Both retain 12dp outer gutters. Host centers the surface; canonical action/close controls wrap when needed. Material queue, announcements and accessible timeout retained; error emphasis stays legible on the inverse surface. Callers own content/results |
 | `SafeCubeCard`, `SafeCubeItemRow` | Static or actionable; enabled/disabled; interaction feedback; optional row status | Static content has no click action; actionable content has 48dp target; row status is textual and announced |
 | `SafeCubeBanner` | Info, warning, error, offline, draft, conflict, success; optional enabled/loading action and optional close | Localized label and message form one reading unit, without a duplicate state description. Polite live region and independently accessible action/upper-right close. Close has a localized label and 48dp target. Static content uses `announceState = false` to disable live announcements |
 | `SafeCubeConfirmationDialog` | Normal/destructive, confirming/loading | Heading, confirm/dismiss callbacks; loading blocks duplicate confirmation and dismissal |
@@ -42,6 +42,10 @@ No component defines a feature-specific palette or domain state machine.
 | `SafeCubeEmptyState` | Empty, optional action | Heading, explanation and optional named action |
 | `SafeCubeRetryableError` | Retry available or retrying | Context and adjacent retry; retrying blocks duplicates |
 | `SafeCubeTerminalError` | Terminal, optional corrective action | Context with no retry API; caller supplies only an authorized corrective action |
+
+Snackbar development previews are colocated in `SafeCubeSnackbar.kt`: standalone EN light/ES
+dark and an EN/ES matrix of Left/Center/Right × Content/Screen. They are independent of the
+catalog's selected golden families below and do not add reference images automatically.
 
 Error is `N/A` for navigation and action-only buttons: validation belongs to the associated field
 or feedback surface. Press/focus are `N/A` for static cards, banners without actions, progress and

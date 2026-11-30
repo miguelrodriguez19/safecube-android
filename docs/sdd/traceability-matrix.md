@@ -124,6 +124,21 @@ contraste, timeout accesible, ausencia de reanuncios y acciones/cierre del host 
 sin casos adicionales ni cambios en PNG de referencia. M143 conserva sus pendientes manuales.
 Release, lint de app/Vault/core UI, `verifyKover` y geometría del logo completados aparte: PASS.
 
+Refinamiento posterior autorizado por el owner: el snackbar se ajusta al contenido mediante
+la superficie compartida en `SafeCubeSnackbar`, con gutters de 12dp y máximo previo de Material
+de 600dp. `SafeCubeSnackbarHost` lo centra; `VaultSyncSnackbar` centra cada línea de contadores
+también cuando envuelve. El host Material conserva animación, cola, semántica y timeout accesible.
+Las acciones canónicas y el cierre se mantienen accesibles, con salto de línea cuando hace falta.
+Verificación de tamaño/centrado y evidencia sintética en el informe M143.
+Parámetros de los overloads compartidos y del adaptador Vault: `textAlign = TextAlign.Center`
+y `widthMode = SafeCubeSnackbarWidth.Content` por defecto. `Left`/`Right`/`Center` alinean texto
+y grupos; `Screen` ocupa el ancho disponible del padre con márgenes, también en ventana media.
+Quince tests Android 11 PASS (25.706s), incluidos compact 200%, posición de líneas dibujadas y
+callback/cierre con acción en nueva línea. Dos capturas sintéticas ES oscuro 200% inspeccionadas.
+Previews del componente y de las seis configuraciones junto a `SafeCubeSnackbar.kt`, EN claro/
+ES oscuro. `ciVerify --continue`: 799 tests JVM PASS y release/lint/cobertura PASS; solo persisten
+los mismos 29/57 casos visuales previos, sin nuevas referencias ni casos adicionales.
+
 ### Account entry SCDK-M141 — 2026-11-10
 
 Contrato de composición: [auth entry v1](../design/auth-entry-v1.md). Evidencia y estado real por
