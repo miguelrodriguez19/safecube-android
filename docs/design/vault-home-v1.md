@@ -46,7 +46,14 @@ dark text/icons under the dark palette, and the reverse under the light palette.
 window opts out of automatic Force Dark so platform rendering does not reinterpret these colors.
 The Android 11/System-dark regression checks resolved text color and rendered foreground/background
 pixels; a vendor-specific MIUI report still requires a real-device confirmation.
-Sync counters occupy the available snackbar content width and are centered on each wrapped line.
+`SafeCubeSnackbar` and `SafeCubeSnackbarHost` in `core:ui` own the shared presentation and
+Material host behavior. `VaultSyncSnackbar` composes the localized counters outside
+`VaultScreen`; `VaultHomeSyncFeedback` still owns when a manual result is shown.
+The conflict icon and label share an error tone with AA contrast on the inverse surface:
+dark red on the light snackbar and light red on the dark snackbar. Readable themed error
+colors are retained; otherwise the approved brand error tone for that inverse surface is used.
+Upload/download content retains the inverse foreground. This extraction preserves the existing
+width and FlowRow spacing; content-fit/responsive sizing is deferred.
 
 Remote error/protocol and pending banners have an upper-right close action. Dismissal hides the
 current notice during that screen composition,

@@ -3,15 +3,6 @@ package com.miguelrodriguez19.safecube.feature.vault.presentation.home.ui
 import android.content.res.Configuration
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.size
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Snackbar
-import androidx.compose.material3.SnackbarHost
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.collectAsState
@@ -34,8 +25,6 @@ import com.miguelrodriguez19.safecube.core.ui.component.SafeCubeIconButtonLoadin
 import com.miguelrodriguez19.safecube.core.ui.component.SafeCubeScaffold
 import com.miguelrodriguez19.safecube.core.ui.component.SafeCubeTopAppBar
 import com.miguelrodriguez19.safecube.core.ui.theme.SafeCubeIcons
-import com.miguelrodriguez19.safecube.core.ui.theme.SafeCubeIconSize
-import com.miguelrodriguez19.safecube.core.ui.theme.SafeCubeSpacing
 import com.miguelrodriguez19.safecube.core.ui.theme.SafeCubeTheme
 import com.miguelrodriguez19.safecube.core.vault.domain.model.secureitem.SecureItemType
 import com.miguelrodriguez19.safecube.feature.vault.presentation.home.state.VaultHomeContentState
@@ -141,25 +130,10 @@ internal fun VaultHomeContent(
             )
         },
         snackbarHost = {
-            SnackbarHost(hostState = syncFeedback.snackbarHostState) { data ->
-                val visuals = data.visuals as? VaultHomeSyncSnackbarVisuals
-                if (visuals == null) {
-                    Snackbar(
-                        snackbarData = data,
-                        containerColor = MaterialTheme.colorScheme.inverseSurface,
-                        contentColor = MaterialTheme.colorScheme.inverseOnSurface,
-                        actionColor = MaterialTheme.colorScheme.inversePrimary,
-                        actionContentColor = MaterialTheme.colorScheme.inversePrimary,
-                        dismissActionContentColor = MaterialTheme.colorScheme.inverseOnSurface,
-                        modifier = Modifier.testTag(VaultHomeTestTags.SYNC_RESULT),
-                    )
-                } else {
-                    VaultHomeSuccessSnackbar(
-                        visuals = visuals,
-                        modifier = Modifier.testTag(VaultHomeTestTags.SYNC_RESULT),
-                    )
-                }
-            }
+            VaultSyncSnackbarHost(
+                hostState = syncFeedback.snackbarHostState,
+                modifier = Modifier.testTag(VaultHomeTestTags.SYNC_RESULT),
+            )
         },
         floatingActionButton = {
             SafeCubeFloatingActionButton(
@@ -189,68 +163,6 @@ internal fun VaultHomeContent(
         onCreatePassword = onCreatePassword,
         onCreateNote = onCreateNote,
     )
-}
-
-@Composable
-private fun VaultHomeSuccessSnackbar(
-    visuals: VaultHomeSyncSnackbarVisuals,
-    modifier: Modifier = Modifier,
-) {
-    Snackbar(
-        modifier = modifier,
-        containerColor = MaterialTheme.colorScheme.inverseSurface,
-        contentColor = MaterialTheme.colorScheme.inverseOnSurface,
-        actionContentColor = MaterialTheme.colorScheme.inversePrimary,
-        dismissActionContentColor = MaterialTheme.colorScheme.inverseOnSurface,
-    ) {
-        FlowRow(
-            horizontalArrangement = Arrangement.spacedBy(SafeCubeSpacing.Medium),
-            verticalArrangement = Arrangement.spacedBy(SafeCubeSpacing.ExtraSmall),
-        ) {
-            VaultHomeSyncSnackbarCount(
-                icon = SafeCubeIcons.Upload,
-                iconDescription = stringResource(
-                    VaultR.string.vault_home_sync_uploaded_icon_description,
-                ),
-                label = visuals.uploadedLabel,
-            )
-            VaultHomeSyncSnackbarCount(
-                icon = SafeCubeIcons.Download,
-                iconDescription = stringResource(
-                    VaultR.string.vault_home_sync_downloaded_icon_description,
-                ),
-                label = visuals.downloadedLabel,
-            )
-            visuals.conflictLabel?.let { label ->
-                VaultHomeSyncSnackbarCount(
-                    icon = SafeCubeIcons.SyncProblem,
-                    iconDescription = stringResource(
-                        VaultR.string.vault_home_sync_conflict_icon_description,
-                    ),
-                    label = label,
-                )
-            }
-        }
-    }
-}
-
-@Composable
-private fun VaultHomeSyncSnackbarCount(
-    icon: androidx.compose.ui.graphics.vector.ImageVector,
-    iconDescription: String,
-    label: String,
-) {
-    Row(
-        horizontalArrangement = Arrangement.spacedBy(SafeCubeSpacing.ExtraSmall),
-        verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
-    ) {
-        Icon(
-            imageVector = icon,
-            contentDescription = iconDescription,
-            modifier = Modifier.size(SafeCubeIconSize.Small),
-        )
-        androidx.compose.material3.Text(text = label)
-    }
 }
 
 @Preview(

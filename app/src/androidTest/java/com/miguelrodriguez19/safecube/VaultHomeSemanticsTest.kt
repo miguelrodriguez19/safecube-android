@@ -53,6 +53,8 @@ import com.miguelrodriguez19.safecube.app.testsupport.visual.vaultHomeVisualStat
 import com.miguelrodriguez19.safecube.core.ui.R as CoreUiR
 import com.miguelrodriguez19.safecube.core.ui.theme.AppearanceMode
 import com.miguelrodriguez19.safecube.core.ui.theme.SafeCubeDarkColorScheme
+import com.miguelrodriguez19.safecube.core.ui.theme.SafeCubeLightColorScheme
+import com.miguelrodriguez19.safecube.core.ui.component.SafeCubeSnackbarDefaults
 import com.miguelrodriguez19.safecube.core.vault.domain.model.sync.VaultSyncResult
 import com.miguelrodriguez19.safecube.feature.vault.R as VaultR
 import com.miguelrodriguez19.safecube.feature.vault.presentation.home.state.VaultHomeUiState
@@ -628,6 +630,72 @@ class VaultHomeSemanticsTest {
         val pixels = IntArray(image.width * image.height).also { image.readPixels(it) }
         assertTrue("Snackbar must render its light inverse surface", pixels.contains(scheme.inverseSurface.toArgb()))
         assertTrue("Snackbar content must render dark foreground pixels", pixels.contains(scheme.inverseOnSurface.toArgb()))
+    }
+
+    @Test
+    fun successSnackbarConflictIconAndLabelUseReadableErrorColorInLightTheme() {
+        assertSnackbarConflictColors(AppearanceMode.Light)
+    }
+
+    @Test
+    fun successSnackbarConflictIconAndLabelUseReadableErrorColorInDarkTheme() {
+        assertSnackbarConflictColors(AppearanceMode.Dark)
+    }
+
+    private fun assertSnackbarConflictColors(mode: AppearanceMode) {
+        val state = mutableStateOf(vaultHomeVisualState(VaultHomeVisualScenario.Content))
+        val requests = mutableListOf<Unit>()
+        var expectedError = Color.Unspecified
+        var expectedNeutral = Color.Unspecified
+        var expectedBackground = Color.Unspecified
+        composeRule.setContent {
+            VaultHomeVisualTheme(mode = mode) {
+                expectedError = SafeCubeSnackbarDefaults.errorContentColor
+                expectedNeutral = MaterialTheme.colorScheme.inverseOnSurface
+                expectedBackground = MaterialTheme.colorScheme.inverseSurface
+                ResilienceVaultHomeContent(
+                    uiState = state.value,
+                    onCreatePassword = {}, onCreateNote = {},
+                    onEditPassword = {}, onEditNote = {},
+                    onVault = {}, onSettings = {},
+                    onSyncNow = {
+                        requests += Unit
+                        state.value = state.value.copy(isSyncing = true)
+                    },
+                )
+            }
+        }
+        runManualSyncAndComplete(state, VaultSyncResult.Success(1, 2, 1), requests)
+
+        val errorLayouts = mutableListOf<TextLayoutResult>()
+        val conflict = targetContext().resources.getQuantityString(CoreUiR.plurals.sync_conflict_count, 1, 1)
+        composeRule.onNodeWithText(conflict).performSemanticsAction(SemanticsActions.GetTextLayoutResult) {
+            action -> action(errorLayouts)
+        }
+        val approvedError = if (mode == AppearanceMode.Dark) {
+            SafeCubeLightColorScheme.error
+        } else {
+            SafeCubeDarkColorScheme.error
+        }
+        assertEquals(approvedError, expectedError)
+        assertTrue(errorLayouts.isNotEmpty())
+        errorLayouts.forEach { assertEquals(expectedError, it.layoutInput.style.color) }
+        val luminances = listOf(expectedError.luminance(), expectedBackground.luminance())
+        assertTrue((luminances.max() + 0.05f) / (luminances.min() + 0.05f) >= 4.5f)
+
+        val iconImage = composeRule.onNodeWithContentDescription(
+            targetContext().getString(VaultR.string.vault_home_sync_conflict_icon_description),
+        ).captureToImage()
+        val pixels = IntArray(iconImage.width * iconImage.height).also { iconImage.readPixels(it) }
+        assertTrue("Conflict icon must use the same error tint as its label", pixels.contains(expectedError.toArgb()))
+
+        val neutralLayouts = mutableListOf<TextLayoutResult>()
+        val uploaded = targetContext().resources.getQuantityString(CoreUiR.plurals.sync_uploaded_count, 1, 1)
+        composeRule.onNodeWithText(uploaded).performSemanticsAction(SemanticsActions.GetTextLayoutResult) {
+            action -> action(neutralLayouts)
+        }
+        assertTrue(neutralLayouts.isNotEmpty())
+        neutralLayouts.forEach { assertEquals(expectedNeutral, it.layoutInput.style.color) }
     }
 
     @Test

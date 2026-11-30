@@ -1,5 +1,5 @@
 # Package Structure
-Updated: 30-11-2026 07:01:02
+Updated: 30-11-2026 07:17:22
 
 ```
 safecube-android/
@@ -25,6 +25,7 @@ safecube-android/
 │   │   │   ├── ComposeDesignSystemActionsTest.kt
 │   │   │   ├── ComposeDesignSystemFeedbackTest.kt
 │   │   │   ├── ComposeDesignSystemSecretTest.kt
+│   │   │   ├── ComposeDesignSystemSnackbarTest.kt
 │   │   │   ├── ComposeDesignSystemStructureTest.kt
 │   │   │   ├── ComposeVisualRegressionCanarySemanticsTest.kt
 │   │   │   ├── DesignSystemTestInputMode.kt
@@ -606,6 +607,7 @@ safecube-android/
 │   │   │   │   │   │   ├── SafeCubeFloatingActionButton.kt
 │   │   │   │   │   │   ├── SafeCubeScaffold.kt
 │   │   │   │   │   │   ├── SafeCubeSearchBar.kt
+│   │   │   │   │   │   ├── SafeCubeSnackbar.kt
 │   │   │   │   │   │   ├── SafeCubeStructure.kt
 │   │   │   │   │   │   ├── SafeCubeTextField.kt
 │   │   │   │   │   │   └── SecretOutlinedTextField.kt
@@ -638,7 +640,8 @@ safecube-android/
 │   │   │   │   └── AndroidManifest.xml
 │   │   │   └── test/java/com/miguelrodriguez19/safecube/core/ui/
 │   │   │       ├── component/
-│   │   │       │   └── DesignSystemContractTest.kt
+│   │   │       │   ├── DesignSystemContractTest.kt
+│   │   │       │   └── SafeCubeSnackbarColorTest.kt
 │   │   │       └── theme/
 │   │   │           ├── SafeCubeThemeTest.kt
 │   │   │           └── SafeCubeTokensTest.kt
@@ -1151,7 +1154,8 @@ safecube-android/
 │       │   │   │   │   │   ├── VaultHomeSyncFeedback.kt
 │       │   │   │   │   │   ├── VaultHomeTestTags.kt
 │       │   │   │   │   │   ├── VaultItemCard.kt
-│       │   │   │   │   │   └── VaultScreen.kt
+│       │   │   │   │   │   ├── VaultScreen.kt
+│       │   │   │   │   │   └── VaultSyncSnackbar.kt
 │       │   │   │   │   └── viewmodel/
 │       │   │   │   │       └── VaultHomeViewModel.kt
 │       │   │   │   ├── passphrase/

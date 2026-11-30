@@ -107,8 +107,14 @@ los estilos nativos originales conserva exactamente los mismos 29 casos fallidos
 la corrección y no se regeneraron referencias ajenas al arreglo del snackbar.
 Los builds finales debug/release, lint de app, tests de core UI y `koverVerify` pasan con la
 corrección restaurada. La comprobación visual específica de MIUI sigue pendiente.
-El contenido del snackbar de éxito ocupa el ancho disponible y centra cada línea del FlowRow,
-conservando el salto de línea y los colores inversos.
+Modularización posterior (2026-11-30, `FR-UI-002`, `NFR-UI-003`, ADR-0004):
+`SafeCubeSnackbar`/`SafeCubeSnackbarHost` viven en `core:ui`, sin dependencias de dominio;
+`VaultSyncSnackbar` compone los contadores fuera de `VaultScreen`. Icono y texto de conflictos
+comparten un tono de error legible sobre la superficie inversa. Se conserva el tamaño actual;
+el ancho responsive queda explícitamente aplazado. Verificación detallada en el informe M143.
+Core UI: 19 tests y compilación debug/release/lint PASS. Suite ampliada Android 11: 24/25 PASS;
+todos los checks de snackbar pasan (contraste, píxeles de icono/texto, timeout, acción y cierre).
+El único fallo es el selector `Password` del test existente de filtros, ajeno al snackbar.
 
 ### Account entry SCDK-M141 — 2026-11-10
 
