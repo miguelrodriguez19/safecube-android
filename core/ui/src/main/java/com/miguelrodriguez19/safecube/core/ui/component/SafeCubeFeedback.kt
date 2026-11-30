@@ -128,7 +128,7 @@ fun SafeCubeBanner(
                 horizontalArrangement = Arrangement.spacedBy(SafeCubeSpacing.Medium),
             ) {
                 Spacer(
-                    modifier = Modifier.width(SafeCubeIconSize.Default + SafeCubeSpacing.Medium),
+                    modifier = Modifier.width(SafeCubeIconSize.Default),
                 )
                 Text(
                     text = message,
