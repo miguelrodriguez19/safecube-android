@@ -333,6 +333,50 @@ class VaultHomeViewModelTest {
     }
 
     @Test
+    fun `initial sync waits for an already active sync without losing the initial request`() = runTest {
+        stubObservers()
+        val externalSyncing = MutableStateFlow(true)
+        every { observeVaultSyncingUseCase.invoke() } returns externalSyncing
+        coEvery { syncVaultNowUseCase.invoke() } returns VaultSyncResult.Success(0, 0, 0)
+        val target = target()
+        runCurrent()
+
+        target.onVaultScreenShown()
+        runCurrent()
+
+        coVerify(exactly = 0) { syncVaultNowUseCase.invoke() }
+        externalSyncing.value = false
+        advanceUntilIdle()
+
+        coVerify(exactly = 1) { syncVaultNowUseCase.invoke() }
+        assertEquals(VaultHomeContentState.Empty, target.uiState.value.contentState)
+        target.onVaultScreenHidden()
+        target.onVaultScreenShown()
+        advanceUntilIdle()
+        coVerify(exactly = 1) { syncVaultNowUseCase.invoke() }
+    }
+
+    @Test
+    fun `deferred initial sync does not run after leaving Home`() = runTest {
+        stubObservers()
+        val externalSyncing = MutableStateFlow(true)
+        every { observeVaultSyncingUseCase.invoke() } returns externalSyncing
+        coEvery { syncVaultNowUseCase.invoke() } returns VaultSyncResult.Success(0, 0, 0)
+        val target = target()
+        runCurrent()
+
+        target.onVaultScreenShown()
+        target.onVaultScreenHidden()
+        externalSyncing.value = false
+        advanceUntilIdle()
+
+        coVerify(exactly = 0) { syncVaultNowUseCase.invoke() }
+        target.onVaultScreenShown()
+        advanceUntilIdle()
+        coVerify(exactly = 1) { syncVaultNowUseCase.invoke() }
+    }
+
+    @Test
     fun `screen shown more than once then triggers only one initial sync`() = runTest {
         stubObservers()
         coEvery { syncVaultNowUseCase.invoke() } returns VaultSyncResult.Success(0, 0, 0)

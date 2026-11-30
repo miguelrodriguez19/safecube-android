@@ -1,9 +1,11 @@
 package com.miguelrodriguez19.safecube
 
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.filters.LargeTest
@@ -99,9 +101,35 @@ class ResilienceUiStateTest {
         }
 
         composeRule.onNodeWithText(displayHint).assertIsDisplayed()
-        composeRule.onNodeWithText("Retry").assertIsDisplayed().assertIsEnabled()
-        composeRule
-            .onNodeWithText("Sync failed: The sync service is temporarily unavailable.")
-            .assertIsDisplayed()
+        composeRule.onNodeWithTag("vault_home_sync").assertIsDisplayed().assertIsEnabled()
+        composeRule.onNodeWithTag("vault_home_sync_feedback").assertIsDisplayed()
+    }
+
+    @Test
+    fun vaultHomeHidesSyncFeedbackWhileIdleAndSyncing() {
+        val state = mutableStateOf(
+            VaultHomeUiState(contentState = VaultHomeContentState.Content),
+        )
+
+        composeRule.setContent {
+            SafeCubeTheme(appearance = AppearanceSettings(dynamicColorEnabled = false)) {
+                ResilienceVaultHomeContent(
+                    uiState = state.value,
+                    onCreatePassword = {},
+                    onCreateNote = {},
+                    onEditPassword = {},
+                    onEditNote = {},
+                    onVault = {},
+                    onSettings = {},
+                    onSyncNow = {},
+                )
+            }
+        }
+
+        composeRule.onNodeWithTag("vault_home_sync_feedback").assertDoesNotExist()
+        composeRule.runOnIdle {
+            state.value = state.value.copy(isSyncing = true)
+        }
+        composeRule.onNodeWithTag("vault_home_sync_feedback").assertDoesNotExist()
     }
 }

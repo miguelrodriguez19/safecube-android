@@ -1,5 +1,9 @@
 package com.miguelrodriguez19.safecube.core.ui.component
 
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.withInfiniteAnimationFrameNanos
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
@@ -19,9 +23,15 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.snapshotFlow
+import androidx.compose.ui.MotionDurationScale
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
@@ -29,13 +39,22 @@ import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
 import com.miguelrodriguez19.safecube.core.ui.R
 import com.miguelrodriguez19.safecube.core.ui.theme.SafeCubeIconSize
+import com.miguelrodriguez19.safecube.core.ui.theme.SafeCubeMotion
 import com.miguelrodriguez19.safecube.core.ui.theme.SafeCubeSpacing
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.flow.collectLatest
+import kotlin.math.roundToInt
 
 enum class SafeCubeButtonVariant {
     Primary,
     Secondary,
     Text,
     Destructive,
+}
+
+enum class SafeCubeIconButtonLoadingIndicator {
+    Spinner,
+    RotatingIcon,
 }
 
 @Composable
@@ -117,11 +136,12 @@ fun SafeCubeIconButton(
     enabled: Boolean = true,
     loading: Boolean = false,
     interactionSource: MutableInteractionSource? = null,
+    loadingIndicator: SafeCubeIconButtonLoadingIndicator =
+        SafeCubeIconButtonLoadingIndicator.Spinner,
 ) {
     require(contentDescription.isNotBlank()) { "Icon button description must not be blank" }
     val loadingLabel = stringResource(R.string.design_system_loading)
     val effectiveEnabled = enabled && !loading
-
     IconButton(
         onClick = { if (effectiveEnabled) onClick() },
         modifier = modifier
@@ -137,13 +157,20 @@ fun SafeCubeIconButton(
         enabled = effectiveEnabled,
         interactionSource = interactionSource,
     ) {
+        val rotation = if (loadingIndicator == SafeCubeIconButtonLoadingIndicator.RotatingIcon) {
+            rememberLoadingIconRotation(loading)
+        } else {
+            null
+        }
         Box(contentAlignment = Alignment.Center) {
             Icon(
                 imageVector = imageVector,
                 contentDescription = contentDescription,
-                modifier = Modifier.alpha(if (loading) 0.6f else 1f),
+                modifier = Modifier
+                    .graphicsLayer { rotationZ = rotation?.value ?: 0f }
+                    .alpha(if (loading) 0.6f else 1f),
             )
-            if (loading) {
+            if (loading && loadingIndicator == SafeCubeIconButtonLoadingIndicator.Spinner) {
                 CircularProgressIndicator(
                     modifier = Modifier.size(SafeCubeIconSize.Medium),
                     strokeWidth = 2.dp,
@@ -151,6 +178,39 @@ fun SafeCubeIconButton(
             }
         }
     }
+}
+
+@Composable
+private fun rememberLoadingIconRotation(loading: Boolean): Animatable<Float, androidx.compose.animation.core.AnimationVector1D> {
+    val angle = remember { Animatable(0f) }
+    val latestLoading = rememberUpdatedState(loading)
+    LaunchedEffect(Unit) {
+        val motionScale = currentCoroutineContext()[MotionDurationScale]
+        snapshotFlow { latestLoading.value to (motionScale?.scaleFactor ?: 1f) }
+            .collectLatest { (active, scale) ->
+                if (scale <= 0f) {
+                    angle.snapTo(0f)
+                } else if (active) {
+                    var previousFrame: Long? = null
+                    while (true) {
+                        // Infinite-animation policy keeps normal Compose test clocks idle.
+                        val frame = withInfiniteAnimationFrameNanos { it }
+                        previousFrame?.let { previous ->
+                            val turnNanos = SafeCubeMotion.SyncRotation.inWholeNanoseconds.toDouble() * scale
+                            val degrees = (frame - previous) / turnNanos * 360.0
+                            angle.snapTo(((angle.value + degrees) % 360.0).toFloat())
+                        }
+                        previousFrame = frame
+                    }
+                } else if (angle.value > 0f) {
+                    val remainingMillis = (SafeCubeMotion.SyncRotation.inWholeMilliseconds *
+                        (360f - angle.value) / 360f).roundToInt().coerceAtLeast(1)
+                    angle.animateTo(360f, tween(remainingMillis, easing = LinearEasing))
+                    angle.snapTo(0f)
+                }
+            }
+    }
+    return angle
 }
 
 @Composable

@@ -251,6 +251,45 @@ independent of golden selection. Local generation, PNG inspection, human approva
 verification follow the same workflow above. Execution results, including any pending manual
 TalkBack or visual approval, belong to the [M141 report](../sdd/agent-reports/SCDK-M141.md).
 
+## Vault Home coverage after SCDK-M143
+
+`VaultHomeScreenshotTest` adds 16 selected references using the actual Home composition and
+deterministic state fixtures. Existing references are retained byte-for-byte.
+
+Owner refinement on 2026-11-24 changes 22 of the 57 selected images: 15 Home surfaces, four shell
+screens and three navigation-catalog cases. These are intentional consequences of the approved
+composition and shared compact navigation; all 22 PNGs were inspected. The other 35 SHA-256 hashes
+are unchanged, including authentication, splash and the actual sheet body. No new reference was
+added for the four development previews.
+
+| Target | Configuration | Distinct risk |
+| --- | --- | --- |
+| Initial loading, empty | Light EN / Dark ES | Local loading versus device-local empty copy |
+| Content | Light EN / Dark ES | Type icon, title/type hierarchy without date and floating creation |
+| Syncing, retryable offline, terminal protocol | Light EN / Dark ES / Light EN | Local items retained, single top sync/retry action, progress |
+| Draft create/update/delete | Mixed Light ES plus focused Dark EN update / Light ES delete | Rounded status chips, pending banner, sanitized draft failure |
+| Local error | Dark EN empty / Light ES retained items | Error is not confused with empty, cached content remains |
+| Create sheet body | Light EN, 360×280 | Actual production title, close and both item-type controls |
+| Draft and conflict | Dark ES, compact 200%, two cases | Wrapping status labels, icon/text contrast and accessible targets |
+| Remote failure with content | Dark ES, 700×480 | Centered medium-width column and scrollability |
+
+The two 200% list references start at the first secure item (after the conditional pending
+banner) using an injected `LazyListState`; normal-scale references show the initial composition.
+This captures a real scrolled state and keeps the chips under test visible. Dates remain fixed
+synthetic model inputs but are not rendered; no formatting zone or global timezone change exists.
+
+The pinned Layoutlib engine returned a blank frame for `ModalBottomSheet`'s separate window.
+That blank image was rejected. The selected panel reference renders `VaultCreateSheetContent`,
+the same body invoked by the production modal, through a debug-only bridge. It does not claim
+to cover scrim, drag handle or window placement; real modal opening, close, Back, focus return
+and navigation callbacks are verified in `VaultHomeSemanticsTest` on Android.
+
+The four Home development previews (empty/content, each EN light/ES dark) live privately at the
+end of `VaultScreen.kt`; the sheet body keeps its own previews. They do not instantiate Hilt or services.
+Fixtures use fixed synthetic UUIDs, display hints and instants, without secret previews or raw
+diagnostics. TalkBack spoken navigation and human visual approval remain separate evidence in
+the [M143 report](../sdd/agent-reports/SCDK-M143.md).
+
 ## Upstream documentation
 
 - [Compose Preview Screenshot Testing](https://developer.android.com/studio/preview/compose-screenshot-testing)

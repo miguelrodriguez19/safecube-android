@@ -50,6 +50,7 @@ object SafeCubeMotion {
     val Short: Duration = 150.milliseconds
     val Standard: Duration = 250.milliseconds
     val Long: Duration = 350.milliseconds
+    val SyncRotation: Duration = 1000.milliseconds
 
     val Enter: Duration = Standard
     val Exit: Duration = Short

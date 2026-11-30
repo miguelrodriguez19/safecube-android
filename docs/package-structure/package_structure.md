@@ -1,14 +1,10 @@
 # Package Structure
-Updated: 23-11-2026 11:32:52
+Updated: 30-11-2026 03:21:58
 
 ```
 safecube-android/
-├── .build/com/safecube/tooling/
-│   ├── FolderTreeToFile.class
-│   └── Logger.class
 ├── .github/
 │   ├── actions/
-│   ├── scripts/
 │   ├── workflows/
 │   │   ├── codeql.yml
 │   │   ├── dependency-review.yml
@@ -23,7 +19,6 @@ safecube-android/
 ├── app/
 │   ├── src/
 │   │   ├── androidTest/java/com/miguelrodriguez19/safecube/
-│   │   │   ├── test/
 │   │   │   ├── AppearanceThemeInstrumentedTest.kt
 │   │   │   ├── AuthEntryRestorationTest.kt
 │   │   │   ├── AuthEntrySemanticsTest.kt
@@ -39,7 +34,11 @@ safecube-android/
 │   │   │   ├── ResilienceInstrumentedTest.kt
 │   │   │   ├── ResilienceUiStateTest.kt
 │   │   │   ├── SafeCubeShellSemanticsTest.kt
-│   │   │   └── ShellSystemBarsTest.kt
+│   │   │   ├── ShellSystemBarsTest.kt
+│   │   │   ├── VaultHomeFeedbackComponentsTest.kt
+│   │   │   ├── VaultHomeMotionTest.kt
+│   │   │   ├── VaultHomeSemanticsTest.kt
+│   │   │   └── VaultHomeShellSemanticsTest.kt
 │   │   ├── debug/
 │   │   │   ├── java/com/miguelrodriguez19/safecube/app/testsupport/
 │   │   │   │   ├── visual/
@@ -48,6 +47,7 @@ safecube-android/
 │   │   │   │   │   ├── DesignSystemCatalogPreviews.kt
 │   │   │   │   │   ├── SafeCubeMultiPreviews.kt
 │   │   │   │   │   ├── ShellVisualFixtures.kt
+│   │   │   │   │   ├── VaultHomeVisualFixtures.kt
 │   │   │   │   │   ├── VisualRegressionCanaryFixtures.kt
 │   │   │   │   │   ├── VisualRegressionCanaryPreviews.kt
 │   │   │   │   │   ├── VisualRegressionCanarySurface.kt
@@ -138,54 +138,71 @@ safecube-android/
 │   │   │   ├── AuthScreenshotTest.kt
 │   │   │   ├── DesignSystemCatalogScreenshotTest.kt
 │   │   │   ├── ShellScreenshotTest.kt
+│   │   │   ├── VaultHomeScreenshotTest.kt
 │   │   │   └── VisualRegressionCanaryScreenshotTest.kt
-│   │   ├── screenshotTestDebug/reference/com/miguelrodriguez19/safecube/
-│   │   │   ├── visual/
-│   │   │   │   ├── AuthScreenshotTestKt/
-│   │   │   │   │   ├── authLoginIdleLightEnglishPreview_Login idle light English_79477c3f_0.png
-│   │   │   │   │   ├── authLoginLoadingLightEnglishPreview_Login loading light English_bd3d2af4_0.png
-│   │   │   │   │   ├── authLoginMediumLandscapeDarkSpanishPreview_Login medium landscape dark Spanish_4fe9100f_0.png
-│   │   │   │   │   ├── authLoginRetryableDarkSpanishPreview_Login retryable dark Spanish_33b010da_0.png
-│   │   │   │   │   ├── authLoginTerminalLightEnglishPreview_Login terminal light English_46e26788_0.png
-│   │   │   │   │   ├── authSignupCompact200DarkSpanishPreview_Signup compact 200 percent dark Spanish_a33ede63_0.png
-│   │   │   │   │   ├── authSignupValidationLightSpanishPreview_Signup validation light Spanish_dff0052e_0.png
-│   │   │   │   │   ├── authWelcomeDarkSpanishPreview_Welcome dark Spanish_bd4badaa_0.png
-│   │   │   │   │   ├── authWelcomeLightEnglishPreview_Welcome light English_31899fe6_0.png
-│   │   │   │   │   └── authWelcomeLightSpanishCompact200Preview_Welcome light Spanish compact 200 percent_f7f19934_0.png
-│   │   │   │   ├── DesignSystemCatalogScreenshotTestKt/
-│   │   │   │   │   ├── designSystemCatalogActionsPreview_Dark English_7b10707e_0.png
-│   │   │   │   │   ├── designSystemCatalogActionsPreview_Light English_73c2f133_0.png
-│   │   │   │   │   ├── designSystemCatalogConfirmationFontScale200Preview_Confirmation compact 200 percent_cb45eb53_0.png
-│   │   │   │   │   ├── designSystemCatalogConfirmationLoadingPreview_Confirmation loading_d76a9c51_0.png
-│   │   │   │   │   ├── designSystemCatalogConfirmationPreview_Dark English_7b10707e_0.png
-│   │   │   │   │   ├── designSystemCatalogConfirmationPreview_Light English_73c2f133_0.png
-│   │   │   │   │   ├── designSystemCatalogFeedbackAvailabilityPreview_Dark English_7b10707e_0.png
-│   │   │   │   │   ├── designSystemCatalogFeedbackAvailabilityPreview_Light English_73c2f133_0.png
-│   │   │   │   │   ├── designSystemCatalogFeedbackLandscapePreview_Feedback medium landscape_5f6ff22d_0.png
-│   │   │   │   │   ├── designSystemCatalogFeedbackRecoveryPreview_Dark English_7b10707e_0.png
-│   │   │   │   │   ├── designSystemCatalogFeedbackRecoveryPreview_Light English_73c2f133_0.png
-│   │   │   │   │   ├── designSystemCatalogFeedbackResolutionPreview_Dark English_7b10707e_0.png
-│   │   │   │   │   ├── designSystemCatalogFeedbackResolutionPreview_Light English_73c2f133_0.png
-│   │   │   │   │   ├── designSystemCatalogFeedbackStatusPreview_Dark English_7b10707e_0.png
-│   │   │   │   │   ├── designSystemCatalogFeedbackStatusPreview_Light English_73c2f133_0.png
-│   │   │   │   │   ├── designSystemCatalogFieldsFontScale200Preview_Fields compact 200 percent_edc7788c_0.png
-│   │   │   │   │   ├── designSystemCatalogFieldsPreview_Dark English_7b10707e_0.png
-│   │   │   │   │   ├── designSystemCatalogFieldsPreview_Light English_73c2f133_0.png
-│   │   │   │   │   ├── designSystemCatalogFieldsSpanishPreview_Light Spanish_d259c1ae_0.png
-│   │   │   │   │   ├── designSystemCatalogNavigationLandscapePreview_Navigation medium landscape_ed29a39a_0.png
-│   │   │   │   │   ├── designSystemCatalogNavigationPreview_Dark English_7b10707e_0.png
-│   │   │   │   │   └── designSystemCatalogNavigationPreview_Light English_73c2f133_0.png
-│   │   │   │   ├── ShellScreenshotTestKt/
-│   │   │   │   │   ├── shellSettingsLandscapeLightSpanishPreview_Shell settings landscape light Spanish_3eee61d9_0.png
-│   │   │   │   │   ├── shellSettingsSelectedDarkSpanishPreview_Settings selected dark Spanish_fade5553_0.png
-│   │   │   │   │   ├── shellSplashDarkEnglishPreview_Splash dark English_760548e9_0.png
-│   │   │   │   │   ├── shellSplashLightEnglishPreview_Splash light English_9c668469_0.png
-│   │   │   │   │   ├── shellVaultFontScale200DarkSpanishPreview_Shell vault 200 percent dark Spanish_56855144_0.png
-│   │   │   │   │   └── shellVaultSelectedLightEnglishPreview_Vault selected light English_a1061180_0.png
-│   │   │   │   ├── VisualRegressionCanaryScreenshotTestKt/
-│   │   │   │   │   ├── visualRegressionCanaryConfigurationPreview_Compact portrait_47aeb6cc_0.png
-│   │   │   │   │   ├── visualTokenCatalogDarkPreview_Dark tokens_293a429e_0.png
-│   │   │   │   │   └── visualTokenCatalogLightPreview_Light tokens_ff2cccbf_0.png
+│   │   ├── screenshotTestDebug/reference/com/miguelrodriguez19/safecube/visual/
+│   │   │   ├── AuthScreenshotTestKt/
+│   │   │   │   ├── authLoginIdleLightEnglishPreview_Login idle light English_79477c3f_0.png
+│   │   │   │   ├── authLoginLoadingLightEnglishPreview_Login loading light English_bd3d2af4_0.png
+│   │   │   │   ├── authLoginMediumLandscapeDarkSpanishPreview_Login medium landscape dark Spanish_4fe9100f_0.png
+│   │   │   │   ├── authLoginRetryableDarkSpanishPreview_Login retryable dark Spanish_33b010da_0.png
+│   │   │   │   ├── authLoginTerminalLightEnglishPreview_Login terminal light English_46e26788_0.png
+│   │   │   │   ├── authSignupCompact200DarkSpanishPreview_Signup compact 200 percent dark Spanish_a33ede63_0.png
+│   │   │   │   ├── authSignupValidationLightSpanishPreview_Signup validation light Spanish_dff0052e_0.png
+│   │   │   │   ├── authWelcomeDarkSpanishPreview_Welcome dark Spanish_bd4badaa_0.png
+│   │   │   │   ├── authWelcomeLightEnglishPreview_Welcome light English_31899fe6_0.png
+│   │   │   │   └── authWelcomeLightSpanishCompact200Preview_Welcome light Spanish compact 200 percent_f7f19934_0.png
+│   │   │   ├── DesignSystemCatalogScreenshotTestKt/
+│   │   │   │   ├── designSystemCatalogActionsPreview_Dark English_7b10707e_0.png
+│   │   │   │   ├── designSystemCatalogActionsPreview_Light English_73c2f133_0.png
+│   │   │   │   ├── designSystemCatalogConfirmationFontScale200Preview_Confirmation compact 200 percent_cb45eb53_0.png
+│   │   │   │   ├── designSystemCatalogConfirmationLoadingPreview_Confirmation loading_d76a9c51_0.png
+│   │   │   │   ├── designSystemCatalogConfirmationPreview_Dark English_7b10707e_0.png
+│   │   │   │   ├── designSystemCatalogConfirmationPreview_Light English_73c2f133_0.png
+│   │   │   │   ├── designSystemCatalogFeedbackAvailabilityPreview_Dark English_7b10707e_0.png
+│   │   │   │   ├── designSystemCatalogFeedbackAvailabilityPreview_Light English_73c2f133_0.png
+│   │   │   │   ├── designSystemCatalogFeedbackLandscapePreview_Feedback medium landscape_5f6ff22d_0.png
+│   │   │   │   ├── designSystemCatalogFeedbackRecoveryPreview_Dark English_7b10707e_0.png
+│   │   │   │   ├── designSystemCatalogFeedbackRecoveryPreview_Light English_73c2f133_0.png
+│   │   │   │   ├── designSystemCatalogFeedbackResolutionPreview_Dark English_7b10707e_0.png
+│   │   │   │   ├── designSystemCatalogFeedbackResolutionPreview_Light English_73c2f133_0.png
+│   │   │   │   ├── designSystemCatalogFeedbackStatusPreview_Dark English_7b10707e_0.png
+│   │   │   │   ├── designSystemCatalogFeedbackStatusPreview_Light English_73c2f133_0.png
+│   │   │   │   ├── designSystemCatalogFieldsFontScale200Preview_Fields compact 200 percent_edc7788c_0.png
+│   │   │   │   ├── designSystemCatalogFieldsPreview_Dark English_7b10707e_0.png
+│   │   │   │   ├── designSystemCatalogFieldsPreview_Light English_73c2f133_0.png
+│   │   │   │   ├── designSystemCatalogFieldsSpanishPreview_Light Spanish_d259c1ae_0.png
+│   │   │   │   ├── designSystemCatalogNavigationLandscapePreview_Navigation medium landscape_ed29a39a_0.png
+│   │   │   │   ├── designSystemCatalogNavigationPreview_Dark English_7b10707e_0.png
+│   │   │   │   └── designSystemCatalogNavigationPreview_Light English_73c2f133_0.png
+│   │   │   ├── ShellScreenshotTestKt/
+│   │   │   │   ├── shellSettingsLandscapeLightSpanishPreview_Shell settings landscape light Spanish_3eee61d9_0.png
+│   │   │   │   ├── shellSettingsSelectedDarkSpanishPreview_Settings selected dark Spanish_fade5553_0.png
+│   │   │   │   ├── shellSplashDarkEnglishPreview_Splash dark English_760548e9_0.png
+│   │   │   │   ├── shellSplashLightEnglishPreview_Splash light English_9c668469_0.png
+│   │   │   │   ├── shellVaultFontScale200DarkSpanishPreview_Shell vault 200 percent dark Spanish_56855144_0.png
+│   │   │   │   └── shellVaultSelectedLightEnglishPreview_Vault selected light English_a1061180_0.png
+│   │   │   ├── VaultHomeScreenshotTestKt/
+│   │   │   │   ├── vaultHomeCompact200DarkSpanishPreview_Vault home compact 200 percent dark Spanish_18fa3169_0.png
+│   │   │   │   ├── vaultHomeConflictCompact200DarkSpanishPreview_Vault home conflict compact 200 percent dark Spanish_1fa255fc_0.png
+│   │   │   │   ├── vaultHomeContentDarkSpanishPreview_Vault home content dark Spanish_67b9f6b4_0.png
+│   │   │   │   ├── vaultHomeContentLightEnglishPreview_Vault home content light English_6ca011e4_0.png
+│   │   │   │   ├── vaultHomeCreateSheetContentLightEnglishPreview_Vault home create sheet content light English_44b009b1_0.png
+│   │   │   │   ├── vaultHomeDeleteDraftPreview_Vault home delete draft light Spanish_71ba62db_0.png
+│   │   │   │   ├── vaultHomeEmptyDarkSpanishPreview_Vault home empty dark Spanish_182be723_0.png
+│   │   │   │   ├── vaultHomeLoadingLightEnglishPreview_Vault home loading light English_68fb5c6b_0.png
+│   │   │   │   ├── vaultHomeLocalErrorEmptyDarkEnglishPreview_Vault home local error empty dark English_8a01ede5_0.png
+│   │   │   │   ├── vaultHomeLocalErrorRetainedItemsLightSpanishPreview_Vault home local error retained items light Spanish_231489e5_0.png
+│   │   │   │   ├── vaultHomeMediumLandscapeDarkSpanishPreview_Vault home medium landscape dark Spanish_0ff67e31_0.png
+│   │   │   │   ├── vaultHomeMixedDraftTypesLightSpanishPreview_Vault home mixed draft create update delete light Spanish_17f38b65_0.png
+│   │   │   │   ├── vaultHomeOfflineRetryableDarkSpanishPreview_Vault home offline retryable dark Spanish_1ea21ca7_0.png
+│   │   │   │   ├── vaultHomeSyncingLightEnglishPreview_Vault home syncing light English_fbf3d1d8_0.png
+│   │   │   │   ├── vaultHomeTerminalLightEnglishPreview_Vault home terminal light English_544e3031_0.png
+│   │   │   │   └── vaultHomeUpdateDraftPreview_Vault home update draft dark English_d9057efe_0.png
+│   │   │   └── VisualRegressionCanaryScreenshotTestKt/
+│   │   │       ├── visualRegressionCanaryConfigurationPreview_Compact portrait_47aeb6cc_0.png
+│   │   │       ├── visualTokenCatalogDarkPreview_Dark tokens_293a429e_0.png
+│   │   │       └── visualTokenCatalogLightPreview_Light tokens_ff2cccbf_0.png
 │   │   └── test/java/com/miguelrodriguez19/safecube/
 │   │       ├── app/
 │   │       │   ├── appearance/
@@ -218,238 +235,124 @@ safecube-android/
 │   └── proguard-rules.pro
 ├── buildSrc/
 │   ├── build/
-│   │   ├── classes/kotlin/
-│   │   │   ├── main/
-│   │   │   │   ├── com/miguelrodriguez19/safecube/buildlogic/
-│   │   │   │   │   ├── AppVersion.class
-│   │   │   │   │   ├── AppVersionComparator$compareVersionNames$1.class
-│   │   │   │   │   ├── AppVersionComparator$compareVersionNames$2.class
-│   │   │   │   │   ├── AppVersionComparator$compareVersionNames$3.class
-│   │   │   │   │   ├── AppVersionComparator$ParsedSemVer$Companion.class
-│   │   │   │   │   ├── AppVersionComparator$ParsedSemVer.class
-│   │   │   │   │   ├── AppVersionComparator.class
-│   │   │   │   │   ├── AppVersionParser.class
-│   │   │   │   │   ├── GenerateLogoVectorDrawablesTask.class
-│   │   │   │   │   ├── LogoAssetContract$SvgAsset.class
-│   │   │   │   │   ├── LogoAssetContract$Transform.class
-│   │   │   │   │   ├── LogoAssetContract.class
-│   │   │   │   │   ├── ReleaseSigningConfig.class
-│   │   │   │   │   ├── ReleaseSigningCredentials.class
-│   │   │   │   │   └── VerifyLogoGeometryTask.class
-│   │   │   │   └── META-INF/
-│   │   │   │       └── buildSrc.kotlin_module
-│   │   │   └── test/
-│   │   │       ├── com/miguelrodriguez19/safecube/buildlogic/
-│   │   │       │   ├── AppVersionTest$rejects a missing property$exception$1.class
-│   │   │       │   ├── AppVersionTest$rejects a version code that does not increase$exception$1.class
-│   │   │       │   ├── AppVersionTest$rejects a version name that changes only build metadata$exception$1.class
-│   │   │       │   ├── AppVersionTest$rejects a version name that does not increase$exception$1.class
-│   │   │       │   ├── AppVersionTest$rejects an empty property$exception$1.class
-│   │   │       │   ├── AppVersionTest$rejects an invalid semver$exception$1.class
-│   │   │       │   ├── AppVersionTest$rejects an invalid version code$exception$1.class
-│   │   │       │   ├── AppVersionTest.class
-│   │   │       │   ├── ReleaseSigningConfigTest$rejects blank values as missing configuration$exception$1.class
-│   │   │       │   ├── ReleaseSigningConfigTest$rejects partial release signing configuration$exception$1.class
-│   │   │       │   ├── ReleaseSigningConfigTest$requires an existing keystore for verification$exception$1.class
-│   │   │       │   └── ReleaseSigningConfigTest.class
-│   │   │       └── META-INF/
-│   │   │           └── buildSrc_test.kotlin_module
-│   │   ├── kotlin/
-│   │   │   ├── compileKotlin/
-│   │   │   │   ├── cacheable/
-│   │   │   │   │   ├── caches-jvm/
-│   │   │   │   │   │   ├── inputs/
-│   │   │   │   │   │   │   ├── source-to-output.tab
-│   │   │   │   │   │   │   ├── source-to-output.tab.keystream
-│   │   │   │   │   │   │   ├── source-to-output.tab.keystream.len
-│   │   │   │   │   │   │   ├── source-to-output.tab.len
-│   │   │   │   │   │   │   ├── source-to-output.tab.values.at
-│   │   │   │   │   │   │   ├── source-to-output.tab_i
-│   │   │   │   │   │   │   └── source-to-output.tab_i.len
-│   │   │   │   │   │   ├── jvm/kotlin/
-│   │   │   │   │   │   │   ├── class-attributes.tab
-│   │   │   │   │   │   │   ├── class-attributes.tab.keystream
-│   │   │   │   │   │   │   ├── class-attributes.tab.keystream.len
-│   │   │   │   │   │   │   ├── class-attributes.tab.len
-│   │   │   │   │   │   │   ├── class-attributes.tab.values.at
-│   │   │   │   │   │   │   ├── class-attributes.tab_i
-│   │   │   │   │   │   │   ├── class-attributes.tab_i.len
-│   │   │   │   │   │   │   ├── class-fq-name-to-source.tab
-│   │   │   │   │   │   │   ├── class-fq-name-to-source.tab.keystream
-│   │   │   │   │   │   │   ├── class-fq-name-to-source.tab.keystream.len
-│   │   │   │   │   │   │   ├── class-fq-name-to-source.tab.len
-│   │   │   │   │   │   │   ├── class-fq-name-to-source.tab.values.at
-│   │   │   │   │   │   │   ├── class-fq-name-to-source.tab_i
-│   │   │   │   │   │   │   ├── class-fq-name-to-source.tab_i.len
-│   │   │   │   │   │   │   ├── constants.tab
-│   │   │   │   │   │   │   ├── constants.tab.keystream
-│   │   │   │   │   │   │   ├── constants.tab.keystream.len
-│   │   │   │   │   │   │   ├── constants.tab.len
-│   │   │   │   │   │   │   ├── constants.tab.values.at
-│   │   │   │   │   │   │   ├── constants.tab_i
-│   │   │   │   │   │   │   ├── constants.tab_i.len
-│   │   │   │   │   │   │   ├── internal-name-to-source.tab
-│   │   │   │   │   │   │   ├── internal-name-to-source.tab.keystream
-│   │   │   │   │   │   │   ├── internal-name-to-source.tab.keystream.len
-│   │   │   │   │   │   │   ├── internal-name-to-source.tab.len
-│   │   │   │   │   │   │   ├── internal-name-to-source.tab.values.at
-│   │   │   │   │   │   │   ├── internal-name-to-source.tab_i
-│   │   │   │   │   │   │   ├── internal-name-to-source.tab_i.len
-│   │   │   │   │   │   │   ├── proto.tab
-│   │   │   │   │   │   │   ├── proto.tab.keystream
-│   │   │   │   │   │   │   ├── proto.tab.keystream.len
-│   │   │   │   │   │   │   ├── proto.tab.len
-│   │   │   │   │   │   │   ├── proto.tab.values.at
-│   │   │   │   │   │   │   ├── proto.tab_i
-│   │   │   │   │   │   │   ├── proto.tab_i.len
-│   │   │   │   │   │   │   ├── source-to-classes.tab
-│   │   │   │   │   │   │   ├── source-to-classes.tab.keystream
-│   │   │   │   │   │   │   ├── source-to-classes.tab.keystream.len
-│   │   │   │   │   │   │   ├── source-to-classes.tab.len
-│   │   │   │   │   │   │   ├── source-to-classes.tab.values.at
-│   │   │   │   │   │   │   ├── source-to-classes.tab_i
-│   │   │   │   │   │   │   ├── source-to-classes.tab_i.len
-│   │   │   │   │   │   │   ├── subtypes.tab
-│   │   │   │   │   │   │   ├── subtypes.tab.keystream
-│   │   │   │   │   │   │   ├── subtypes.tab.keystream.len
-│   │   │   │   │   │   │   ├── subtypes.tab.len
-│   │   │   │   │   │   │   ├── subtypes.tab.values.at
-│   │   │   │   │   │   │   ├── subtypes.tab_i
-│   │   │   │   │   │   │   ├── subtypes.tab_i.len
-│   │   │   │   │   │   │   ├── supertypes.tab
-│   │   │   │   │   │   │   ├── supertypes.tab.keystream
-│   │   │   │   │   │   │   ├── supertypes.tab.keystream.len
-│   │   │   │   │   │   │   ├── supertypes.tab.len
-│   │   │   │   │   │   │   ├── supertypes.tab.values.at
-│   │   │   │   │   │   │   ├── supertypes.tab_i
-│   │   │   │   │   │   │   └── supertypes.tab_i.len
-│   │   │   │   │   │   └── lookups/
-│   │   │   │   │   │       ├── counters.tab
-│   │   │   │   │   │       ├── file-to-id.tab
-│   │   │   │   │   │       ├── file-to-id.tab.keystream
-│   │   │   │   │   │       ├── file-to-id.tab.keystream.len
-│   │   │   │   │   │       ├── file-to-id.tab.len
-│   │   │   │   │   │       ├── file-to-id.tab.values.at
-│   │   │   │   │   │       ├── file-to-id.tab_i
-│   │   │   │   │   │       ├── file-to-id.tab_i.len
-│   │   │   │   │   │       ├── id-to-file.tab
-│   │   │   │   │   │       ├── id-to-file.tab.keystream
-│   │   │   │   │   │       ├── id-to-file.tab.keystream.len
-│   │   │   │   │   │       ├── id-to-file.tab.len
-│   │   │   │   │   │       ├── id-to-file.tab.values.at
-│   │   │   │   │   │       ├── id-to-file.tab_i
-│   │   │   │   │   │       ├── id-to-file.tab_i.len
-│   │   │   │   │   │       ├── lookups.tab
-│   │   │   │   │   │       ├── lookups.tab.keystream
-│   │   │   │   │   │       ├── lookups.tab.keystream.len
-│   │   │   │   │   │       ├── lookups.tab.len
-│   │   │   │   │   │       ├── lookups.tab.values.at
-│   │   │   │   │   │       ├── lookups.tab_i
-│   │   │   │   │   │       └── lookups.tab_i.len
-│   │   │   │   │   └── last-build.bin
-│   │   │   │   └── classpath-snapshot/
-│   │   │   │       └── shrunk-classpath-snapshot.bin
-│   │   │   └── compileTestKotlin/
-│   │   │       ├── cacheable/
-│   │   │       │   ├── caches-jvm/
-│   │   │       │   │   ├── inputs/
-│   │   │       │   │   │   ├── source-to-output.tab
-│   │   │       │   │   │   ├── source-to-output.tab.keystream
-│   │   │       │   │   │   ├── source-to-output.tab.keystream.len
-│   │   │       │   │   │   ├── source-to-output.tab.len
-│   │   │       │   │   │   ├── source-to-output.tab.values.at
-│   │   │       │   │   │   ├── source-to-output.tab_i
-│   │   │       │   │   │   └── source-to-output.tab_i.len
-│   │   │       │   │   ├── jvm/kotlin/
-│   │   │       │   │   │   ├── class-attributes.tab
-│   │   │       │   │   │   ├── class-attributes.tab.keystream
-│   │   │       │   │   │   ├── class-attributes.tab.keystream.len
-│   │   │       │   │   │   ├── class-attributes.tab.len
-│   │   │       │   │   │   ├── class-attributes.tab.values.at
-│   │   │       │   │   │   ├── class-attributes.tab_i
-│   │   │       │   │   │   ├── class-attributes.tab_i.len
-│   │   │       │   │   │   ├── class-fq-name-to-source.tab
-│   │   │       │   │   │   ├── class-fq-name-to-source.tab.keystream
-│   │   │       │   │   │   ├── class-fq-name-to-source.tab.keystream.len
-│   │   │       │   │   │   ├── class-fq-name-to-source.tab.len
-│   │   │       │   │   │   ├── class-fq-name-to-source.tab.values.at
-│   │   │       │   │   │   ├── class-fq-name-to-source.tab_i
-│   │   │       │   │   │   ├── class-fq-name-to-source.tab_i.len
-│   │   │       │   │   │   ├── internal-name-to-source.tab
-│   │   │       │   │   │   ├── internal-name-to-source.tab.keystream
-│   │   │       │   │   │   ├── internal-name-to-source.tab.keystream.len
-│   │   │       │   │   │   ├── internal-name-to-source.tab.len
-│   │   │       │   │   │   ├── internal-name-to-source.tab.values.at
-│   │   │       │   │   │   ├── internal-name-to-source.tab_i
-│   │   │       │   │   │   ├── internal-name-to-source.tab_i.len
-│   │   │       │   │   │   ├── proto.tab
-│   │   │       │   │   │   ├── proto.tab.keystream
-│   │   │       │   │   │   ├── proto.tab.keystream.len
-│   │   │       │   │   │   ├── proto.tab.len
-│   │   │       │   │   │   ├── proto.tab.values.at
-│   │   │       │   │   │   ├── proto.tab_i
-│   │   │       │   │   │   ├── proto.tab_i.len
-│   │   │       │   │   │   ├── source-to-classes.tab
-│   │   │       │   │   │   ├── source-to-classes.tab.keystream
-│   │   │       │   │   │   ├── source-to-classes.tab.keystream.len
-│   │   │       │   │   │   ├── source-to-classes.tab.len
-│   │   │       │   │   │   ├── source-to-classes.tab.values.at
-│   │   │       │   │   │   ├── source-to-classes.tab_i
-│   │   │       │   │   │   └── source-to-classes.tab_i.len
-│   │   │       │   │   └── lookups/
-│   │   │       │   │       ├── counters.tab
-│   │   │       │   │       ├── file-to-id.tab
-│   │   │       │   │       ├── file-to-id.tab.keystream
-│   │   │       │   │       ├── file-to-id.tab.keystream.len
-│   │   │       │   │       ├── file-to-id.tab.len
-│   │   │       │   │       ├── file-to-id.tab.values.at
-│   │   │       │   │       ├── file-to-id.tab_i
-│   │   │       │   │       ├── file-to-id.tab_i.len
-│   │   │       │   │       ├── id-to-file.tab
-│   │   │       │   │       ├── id-to-file.tab.keystream
-│   │   │       │   │       ├── id-to-file.tab.keystream.len
-│   │   │       │   │       ├── id-to-file.tab.len
-│   │   │       │   │       ├── id-to-file.tab.values.at
-│   │   │       │   │       ├── id-to-file.tab_i
-│   │   │       │   │       ├── id-to-file.tab_i.len
-│   │   │       │   │       ├── lookups.tab
-│   │   │       │   │       ├── lookups.tab.keystream
-│   │   │       │   │       ├── lookups.tab.keystream.len
-│   │   │       │   │       ├── lookups.tab.len
-│   │   │       │   │       ├── lookups.tab.values.at
-│   │   │       │   │       ├── lookups.tab_i
-│   │   │       │   │       └── lookups.tab_i.len
-│   │   │       │   └── last-build.bin
-│   │   │       ├── classpath-snapshot/
-│   │   │       │   └── shrunk-classpath-snapshot.bin
-│   │   │       └── local-state/
+│   │   ├── classes/kotlin/main/
+│   │   │   ├── com/miguelrodriguez19/safecube/buildlogic/
+│   │   │   │   ├── AppVersion.class
+│   │   │   │   ├── AppVersionComparator$compareVersionNames$1.class
+│   │   │   │   ├── AppVersionComparator$compareVersionNames$2.class
+│   │   │   │   ├── AppVersionComparator$compareVersionNames$3.class
+│   │   │   │   ├── AppVersionComparator$ParsedSemVer$Companion.class
+│   │   │   │   ├── AppVersionComparator$ParsedSemVer.class
+│   │   │   │   ├── AppVersionComparator.class
+│   │   │   │   ├── AppVersionParser.class
+│   │   │   │   ├── GenerateLogoVectorDrawablesTask.class
+│   │   │   │   ├── LogoAssetContract$SvgAsset.class
+│   │   │   │   ├── LogoAssetContract$Transform.class
+│   │   │   │   ├── LogoAssetContract.class
+│   │   │   │   ├── ReleaseSigningConfig.class
+│   │   │   │   ├── ReleaseSigningCredentials.class
+│   │   │   │   └── VerifyLogoGeometryTask.class
+│   │   │   └── META-INF/
+│   │   │       └── buildSrc.kotlin_module
+│   │   ├── kotlin/compileKotlin/
+│   │   │   ├── cacheable/
+│   │   │   │   ├── caches-jvm/
+│   │   │   │   │   ├── inputs/
+│   │   │   │   │   │   ├── source-to-output.tab
+│   │   │   │   │   │   ├── source-to-output.tab.keystream
+│   │   │   │   │   │   ├── source-to-output.tab.keystream.len
+│   │   │   │   │   │   ├── source-to-output.tab.len
+│   │   │   │   │   │   ├── source-to-output.tab.values.at
+│   │   │   │   │   │   ├── source-to-output.tab_i
+│   │   │   │   │   │   └── source-to-output.tab_i.len
+│   │   │   │   │   ├── jvm/kotlin/
+│   │   │   │   │   │   ├── class-attributes.tab
+│   │   │   │   │   │   ├── class-attributes.tab.keystream
+│   │   │   │   │   │   ├── class-attributes.tab.keystream.len
+│   │   │   │   │   │   ├── class-attributes.tab.len
+│   │   │   │   │   │   ├── class-attributes.tab.values.at
+│   │   │   │   │   │   ├── class-attributes.tab_i
+│   │   │   │   │   │   ├── class-attributes.tab_i.len
+│   │   │   │   │   │   ├── class-fq-name-to-source.tab
+│   │   │   │   │   │   ├── class-fq-name-to-source.tab.keystream
+│   │   │   │   │   │   ├── class-fq-name-to-source.tab.keystream.len
+│   │   │   │   │   │   ├── class-fq-name-to-source.tab.len
+│   │   │   │   │   │   ├── class-fq-name-to-source.tab.values.at
+│   │   │   │   │   │   ├── class-fq-name-to-source.tab_i
+│   │   │   │   │   │   ├── class-fq-name-to-source.tab_i.len
+│   │   │   │   │   │   ├── constants.tab
+│   │   │   │   │   │   ├── constants.tab.keystream
+│   │   │   │   │   │   ├── constants.tab.keystream.len
+│   │   │   │   │   │   ├── constants.tab.len
+│   │   │   │   │   │   ├── constants.tab.values.at
+│   │   │   │   │   │   ├── constants.tab_i
+│   │   │   │   │   │   ├── constants.tab_i.len
+│   │   │   │   │   │   ├── internal-name-to-source.tab
+│   │   │   │   │   │   ├── internal-name-to-source.tab.keystream
+│   │   │   │   │   │   ├── internal-name-to-source.tab.keystream.len
+│   │   │   │   │   │   ├── internal-name-to-source.tab.len
+│   │   │   │   │   │   ├── internal-name-to-source.tab.values.at
+│   │   │   │   │   │   ├── internal-name-to-source.tab_i
+│   │   │   │   │   │   ├── internal-name-to-source.tab_i.len
+│   │   │   │   │   │   ├── proto.tab
+│   │   │   │   │   │   ├── proto.tab.keystream
+│   │   │   │   │   │   ├── proto.tab.keystream.len
+│   │   │   │   │   │   ├── proto.tab.len
+│   │   │   │   │   │   ├── proto.tab.values.at
+│   │   │   │   │   │   ├── proto.tab_i
+│   │   │   │   │   │   ├── proto.tab_i.len
+│   │   │   │   │   │   ├── source-to-classes.tab
+│   │   │   │   │   │   ├── source-to-classes.tab.keystream
+│   │   │   │   │   │   ├── source-to-classes.tab.keystream.len
+│   │   │   │   │   │   ├── source-to-classes.tab.len
+│   │   │   │   │   │   ├── source-to-classes.tab.values.at
+│   │   │   │   │   │   ├── source-to-classes.tab_i
+│   │   │   │   │   │   ├── source-to-classes.tab_i.len
+│   │   │   │   │   │   ├── subtypes.tab
+│   │   │   │   │   │   ├── subtypes.tab.keystream
+│   │   │   │   │   │   ├── subtypes.tab.keystream.len
+│   │   │   │   │   │   ├── subtypes.tab.len
+│   │   │   │   │   │   ├── subtypes.tab.values.at
+│   │   │   │   │   │   ├── subtypes.tab_i
+│   │   │   │   │   │   ├── subtypes.tab_i.len
+│   │   │   │   │   │   ├── supertypes.tab
+│   │   │   │   │   │   ├── supertypes.tab.keystream
+│   │   │   │   │   │   ├── supertypes.tab.keystream.len
+│   │   │   │   │   │   ├── supertypes.tab.len
+│   │   │   │   │   │   ├── supertypes.tab.values.at
+│   │   │   │   │   │   ├── supertypes.tab_i
+│   │   │   │   │   │   └── supertypes.tab_i.len
+│   │   │   │   │   └── lookups/
+│   │   │   │   │       ├── counters.tab
+│   │   │   │   │       ├── file-to-id.tab
+│   │   │   │   │       ├── file-to-id.tab.keystream
+│   │   │   │   │       ├── file-to-id.tab.keystream.len
+│   │   │   │   │       ├── file-to-id.tab.len
+│   │   │   │   │       ├── file-to-id.tab.values.at
+│   │   │   │   │       ├── file-to-id.tab_i
+│   │   │   │   │       ├── file-to-id.tab_i.len
+│   │   │   │   │       ├── id-to-file.tab
+│   │   │   │   │       ├── id-to-file.tab.keystream
+│   │   │   │   │       ├── id-to-file.tab.keystream.len
+│   │   │   │   │       ├── id-to-file.tab.len
+│   │   │   │   │       ├── id-to-file.tab.values.at
+│   │   │   │   │       ├── id-to-file.tab_i
+│   │   │   │   │       ├── id-to-file.tab_i.len
+│   │   │   │   │       ├── lookups.tab
+│   │   │   │   │       ├── lookups.tab.keystream
+│   │   │   │   │       ├── lookups.tab.keystream.len
+│   │   │   │   │       ├── lookups.tab.len
+│   │   │   │   │       ├── lookups.tab.values.at
+│   │   │   │   │       ├── lookups.tab_i
+│   │   │   │   │       └── lookups.tab_i.len
+│   │   │   │   └── last-build.bin
+│   │   │   └── classpath-snapshot/
+│   │   │       └── shrunk-classpath-snapshot.bin
 │   │   ├── libs/
 │   │   │   └── buildSrc.jar
 │   │   ├── pluginDescriptors/
-│   │   ├── pluginUnderTestMetadata/
-│   │   ├── reports/tests/test/
-│   │   │   ├── classes/
-│   │   │   │   ├── com.miguelrodriguez19.safecube.buildlogic.AppVersionTest.html
-│   │   │   │   └── com.miguelrodriguez19.safecube.buildlogic.ReleaseSigningConfigTest.html
-│   │   │   ├── css/
-│   │   │   │   ├── base-style.css
-│   │   │   │   └── style.css
-│   │   │   ├── js/
-│   │   │   │   └── report.js
-│   │   │   ├── packages/
-│   │   │   │   └── com.miguelrodriguez19.safecube.buildlogic.html
-│   │   │   └── index.html
-│   │   ├── test-results/test/
-│   │   │   ├── binary/
-│   │   │   │   ├── output.bin
-│   │   │   │   ├── output.bin.idx
-│   │   │   │   └── results.bin
-│   │   │   ├── TEST-com.miguelrodriguez19.safecube.buildlogic.AppVersionTest.xml
-│   │   │   └── TEST-com.miguelrodriguez19.safecube.buildlogic.ReleaseSigningConfigTest.xml
-│   │   └── tmp/
-│   │       ├── jar/
-│   │       │   └── MANIFEST.MF
-│   │       └── test/
+│   │   └── tmp/jar/
+│   │       └── MANIFEST.MF
 │   ├── src/
 │   │   ├── main/kotlin/com/miguelrodriguez19/safecube/buildlogic/
 │   │   │   ├── AppVersion.kt
@@ -513,8 +416,6 @@ safecube-android/
 │   │   │       └── domain/session/
 │   │   │           └── SessionManagerImplTest.kt
 │   │   └── build.gradle.kts
-│   ├── build/reports/cyclonedx-direct/
-│   │   └── bom.json
 │   ├── crypto/
 │   │   ├── src/
 │   │   │   ├── main/
@@ -682,20 +583,18 @@ safecube-android/
 │   │   │   │   │   ├── StorageMigrations.kt
 │   │   │   │   │   └── StorageTypeConverters.kt
 │   │   │   │   └── AndroidManifest.xml
-│   │   │   └── test/
-│   │   │       ├── java/com/miguelrodriguez19/safecube/core/storage/
-│   │   │       │   ├── local/
-│   │   │       │   │   ├── SecureItemDraftEntityMapperTest.kt
-│   │   │       │   │   ├── SecureItemDraftLocalStorageTest.kt
-│   │   │       │   │   ├── SecureItemLocalStorageTest.kt
-│   │   │       │   │   └── SecureItemOfficializationIntegrationTest.kt
-│   │   │       │   ├── SecureItemDaoIntegrationTest.kt
-│   │   │       │   ├── SecureItemDraftDaoIntegrationTest.kt
-│   │   │       │   ├── SecureItemDraftTypeDbTest.kt
-│   │   │       │   ├── SecureItemSyncCheckpointDaoIntegrationTest.kt
-│   │   │       │   ├── StorageMigrationsIntegrationTest.kt
-│   │   │       │   └── StorageTypeConvertersTest.kt
-│   │   │       └── resources/
+│   │   │   └── test/java/com/miguelrodriguez19/safecube/core/storage/
+│   │   │       ├── local/
+│   │   │       │   ├── SecureItemDraftEntityMapperTest.kt
+│   │   │       │   ├── SecureItemDraftLocalStorageTest.kt
+│   │   │       │   ├── SecureItemLocalStorageTest.kt
+│   │   │       │   └── SecureItemOfficializationIntegrationTest.kt
+│   │   │       ├── SecureItemDaoIntegrationTest.kt
+│   │   │       ├── SecureItemDraftDaoIntegrationTest.kt
+│   │   │       ├── SecureItemDraftTypeDbTest.kt
+│   │   │       ├── SecureItemSyncCheckpointDaoIntegrationTest.kt
+│   │   │       ├── StorageMigrationsIntegrationTest.kt
+│   │   │       └── StorageTypeConvertersTest.kt
 │   │   └── build.gradle.kts
 │   ├── ui/
 │   │   ├── src/
@@ -704,6 +603,7 @@ safecube-android/
 │   │   │   │   │   ├── component/
 │   │   │   │   │   │   ├── SafeCubeButton.kt
 │   │   │   │   │   │   ├── SafeCubeFeedback.kt
+│   │   │   │   │   │   ├── SafeCubeFloatingActionButton.kt
 │   │   │   │   │   │   ├── SafeCubeScaffold.kt
 │   │   │   │   │   │   ├── SafeCubeStructure.kt
 │   │   │   │   │   │   ├── SafeCubeTextField.kt
@@ -742,266 +642,263 @@ safecube-android/
 │   │   │           ├── SafeCubeThemeTest.kt
 │   │   │           └── SafeCubeTokensTest.kt
 │   │   └── build.gradle.kts
-│   ├── vault/
-│   │   ├── data/quickunlock/
-│   │   ├── src/
-│   │   │   ├── main/
-│   │   │   │   ├── java/com/miguelrodriguez19/safecube/core/vault/
-│   │   │   │   │   ├── data/
-│   │   │   │   │   │   ├── codec/
-│   │   │   │   │   │   │   ├── JsonSecureItemContentCodec.kt
-│   │   │   │   │   │   │   ├── NoteSecureItemContentJsonAdapter.kt
-│   │   │   │   │   │   │   ├── PasswordSecureItemContentJsonAdapter.kt
-│   │   │   │   │   │   │   └── SecureItemContentJsonAdapter.kt
-│   │   │   │   │   │   ├── crypto/
-│   │   │   │   │   │   │   ├── SecureItemCryptoContextProvider.kt
-│   │   │   │   │   │   │   ├── SecureItemPayloadAadFactory.kt
-│   │   │   │   │   │   │   ├── SecureItemPayloadEnvelopeIdentityReader.kt
-│   │   │   │   │   │   │   ├── SecureItemPayloadEnvelopeV1Codec.kt
-│   │   │   │   │   │   │   └── VaultItemCipher.kt
-│   │   │   │   │   │   ├── local/
-│   │   │   │   │   │   │   ├── AutoLockPreferences.kt
-│   │   │   │   │   │   │   ├── AutoLockTimeoutRepositoryImpl.kt
-│   │   │   │   │   │   │   ├── EncryptedVaultInitializationPrefs.kt
-│   │   │   │   │   │   │   ├── EncryptedVaultKeyMaterialPrefs.kt
-│   │   │   │   │   │   │   ├── PendingVaultInitializationCodec.kt
-│   │   │   │   │   │   │   ├── PendingVaultInitializationStore.kt
-│   │   │   │   │   │   │   └── VaultKeyMaterialCache.kt
-│   │   │   │   │   │   ├── quickunlock/
-│   │   │   │   │   │   │   ├── AndroidKeystoreQuickUnlockAdapter.kt
-│   │   │   │   │   │   │   ├── AndroidQuickUnlockKeyStorePlatformImpl.kt
-│   │   │   │   │   │   │   ├── QuickUnlockAliasFactory.kt
-│   │   │   │   │   │   │   ├── QuickUnlockAndroidKeyStorePlatform.kt
-│   │   │   │   │   │   │   ├── QuickUnlockEnvelopeCodec.kt
-│   │   │   │   │   │   │   ├── QuickUnlockKeyStore.kt
-│   │   │   │   │   │   │   ├── QuickUnlockManagerImpl.kt
-│   │   │   │   │   │   │   ├── QuickUnlockPreferences.kt
-│   │   │   │   │   │   │   └── QuickUnlockStore.kt
-│   │   │   │   │   │   ├── remote/
-│   │   │   │   │   │   │   ├── RemoteSecureItemDataSource.kt
-│   │   │   │   │   │   │   └── RemoteVaultKeyMaterialDataSource.kt
-│   │   │   │   │   │   └── session/
-│   │   │   │   │   │       ├── LocalVaultDataCleanerImpl.kt
-│   │   │   │   │   │       ├── PendingQuickUnlockEnrollmentStore.kt
-│   │   │   │   │   │       ├── QuickUnlockKeyMaterialAccess.kt
-│   │   │   │   │   │       ├── VaultInMemoryKekStore.kt
-│   │   │   │   │   │       └── VaultSessionManagerImpl.kt
-│   │   │   │   │   ├── di/
-│   │   │   │   │   │   └── VaultModule.kt
-│   │   │   │   │   ├── domain/
-│   │   │   │   │   │   ├── codec/
-│   │   │   │   │   │   │   ├── SecureItemContentCodec.kt
-│   │   │   │   │   │   │   ├── SecureItemContentDecodeError.kt
-│   │   │   │   │   │   │   └── SecureItemContentDecodeResult.kt
-│   │   │   │   │   │   ├── config/
-│   │   │   │   │   │   │   └── VaultCryptoDefaults.kt
-│   │   │   │   │   │   ├── model/
-│   │   │   │   │   │   │   ├── initialize/
-│   │   │   │   │   │   │   │   ├── PendingVaultInitialization.kt
-│   │   │   │   │   │   │   │   ├── PendingVaultInitializationStatus.kt
-│   │   │   │   │   │   │   │   ├── PendingVaultRecoveryKeyResult.kt
-│   │   │   │   │   │   │   │   ├── VaultInitializeError.kt
-│   │   │   │   │   │   │   │   └── VaultInitializeResult.kt
-│   │   │   │   │   │   │   ├── passphrase/
-│   │   │   │   │   │   │   │   ├── ChangeVaultPassphraseError.kt
-│   │   │   │   │   │   │   │   └── ChangeVaultPassphraseResult.kt
-│   │   │   │   │   │   │   ├── quickunlock/
-│   │   │   │   │   │   │   │   └── VaultUnlockProvenance.kt
-│   │   │   │   │   │   │   ├── remote/
-│   │   │   │   │   │   │   │   ├── request/
-│   │   │   │   │   │   │   │   │   ├── RemoteCreateSecureItemRequest.kt
-│   │   │   │   │   │   │   │   │   ├── RemoteDeleteSecureItemRequest.kt
-│   │   │   │   │   │   │   │   │   └── RemoteUpdateSecureItemRequest.kt
-│   │   │   │   │   │   │   │   ├── result/
-│   │   │   │   │   │   │   │   │   ├── RemoteCreateSecureItemResult.kt
-│   │   │   │   │   │   │   │   │   ├── RemoteDeleteSecureItemResult.kt
-│   │   │   │   │   │   │   │   │   ├── RemoteUpdateSecureItemResult.kt
-│   │   │   │   │   │   │   │   │   ├── SecureItemRemoteResult.kt
-│   │   │   │   │   │   │   │   │   └── VaultKeyMaterialRemoteResult.kt
-│   │   │   │   │   │   │   │   ├── MasterWrapperUpdateConfirmation.kt
-│   │   │   │   │   │   │   │   ├── RemoteListVaultItemsRequestParams.kt
-│   │   │   │   │   │   │   │   ├── RemoteSecureItem.kt
-│   │   │   │   │   │   │   │   ├── RemoteSecureItemChangesPage.kt
-│   │   │   │   │   │   │   │   ├── RemoteSecureItemSummary.kt
-│   │   │   │   │   │   │   │   └── VersionedVaultKeyMaterial.kt
-│   │   │   │   │   │   │   ├── secureitem/
-│   │   │   │   │   │   │   │   ├── crud/
-│   │   │   │   │   │   │   │   │   ├── ObserveSecureItemDetailResult.kt
-│   │   │   │   │   │   │   │   │   ├── ObserveSecureItemDraftDetailResult.kt
-│   │   │   │   │   │   │   │   │   ├── SecureItemCrudError.kt
-│   │   │   │   │   │   │   │   │   ├── SecureItemDetail.kt
-│   │   │   │   │   │   │   │   │   ├── SecureItemDraftDetail.kt
-│   │   │   │   │   │   │   │   │   ├── SecureItemMutationResult.kt
-│   │   │   │   │   │   │   │   │   ├── SecureNoteDraft.kt
-│   │   │   │   │   │   │   │   │   ├── SecurePasswordDraft.kt
-│   │   │   │   │   │   │   │   │   ├── VaultItemDraftSummary.kt
-│   │   │   │   │   │   │   │   │   └── VaultItemSummary.kt
-│   │   │   │   │   │   │   │   ├── itemcontent/
-│   │   │   │   │   │   │   │   │   ├── NoteSecureItemContent.kt
-│   │   │   │   │   │   │   │   │   ├── PasswordSecureItemContent.kt
-│   │   │   │   │   │   │   │   │   └── SecureItemContent.kt
-│   │   │   │   │   │   │   │   ├── EncodedSecureItemContent.kt
-│   │   │   │   │   │   │   │   ├── SecureItem.kt
-│   │   │   │   │   │   │   │   ├── SecureItemDraftSyncStatus.kt
-│   │   │   │   │   │   │   │   ├── SecureItemDraftType.kt
-│   │   │   │   │   │   │   │   ├── SecureItemSyncDraft.kt
-│   │   │   │   │   │   │   │   ├── SecureItemSyncState.kt
-│   │   │   │   │   │   │   │   └── SecureItemType.kt
-│   │   │   │   │   │   │   ├── sync/
-│   │   │   │   │   │   │   │   ├── draft/
-│   │   │   │   │   │   │   │   │   ├── DiscardSecureItemDraftResult.kt
-│   │   │   │   │   │   │   │   │   └── PrepareSecureItemDraftForSyncResult.kt
-│   │   │   │   │   │   │   │   ├── pull/
-│   │   │   │   │   │   │   │   │   ├── PullVaultDeltaApplyResults.kt
-│   │   │   │   │   │   │   │   │   ├── PullVaultDeltaError.kt
-│   │   │   │   │   │   │   │   │   └── PullVaultDeltaResult.kt
-│   │   │   │   │   │   │   │   ├── push/
-│   │   │   │   │   │   │   │   │   ├── PushLocalVaultChangesError.kt
-│   │   │   │   │   │   │   │   │   ├── PushLocalVaultChangesInternal.kt
-│   │   │   │   │   │   │   │   │   └── PushLocalVaultChangesResult.kt
-│   │   │   │   │   │   │   │   ├── VaultSyncError.kt
-│   │   │   │   │   │   │   │   └── VaultSyncResult.kt
-│   │   │   │   │   │   │   ├── unlock/
-│   │   │   │   │   │   │   │   ├── VaultUnlockError.kt
-│   │   │   │   │   │   │   │   └── VaultUnlockResult.kt
-│   │   │   │   │   │   │   ├── AutoLockTimeout.kt
-│   │   │   │   │   │   │   ├── UnlockedKeyring.kt
-│   │   │   │   │   │   │   ├── VaultKeyMaterial.kt
-│   │   │   │   │   │   │   └── VaultState.kt
-│   │   │   │   │   │   ├── quickunlock/
-│   │   │   │   │   │   │   ├── QuickUnlockAccountSessionValidator.kt
-│   │   │   │   │   │   │   └── QuickUnlockManager.kt
-│   │   │   │   │   │   ├── repository/
-│   │   │   │   │   │   │   ├── AutoLockTimeoutRepository.kt
-│   │   │   │   │   │   │   ├── PendingVaultInitializationRepository.kt
-│   │   │   │   │   │   │   ├── SecureItemDraftRepository.kt
-│   │   │   │   │   │   │   ├── SecureItemRemoteRepository.kt
-│   │   │   │   │   │   │   ├── SecureItemRepository.kt
-│   │   │   │   │   │   │   ├── VaultKeyMaterialLocalReadResult.kt
-│   │   │   │   │   │   │   ├── VaultKeyMaterialLocalRepository.kt
-│   │   │   │   │   │   │   └── VaultKeyMaterialRemoteRepository.kt
-│   │   │   │   │   │   ├── service/
-│   │   │   │   │   │   │   ├── EncryptedSecureItemPayload.kt
-│   │   │   │   │   │   │   ├── SecureItemCryptoError.kt
-│   │   │   │   │   │   │   ├── SecureItemCryptoService.kt
-│   │   │   │   │   │   │   ├── SecureItemDecryptionResult.kt
-│   │   │   │   │   │   │   ├── SecureItemEncryptionResult.kt
-│   │   │   │   │   │   │   └── SecureItemPayloadIdentityReader.kt
-│   │   │   │   │   │   ├── session/
-│   │   │   │   │   │   │   ├── LocalVaultDataCleaner.kt
-│   │   │   │   │   │   │   ├── VaultKekProvider.kt
-│   │   │   │   │   │   │   ├── VaultLockReason.kt
-│   │   │   │   │   │   │   └── VaultSessionManager.kt
-│   │   │   │   │   │   └── usecase/
-│   │   │   │   │   │       ├── secureitem/
-│   │   │   │   │   │       │   ├── note/
-│   │   │   │   │   │       │   │   ├── CreateSecureNoteUseCase.kt
-│   │   │   │   │   │       │   │   ├── NoteDraftToContentMapper.kt
-│   │   │   │   │   │       │   │   └── UpdateSecureNoteUseCase.kt
-│   │   │   │   │   │       │   ├── password/
-│   │   │   │   │   │       │   │   ├── CreateSecurePasswordUseCase.kt
-│   │   │   │   │   │       │   │   ├── PasswordDraftToContentMapper.kt
-│   │   │   │   │   │       │   │   └── UpdateSecurePasswordUseCase.kt
-│   │   │   │   │   │       │   ├── CurrentInstantProvider.kt
-│   │   │   │   │   │       │   ├── ObserveSecureItemDetailUseCase.kt
-│   │   │   │   │   │       │   ├── ObserveSecureItemDraftDetailUseCase.kt
-│   │   │   │   │   │       │   ├── ObserveVaultDraftSummariesUseCase.kt
-│   │   │   │   │   │       │   ├── ObserveVaultItemSummariesUseCase.kt
-│   │   │   │   │   │       │   ├── SecureItemDraftMutationCoordinator.kt
-│   │   │   │   │   │       │   ├── SecureItemIdGenerator.kt
-│   │   │   │   │   │       │   ├── SecureItemMutationIdGenerator.kt
-│   │   │   │   │   │       │   └── SoftDeleteSecureItemUseCase.kt
-│   │   │   │   │   │       ├── sync/
-│   │   │   │   │   │       │   ├── draft/
-│   │   │   │   │   │       │   │   ├── DiscardSecureItemDraftUseCase.kt
-│   │   │   │   │   │       │   │   ├── PrepareSecureItemDraftForSyncUseCase.kt
-│   │   │   │   │   │       │   │   ├── SecureItemDraftPolicyMappings.kt
-│   │   │   │   │   │       │   │   └── SecureItemDraftSyncCoordinator.kt
-│   │   │   │   │   │       │   ├── pull/
-│   │   │   │   │   │       │   │   ├── PullVaultDeltaMappings.kt
-│   │   │   │   │   │       │   │   └── PullVaultDeltaUseCase.kt
-│   │   │   │   │   │       │   ├── push/
-│   │   │   │   │   │       │   │   ├── PushLocalVaultChangesMappings.kt
-│   │   │   │   │   │       │   │   └── PushLocalVaultChangesUseCase.kt
-│   │   │   │   │   │       │   ├── ObserveVaultDirtyStateUseCase.kt
-│   │   │   │   │   │       │   ├── ObserveVaultSyncingUseCase.kt
-│   │   │   │   │   │       │   ├── SyncVaultNowUseCase.kt
-│   │   │   │   │   │       │   ├── VaultSyncExecutionLock.kt
-│   │   │   │   │   │       │   └── VaultSyncUseCase.kt
-│   │   │   │   │   │       └── vault/
-│   │   │   │   │   │           ├── ChangeVaultPassphraseUseCase.kt
-│   │   │   │   │   │           ├── VaultInitializeUseCase.kt
-│   │   │   │   │   │           ├── VaultUnlocker.kt
-│   │   │   │   │   │           └── VaultUnlockUseCase.kt
-│   │   │   │   │   └── src/main/java/com/miguelrodriguez19/safecube/core/vault/domain/usecase/vault/
-│   │   │   │   └── AndroidManifest.xml
-│   │   │   └── test/java/com/miguelrodriguez19/safecube/core/vault/
-│   │   │       ├── data/
-│   │   │       │   ├── codec/
-│   │   │       │   │   ├── JsonSecureItemContentCodecTest.kt
-│   │   │       │   │   └── SecureItemContentJsonAdapterTest.kt
-│   │   │       │   ├── crypto/
-│   │   │       │   │   ├── SecureItemCryptoContextProviderTest.kt
-│   │   │       │   │   ├── SecureItemPayloadAadFactoryTest.kt
-│   │   │       │   │   ├── SecureItemPayloadEnvelopeV1CodecTest.kt
-│   │   │       │   │   └── VaultItemCipherTest.kt
-│   │   │       │   ├── local/
-│   │   │       │   │   ├── AutoLockTimeoutRepositoryImplTest.kt
-│   │   │       │   │   ├── PendingVaultInitializationCodecTest.kt
-│   │   │       │   │   ├── PendingVaultInitializationStoreTest.kt
-│   │   │       │   │   └── VaultKeyMaterialCacheTest.kt
-│   │   │       │   ├── quickunlock/
-│   │   │       │   │   ├── AndroidKeystoreQuickUnlockAdapterTest.kt
-│   │   │       │   │   ├── QuickUnlockAliasFactoryTest.kt
-│   │   │       │   │   ├── QuickUnlockEnvelopeCodecTest.kt
-│   │   │       │   │   ├── QuickUnlockManagerImplTest.kt
-│   │   │       │   │   └── QuickUnlockStoreTest.kt
-│   │   │       │   ├── remote/
-│   │   │       │   │   ├── RemoteSecureItemDataSourceIntegrationTest.kt
-│   │   │       │   │   ├── RemoteSecureItemDataSourceTest.kt
-│   │   │       │   │   ├── RemoteVaultKeyMaterialDataSourceIntegrationTest.kt
-│   │   │       │   │   └── RemoteVaultKeyMaterialDataSourceTest.kt
-│   │   │       │   └── session/
-│   │   │       │       ├── LocalVaultDataCleanerImplTest.kt
-│   │   │       │       ├── PendingQuickUnlockEnrollmentStoreTest.kt
-│   │   │       │       ├── VaultInMemoryKekStoreTest.kt
-│   │   │       │       └── VaultSessionManagerImplTest.kt
-│   │   │       ├── domain/
-│   │   │       │   ├── model/secureitem/
-│   │   │       │   │   ├── itemcontent/
-│   │   │       │   │   │   └── NoteSecureItemContentTest.kt
-│   │   │       │   │   ├── SecureItemContentTest.kt
-│   │   │       │   │   ├── SecureItemSyncDraftTest.kt
-│   │   │       │   │   └── SecureItemTest.kt
-│   │   │       │   ├── session/
-│   │   │       │   └── usecase/
-│   │   │       │       ├── draft/
-│   │   │       │       │   ├── DiscardSecureItemDraftUseCaseTest.kt
-│   │   │       │       │   ├── PrepareSecureItemDraftForSyncUseCaseTest.kt
-│   │   │       │       │   └── SecureItemDraftSyncCoordinatorTest.kt
-│   │   │       │       ├── note/
-│   │   │       │       │   └── NoteDraftToContentMapperTest.kt
-│   │   │       │       ├── password/
-│   │   │       │       │   └── PasswordDraftToContentMapperTest.kt
-│   │   │       │       ├── sync/pull/
-│   │   │       │       │   └── PullVaultDeltaMappingsTest.kt
-│   │   │       │       ├── vault/
-│   │   │       │       │   └── ChangeVaultPassphraseUseCaseTest.kt
-│   │   │       │       ├── ObserveSecureItemDetailUseCaseTest.kt
-│   │   │       │       ├── ObserveSecureItemDraftDetailUseCaseTest.kt
-│   │   │       │       ├── ObserveVaultDirtyStateUseCaseTest.kt
-│   │   │       │       ├── ObserveVaultDraftSummariesUseCaseTest.kt
-│   │   │       │       ├── PullVaultDeltaUseCaseTest.kt
-│   │   │       │       ├── PushLocalVaultChangesUseCaseTest.kt
-│   │   │       │       ├── SecureItemDraftMutationCoordinatorTest.kt
-│   │   │       │       ├── VaultInitializeRecoveryUseCaseTest.kt
-│   │   │       │       ├── VaultInitializeUseCaseTest.kt
-│   │   │       │       ├── VaultSyncExecutionLockTest.kt
-│   │   │       │       ├── VaultSyncUseCaseTest.kt
-│   │   │       │       └── VaultUnlockUseCaseTest.kt
-│   │   │       └── test/
-│   │   │           └── DraftFirstTestFixtures.kt
-│   │   └── build.gradle.kts
+│   └── vault/
+│       ├── src/
+│       │   ├── main/
+│       │   │   ├── java/com/miguelrodriguez19/safecube/core/vault/
+│       │   │   │   ├── data/
+│       │   │   │   │   ├── codec/
+│       │   │   │   │   │   ├── JsonSecureItemContentCodec.kt
+│       │   │   │   │   │   ├── NoteSecureItemContentJsonAdapter.kt
+│       │   │   │   │   │   ├── PasswordSecureItemContentJsonAdapter.kt
+│       │   │   │   │   │   └── SecureItemContentJsonAdapter.kt
+│       │   │   │   │   ├── crypto/
+│       │   │   │   │   │   ├── SecureItemCryptoContextProvider.kt
+│       │   │   │   │   │   ├── SecureItemPayloadAadFactory.kt
+│       │   │   │   │   │   ├── SecureItemPayloadEnvelopeIdentityReader.kt
+│       │   │   │   │   │   ├── SecureItemPayloadEnvelopeV1Codec.kt
+│       │   │   │   │   │   └── VaultItemCipher.kt
+│       │   │   │   │   ├── local/
+│       │   │   │   │   │   ├── AutoLockPreferences.kt
+│       │   │   │   │   │   ├── AutoLockTimeoutRepositoryImpl.kt
+│       │   │   │   │   │   ├── EncryptedVaultInitializationPrefs.kt
+│       │   │   │   │   │   ├── EncryptedVaultKeyMaterialPrefs.kt
+│       │   │   │   │   │   ├── PendingVaultInitializationCodec.kt
+│       │   │   │   │   │   ├── PendingVaultInitializationStore.kt
+│       │   │   │   │   │   └── VaultKeyMaterialCache.kt
+│       │   │   │   │   ├── quickunlock/
+│       │   │   │   │   │   ├── AndroidKeystoreQuickUnlockAdapter.kt
+│       │   │   │   │   │   ├── AndroidQuickUnlockKeyStorePlatformImpl.kt
+│       │   │   │   │   │   ├── QuickUnlockAliasFactory.kt
+│       │   │   │   │   │   ├── QuickUnlockAndroidKeyStorePlatform.kt
+│       │   │   │   │   │   ├── QuickUnlockEnvelopeCodec.kt
+│       │   │   │   │   │   ├── QuickUnlockKeyStore.kt
+│       │   │   │   │   │   ├── QuickUnlockManagerImpl.kt
+│       │   │   │   │   │   ├── QuickUnlockPreferences.kt
+│       │   │   │   │   │   └── QuickUnlockStore.kt
+│       │   │   │   │   ├── remote/
+│       │   │   │   │   │   ├── RemoteSecureItemDataSource.kt
+│       │   │   │   │   │   └── RemoteVaultKeyMaterialDataSource.kt
+│       │   │   │   │   └── session/
+│       │   │   │   │       ├── LocalVaultDataCleanerImpl.kt
+│       │   │   │   │       ├── PendingQuickUnlockEnrollmentStore.kt
+│       │   │   │   │       ├── QuickUnlockKeyMaterialAccess.kt
+│       │   │   │   │       ├── VaultInMemoryKekStore.kt
+│       │   │   │   │       └── VaultSessionManagerImpl.kt
+│       │   │   │   ├── di/
+│       │   │   │   │   └── VaultModule.kt
+│       │   │   │   └── domain/
+│       │   │   │       ├── codec/
+│       │   │   │       │   ├── SecureItemContentCodec.kt
+│       │   │   │       │   ├── SecureItemContentDecodeError.kt
+│       │   │   │       │   └── SecureItemContentDecodeResult.kt
+│       │   │   │       ├── config/
+│       │   │   │       │   └── VaultCryptoDefaults.kt
+│       │   │   │       ├── model/
+│       │   │   │       │   ├── initialize/
+│       │   │   │       │   │   ├── PendingVaultInitialization.kt
+│       │   │   │       │   │   ├── PendingVaultInitializationStatus.kt
+│       │   │   │       │   │   ├── PendingVaultRecoveryKeyResult.kt
+│       │   │   │       │   │   ├── VaultInitializeError.kt
+│       │   │   │       │   │   └── VaultInitializeResult.kt
+│       │   │   │       │   ├── passphrase/
+│       │   │   │       │   │   ├── ChangeVaultPassphraseError.kt
+│       │   │   │       │   │   └── ChangeVaultPassphraseResult.kt
+│       │   │   │       │   ├── quickunlock/
+│       │   │   │       │   │   └── VaultUnlockProvenance.kt
+│       │   │   │       │   ├── remote/
+│       │   │   │       │   │   ├── request/
+│       │   │   │       │   │   │   ├── RemoteCreateSecureItemRequest.kt
+│       │   │   │       │   │   │   ├── RemoteDeleteSecureItemRequest.kt
+│       │   │   │       │   │   │   └── RemoteUpdateSecureItemRequest.kt
+│       │   │   │       │   │   ├── result/
+│       │   │   │       │   │   │   ├── RemoteCreateSecureItemResult.kt
+│       │   │   │       │   │   │   ├── RemoteDeleteSecureItemResult.kt
+│       │   │   │       │   │   │   ├── RemoteUpdateSecureItemResult.kt
+│       │   │   │       │   │   │   ├── SecureItemRemoteResult.kt
+│       │   │   │       │   │   │   └── VaultKeyMaterialRemoteResult.kt
+│       │   │   │       │   │   ├── MasterWrapperUpdateConfirmation.kt
+│       │   │   │       │   │   ├── RemoteListVaultItemsRequestParams.kt
+│       │   │   │       │   │   ├── RemoteSecureItem.kt
+│       │   │   │       │   │   ├── RemoteSecureItemChangesPage.kt
+│       │   │   │       │   │   ├── RemoteSecureItemSummary.kt
+│       │   │   │       │   │   └── VersionedVaultKeyMaterial.kt
+│       │   │   │       │   ├── secureitem/
+│       │   │   │       │   │   ├── crud/
+│       │   │   │       │   │   │   ├── ObserveSecureItemDetailResult.kt
+│       │   │   │       │   │   │   ├── ObserveSecureItemDraftDetailResult.kt
+│       │   │   │       │   │   │   ├── SecureItemCrudError.kt
+│       │   │   │       │   │   │   ├── SecureItemDetail.kt
+│       │   │   │       │   │   │   ├── SecureItemDraftDetail.kt
+│       │   │   │       │   │   │   ├── SecureItemMutationResult.kt
+│       │   │   │       │   │   │   ├── SecureNoteDraft.kt
+│       │   │   │       │   │   │   ├── SecurePasswordDraft.kt
+│       │   │   │       │   │   │   ├── VaultItemDraftSummary.kt
+│       │   │   │       │   │   │   └── VaultItemSummary.kt
+│       │   │   │       │   │   ├── itemcontent/
+│       │   │   │       │   │   │   ├── NoteSecureItemContent.kt
+│       │   │   │       │   │   │   ├── PasswordSecureItemContent.kt
+│       │   │   │       │   │   │   └── SecureItemContent.kt
+│       │   │   │       │   │   ├── EncodedSecureItemContent.kt
+│       │   │   │       │   │   ├── SecureItem.kt
+│       │   │   │       │   │   ├── SecureItemDraftSyncStatus.kt
+│       │   │   │       │   │   ├── SecureItemDraftType.kt
+│       │   │   │       │   │   ├── SecureItemSyncDraft.kt
+│       │   │   │       │   │   ├── SecureItemSyncState.kt
+│       │   │   │       │   │   └── SecureItemType.kt
+│       │   │   │       │   ├── sync/
+│       │   │   │       │   │   ├── draft/
+│       │   │   │       │   │   │   ├── DiscardSecureItemDraftResult.kt
+│       │   │   │       │   │   │   └── PrepareSecureItemDraftForSyncResult.kt
+│       │   │   │       │   │   ├── pull/
+│       │   │   │       │   │   │   ├── PullVaultDeltaApplyResults.kt
+│       │   │   │       │   │   │   ├── PullVaultDeltaError.kt
+│       │   │   │       │   │   │   └── PullVaultDeltaResult.kt
+│       │   │   │       │   │   ├── push/
+│       │   │   │       │   │   │   ├── PushLocalVaultChangesError.kt
+│       │   │   │       │   │   │   ├── PushLocalVaultChangesInternal.kt
+│       │   │   │       │   │   │   └── PushLocalVaultChangesResult.kt
+│       │   │   │       │   │   ├── VaultSyncError.kt
+│       │   │   │       │   │   └── VaultSyncResult.kt
+│       │   │   │       │   ├── unlock/
+│       │   │   │       │   │   ├── VaultUnlockError.kt
+│       │   │   │       │   │   └── VaultUnlockResult.kt
+│       │   │   │       │   ├── AutoLockTimeout.kt
+│       │   │   │       │   ├── UnlockedKeyring.kt
+│       │   │   │       │   ├── VaultKeyMaterial.kt
+│       │   │   │       │   └── VaultState.kt
+│       │   │   │       ├── quickunlock/
+│       │   │   │       │   ├── QuickUnlockAccountSessionValidator.kt
+│       │   │   │       │   └── QuickUnlockManager.kt
+│       │   │   │       ├── repository/
+│       │   │   │       │   ├── AutoLockTimeoutRepository.kt
+│       │   │   │       │   ├── PendingVaultInitializationRepository.kt
+│       │   │   │       │   ├── SecureItemDraftRepository.kt
+│       │   │   │       │   ├── SecureItemRemoteRepository.kt
+│       │   │   │       │   ├── SecureItemRepository.kt
+│       │   │   │       │   ├── VaultKeyMaterialLocalReadResult.kt
+│       │   │   │       │   ├── VaultKeyMaterialLocalRepository.kt
+│       │   │   │       │   └── VaultKeyMaterialRemoteRepository.kt
+│       │   │   │       ├── service/
+│       │   │   │       │   ├── EncryptedSecureItemPayload.kt
+│       │   │   │       │   ├── SecureItemCryptoError.kt
+│       │   │   │       │   ├── SecureItemCryptoService.kt
+│       │   │   │       │   ├── SecureItemDecryptionResult.kt
+│       │   │   │       │   ├── SecureItemEncryptionResult.kt
+│       │   │   │       │   └── SecureItemPayloadIdentityReader.kt
+│       │   │   │       ├── session/
+│       │   │   │       │   ├── LocalVaultDataCleaner.kt
+│       │   │   │       │   ├── VaultKekProvider.kt
+│       │   │   │       │   ├── VaultLockReason.kt
+│       │   │   │       │   └── VaultSessionManager.kt
+│       │   │   │       └── usecase/
+│       │   │   │           ├── secureitem/
+│       │   │   │           │   ├── note/
+│       │   │   │           │   │   ├── CreateSecureNoteUseCase.kt
+│       │   │   │           │   │   ├── NoteDraftToContentMapper.kt
+│       │   │   │           │   │   └── UpdateSecureNoteUseCase.kt
+│       │   │   │           │   ├── password/
+│       │   │   │           │   │   ├── CreateSecurePasswordUseCase.kt
+│       │   │   │           │   │   ├── PasswordDraftToContentMapper.kt
+│       │   │   │           │   │   └── UpdateSecurePasswordUseCase.kt
+│       │   │   │           │   ├── CurrentInstantProvider.kt
+│       │   │   │           │   ├── ObserveSecureItemDetailUseCase.kt
+│       │   │   │           │   ├── ObserveSecureItemDraftDetailUseCase.kt
+│       │   │   │           │   ├── ObserveVaultDraftSummariesUseCase.kt
+│       │   │   │           │   ├── ObserveVaultItemSummariesUseCase.kt
+│       │   │   │           │   ├── SecureItemDraftMutationCoordinator.kt
+│       │   │   │           │   ├── SecureItemIdGenerator.kt
+│       │   │   │           │   ├── SecureItemMutationIdGenerator.kt
+│       │   │   │           │   └── SoftDeleteSecureItemUseCase.kt
+│       │   │   │           ├── sync/
+│       │   │   │           │   ├── draft/
+│       │   │   │           │   │   ├── DiscardSecureItemDraftUseCase.kt
+│       │   │   │           │   │   ├── PrepareSecureItemDraftForSyncUseCase.kt
+│       │   │   │           │   │   ├── SecureItemDraftPolicyMappings.kt
+│       │   │   │           │   │   └── SecureItemDraftSyncCoordinator.kt
+│       │   │   │           │   ├── pull/
+│       │   │   │           │   │   ├── PullVaultDeltaMappings.kt
+│       │   │   │           │   │   └── PullVaultDeltaUseCase.kt
+│       │   │   │           │   ├── push/
+│       │   │   │           │   │   ├── PushLocalVaultChangesMappings.kt
+│       │   │   │           │   │   └── PushLocalVaultChangesUseCase.kt
+│       │   │   │           │   ├── ObserveVaultDirtyStateUseCase.kt
+│       │   │   │           │   ├── ObserveVaultSyncingUseCase.kt
+│       │   │   │           │   ├── SyncVaultNowUseCase.kt
+│       │   │   │           │   ├── VaultSyncExecutionLock.kt
+│       │   │   │           │   └── VaultSyncUseCase.kt
+│       │   │   │           └── vault/
+│       │   │   │               ├── ChangeVaultPassphraseUseCase.kt
+│       │   │   │               ├── VaultInitializeUseCase.kt
+│       │   │   │               ├── VaultUnlocker.kt
+│       │   │   │               └── VaultUnlockUseCase.kt
+│       │   │   └── AndroidManifest.xml
+│       │   └── test/java/com/miguelrodriguez19/safecube/core/vault/
+│       │       ├── data/
+│       │       │   ├── codec/
+│       │       │   │   ├── JsonSecureItemContentCodecTest.kt
+│       │       │   │   └── SecureItemContentJsonAdapterTest.kt
+│       │       │   ├── crypto/
+│       │       │   │   ├── SecureItemCryptoContextProviderTest.kt
+│       │       │   │   ├── SecureItemPayloadAadFactoryTest.kt
+│       │       │   │   ├── SecureItemPayloadEnvelopeV1CodecTest.kt
+│       │       │   │   └── VaultItemCipherTest.kt
+│       │       │   ├── local/
+│       │       │   │   ├── AutoLockTimeoutRepositoryImplTest.kt
+│       │       │   │   ├── PendingVaultInitializationCodecTest.kt
+│       │       │   │   ├── PendingVaultInitializationStoreTest.kt
+│       │       │   │   └── VaultKeyMaterialCacheTest.kt
+│       │       │   ├── quickunlock/
+│       │       │   │   ├── AndroidKeystoreQuickUnlockAdapterTest.kt
+│       │       │   │   ├── QuickUnlockAliasFactoryTest.kt
+│       │       │   │   ├── QuickUnlockEnvelopeCodecTest.kt
+│       │       │   │   ├── QuickUnlockManagerImplTest.kt
+│       │       │   │   └── QuickUnlockStoreTest.kt
+│       │       │   ├── remote/
+│       │       │   │   ├── RemoteSecureItemDataSourceIntegrationTest.kt
+│       │       │   │   ├── RemoteSecureItemDataSourceTest.kt
+│       │       │   │   ├── RemoteVaultKeyMaterialDataSourceIntegrationTest.kt
+│       │       │   │   └── RemoteVaultKeyMaterialDataSourceTest.kt
+│       │       │   └── session/
+│       │       │       ├── LocalVaultDataCleanerImplTest.kt
+│       │       │       ├── PendingQuickUnlockEnrollmentStoreTest.kt
+│       │       │       ├── VaultInMemoryKekStoreTest.kt
+│       │       │       └── VaultSessionManagerImplTest.kt
+│       │       ├── domain/
+│       │       │   ├── model/secureitem/
+│       │       │   │   ├── itemcontent/
+│       │       │   │   │   └── NoteSecureItemContentTest.kt
+│       │       │   │   ├── SecureItemContentTest.kt
+│       │       │   │   ├── SecureItemSyncDraftTest.kt
+│       │       │   │   └── SecureItemTest.kt
+│       │       │   └── usecase/
+│       │       │       ├── draft/
+│       │       │       │   ├── DiscardSecureItemDraftUseCaseTest.kt
+│       │       │       │   ├── PrepareSecureItemDraftForSyncUseCaseTest.kt
+│       │       │       │   └── SecureItemDraftSyncCoordinatorTest.kt
+│       │       │       ├── note/
+│       │       │       │   └── NoteDraftToContentMapperTest.kt
+│       │       │       ├── password/
+│       │       │       │   └── PasswordDraftToContentMapperTest.kt
+│       │       │       ├── sync/pull/
+│       │       │       │   └── PullVaultDeltaMappingsTest.kt
+│       │       │       ├── vault/
+│       │       │       │   └── ChangeVaultPassphraseUseCaseTest.kt
+│       │       │       ├── ObserveSecureItemDetailUseCaseTest.kt
+│       │       │       ├── ObserveSecureItemDraftDetailUseCaseTest.kt
+│       │       │       ├── ObserveVaultDirtyStateUseCaseTest.kt
+│       │       │       ├── ObserveVaultDraftSummariesUseCaseTest.kt
+│       │       │       ├── PullVaultDeltaUseCaseTest.kt
+│       │       │       ├── PushLocalVaultChangesUseCaseTest.kt
+│       │       │       ├── SecureItemDraftMutationCoordinatorTest.kt
+│       │       │       ├── VaultInitializeRecoveryUseCaseTest.kt
+│       │       │       ├── VaultInitializeUseCaseTest.kt
+│       │       │       ├── VaultSyncExecutionLockTest.kt
+│       │       │       ├── VaultSyncUseCaseTest.kt
+│       │       │       └── VaultUnlockUseCaseTest.kt
+│       │       └── test/
+│       │           └── DraftFirstTestFixtures.kt
+│       └── build.gradle.kts
 ├── docs/
 │   ├── architecture/
 │   │   ├── adr/
@@ -1061,7 +958,8 @@ safecube-android/
 │   │   ├── auth-entry-v1.md
 │   │   ├── brand-guide-v1.md
 │   │   ├── component-catalog-v1.md
-│   │   └── shell-navigation-motion-v1.md
+│   │   ├── shell-navigation-motion-v1.md
+│   │   └── vault-home-v1.md
 │   ├── package-structure/
 │   │   └── package_structure.md
 │   ├── release/
@@ -1096,8 +994,8 @@ safecube-android/
 │   │   ├── features/
 │   │   │   ├── hardening-resilience-v1.md
 │   │   │   └── ui-brand-motion-v1.md
-│   │   ├── product/
-│   │   │   └── v1-product-brief.md
+│   │   └── product/
+│   │       └── v1-product-brief.md
 │   ├── testing/
 │   │   ├── phase-7-resilience-matrix.md
 │   │   ├── testing.md
@@ -1111,44 +1009,42 @@ safecube-android/
 │   │   │   │   ├── AuthLoginContent.kt
 │   │   │   │   └── AuthSignupContent.kt
 │   │   │   ├── main/
-│   │   │   │   ├── java/com/miguelrodriguez19/safecube/feature/auth/
-│   │   │   │   │   ├── presentation/
-│   │   │   │   │   │   ├── component/
-│   │   │   │   │   │   │   ├── AuthActionLabel.kt
-│   │   │   │   │   │   │   ├── AuthFeedback.kt
-│   │   │   │   │   │   │   └── AuthScreenLayout.kt
-│   │   │   │   │   │   ├── gate/ui/
-│   │   │   │   │   │   │   └── PostLoginGateScreen.kt
-│   │   │   │   │   │   ├── login/
-│   │   │   │   │   │   │   ├── action/
-│   │   │   │   │   │   │   │   └── LoginUiAction.kt
-│   │   │   │   │   │   │   ├── event/
-│   │   │   │   │   │   │   │   └── LoginUiEvent.kt
-│   │   │   │   │   │   │   ├── state/
-│   │   │   │   │   │   │   │   └── LoginUiState.kt
-│   │   │   │   │   │   │   ├── ui/
-│   │   │   │   │   │   │   │   └── LoginScreen.kt
-│   │   │   │   │   │   │   └── viewmodel/
-│   │   │   │   │   │   │       └── LoginViewModel.kt
-│   │   │   │   │   │   ├── mapper/
-│   │   │   │   │   │   │   └── AuthUiErrorMapper.kt
-│   │   │   │   │   │   ├── signup/
-│   │   │   │   │   │   │   ├── action/
-│   │   │   │   │   │   │   │   └── SignupUiAction.kt
-│   │   │   │   │   │   │   ├── event/
-│   │   │   │   │   │   │   │   └── SignupUiEvent.kt
-│   │   │   │   │   │   │   ├── state/
-│   │   │   │   │   │   │   │   └── SignupUiState.kt
-│   │   │   │   │   │   │   ├── ui/
-│   │   │   │   │   │   │   │   └── SignupScreen.kt
-│   │   │   │   │   │   │   └── viewmodel/
-│   │   │   │   │   │   │       └── SignupViewModel.kt
+│   │   │   │   ├── java/com/miguelrodriguez19/safecube/feature/auth/presentation/
+│   │   │   │   │   ├── component/
+│   │   │   │   │   │   ├── AuthActionLabel.kt
+│   │   │   │   │   │   ├── AuthFeedback.kt
+│   │   │   │   │   │   └── AuthScreenLayout.kt
+│   │   │   │   │   ├── gate/ui/
+│   │   │   │   │   │   └── PostLoginGateScreen.kt
+│   │   │   │   │   ├── login/
+│   │   │   │   │   │   ├── action/
+│   │   │   │   │   │   │   └── LoginUiAction.kt
+│   │   │   │   │   │   ├── event/
+│   │   │   │   │   │   │   └── LoginUiEvent.kt
 │   │   │   │   │   │   ├── state/
-│   │   │   │   │   │   │   └── AuthUiOperationState.kt
-│   │   │   │   │   │   ├── welcome/ui/
-│   │   │   │   │   │   │   └── WelcomeScreen.kt
-│   │   │   │   │   │   └── AuthTestTags.kt
-│   │   │   │   │   └── screens/
+│   │   │   │   │   │   │   └── LoginUiState.kt
+│   │   │   │   │   │   ├── ui/
+│   │   │   │   │   │   │   └── LoginScreen.kt
+│   │   │   │   │   │   └── viewmodel/
+│   │   │   │   │   │       └── LoginViewModel.kt
+│   │   │   │   │   ├── mapper/
+│   │   │   │   │   │   └── AuthUiErrorMapper.kt
+│   │   │   │   │   ├── signup/
+│   │   │   │   │   │   ├── action/
+│   │   │   │   │   │   │   └── SignupUiAction.kt
+│   │   │   │   │   │   ├── event/
+│   │   │   │   │   │   │   └── SignupUiEvent.kt
+│   │   │   │   │   │   ├── state/
+│   │   │   │   │   │   │   └── SignupUiState.kt
+│   │   │   │   │   │   ├── ui/
+│   │   │   │   │   │   │   └── SignupScreen.kt
+│   │   │   │   │   │   └── viewmodel/
+│   │   │   │   │   │       └── SignupViewModel.kt
+│   │   │   │   │   ├── state/
+│   │   │   │   │   │   └── AuthUiOperationState.kt
+│   │   │   │   │   ├── welcome/ui/
+│   │   │   │   │   │   └── WelcomeScreen.kt
+│   │   │   │   │   └── AuthTestTags.kt
 │   │   │   │   ├── res/
 │   │   │   │   │   ├── values/
 │   │   │   │   │   │   └── strings.xml
@@ -1164,22 +1060,22 @@ safecube-android/
 │   │   │       └── test/
 │   │   │           └── MainDispatcherRule.kt
 │   │   └── build.gradle.kts
-│   ├── build/reports/cyclonedx-direct/
-│   │   └── bom.json
 │   ├── profile/
 │   │   ├── src/main/
-│   │   │   ├── java/com/miguelrodriguez19/safecube/feature/profile/
-│   │   │   │   ├── navigation/
-│   │   │   │   └── presentation/profile/ui/
-│   │   │   │       └── ProfileScreen.kt
+│   │   │   ├── java/com/miguelrodriguez19/safecube/feature/profile/presentation/profile/ui/
+│   │   │   │   └── ProfileScreen.kt
 │   │   │   └── AndroidManifest.xml
 │   │   └── build.gradle.kts
 │   └── vault/
 │       ├── src/
-│       │   ├── debug/java/com/miguelrodriguez19/safecube/feature/vault/testsupport/
-│       │   │   └── ResilienceUiFixtures.kt
+│       │   ├── debug/java/com/miguelrodriguez19/safecube/feature/vault/
+│       │   │   ├── presentation/home/ui/
+│       │   │   └── testsupport/
+│       │   │       ├── ResilienceUiFixtures.kt
+│       │   │       └── VaultCreateSheetPreview.kt
 │       │   ├── main/
 │       │   │   ├── java/com/miguelrodriguez19/safecube/feature/vault/presentation/
+│       │   │   │   ├── component/
 │       │   │   │   ├── create/
 │       │   │   │   │   ├── action/
 │       │   │   │   │   │   └── CreateVaultUiAction.kt
@@ -1248,6 +1144,12 @@ safecube-android/
 │       │   │   │   │   ├── state/
 │       │   │   │   │   │   └── VaultHomeUiState.kt
 │       │   │   │   │   ├── ui/
+│       │   │   │   │   │   ├── VaultCreateSheet.kt
+│       │   │   │   │   │   ├── VaultCreateSheetContent.kt
+│       │   │   │   │   │   ├── VaultHomeList.kt
+│       │   │   │   │   │   ├── VaultHomeSyncFeedback.kt
+│       │   │   │   │   │   ├── VaultHomeTestTags.kt
+│       │   │   │   │   │   ├── VaultItemCard.kt
 │       │   │   │   │   │   └── VaultScreen.kt
 │       │   │   │   │   └── viewmodel/
 │       │   │   │   │       └── VaultHomeViewModel.kt
@@ -1325,7 +1227,6 @@ safecube-android/
 │       │       │   │   └── shared/mutation/
 │       │       │   │       ├── factory/
 │       │       │   │       │   └── SecureItemEditorMutationGatewayFactoryTest.kt
-│       │       │   │       ├── mutation/factory/
 │       │       │   │       └── SecureItemEditorMutationCoordinatorTest.kt
 │       │       │   ├── home/viewmodel/
 │       │       │   │   └── VaultHomeViewModelTest.kt
@@ -1335,7 +1236,6 @@ safecube-android/
 │       │       │   │   └── RecoveryKeyViewModelTest.kt
 │       │       │   ├── settings/viewmodel/
 │       │       │   │   └── SettingsViewModelTest.kt
-│       │       │   ├── shared/editor/
 │       │       │   └── unlock/viewmodel/
 │       │       │       └── UnlockVaultViewModelTest.kt
 │       │       └── test/
@@ -1353,6 +1253,7 @@ safecube-android/
 │   └── verify-release-sbom.sh
 ├── tests/fixtures/gitleaks/
 │   └── allowed-synthetic-secret.txt
+├── .git
 ├── .gitattributes
 ├── .gitignore
 ├── .gitleaks.toml

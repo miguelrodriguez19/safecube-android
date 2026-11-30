@@ -1,5 +1,6 @@
 <resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
     <string name="action_save">Save</string>
+    <string name="design_system_dismiss_notice">Dismiss notice</string>
     <string name="action_cancel">Cancel</string>
     <string name="action_delete">Delete</string>
     <string name="action_understood">Got it</string>

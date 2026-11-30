@@ -57,6 +57,44 @@ solo se ordena después del generador si ambos se solicitan, sin regeneración a
 | SPEC-HARDENING-V1           | NFR-LIFECYCLE-001 | SCDK-M109 / SCDK-M117, SCDK-M125 / SCDK-M131 | `app/src/main/java/com/miguelrodriguez19/safecube/app/presentation/navigation/gate/NavigationGates.kt`, `app/src/main/java/com/miguelrodriguez19/safecube/app/presentation/navigation/gate/viewmodel/PostLoginGateViewModel.kt`, `app/src/main/java/com/miguelrodriguez19/safecube/app/presentation/navigation/host/NavigationGraph.kt`, `app/src/main/java/com/miguelrodriguez19/safecube/app/presentation/navigation/host/NavigationSessionCoordinator.kt`, `app/src/main/java/com/miguelrodriguez19/safecube/app/presentation/navigation/host/NavigationWrapper.kt`, `core/vault/src/main/java/com/miguelrodriguez19/safecube/core/vault/domain/model/initialize/PendingVaultInitializationStatus.kt`, `app/src/debug/java/com/miguelrodriguez19/safecube/app/testsupport/QuickUnlockColdStartProbeService.kt` | `NavigationGatesTest`, `PostLoginGateViewModelTest.live unlocked vault skips destructive refresh and emits home navigation`, `NavigationSessionCoordinatorTest`, `VaultInitializeRecoveryUseCaseTest`, `QuickUnlockDeviceCredentialTest.activityRecreationKeepsLiveSessionAndRemoteProcessStartsLocked`, `./gradlew :core:vault:testDebugUnitTest`, `./gradlew :app:testDebugUnitTest`, `./gradlew :app:pixel2Api30DebugAndroidTest` | VERIFIED | SCDK-M117 evita flashes durante bootstrap; M125 no renderiza rutas restauradas protegidas mientras el proceso nuevo resuelve sesión/vault/registro y prioriza RecoveryKey confirmada. El gate reutiliza una sesión process-local ya desbloqueada sin ejecutar un refresh destructivo ni contactar backend durante la recreación de Activity. M130 acepta el probe multiproceso como evidencia determinista de cold start Locked porque forzar la muerte del paquete principal también mata al runner; la matriz documenta explícitamente esta justificación. |
 | SPEC-HARDENING-V1           | FR-SCOPE-001    | SCDK-M109 / SCDK-M129 | `app/build.gradle.kts`, `app/src/main/java/com/miguelrodriguez19/safecube/app/entrypoint/MainActivity.kt`, `app/src/main/java/com/miguelrodriguez19/safecube/app/presentation/navigation/route/Routes.kt`, `app/src/main/java/com/miguelrodriguez19/safecube/app/presentation/navigation/route/RouteAccessPolicy.kt`, `app/src/main/java/com/miguelrodriguez19/safecube/app/presentation/navigation/host/NavigationGraph.kt`, `app/src/main/java/com/miguelrodriguez19/safecube/app/presentation/navigation/host/NavigationBackPolicy.kt`, `feature/vault/src/main/java/com/miguelrodriguez19/safecube/feature/vault/presentation/shared/navigation/NavigationBar.kt`, `feature/vault/src/main/java/com/miguelrodriguez19/safecube/feature/vault/presentation/home/ui/VaultScreen.kt`, `feature/vault/src/main/java/com/miguelrodriguez19/safecube/feature/vault/presentation/settings/ui/SettingsScreen.kt`, `core/ui/src/main/res/values/strings.xml`, `core/ui/src/main/res/values-es/strings.xml` | `V1ScopePolicyTest`, `NavigationBackPolicyTest`, `NavigationSessionCoordinatorTest`, `MainActivitySmokeTest.cleanLaunchDoesNotExposeDeferredV1Features`, `rg` de rutas/textos aplazados, `./gradlew :app:testDebugUnitTest`, `./gradlew :app:lintDebug`, `./gradlew ciVerify` | VERIFIED | Folders, Profile, App y Error no forman parte de las rutas ni de la navegación v1; Settings expone solo acciones funcionales. Por decisión del owner, `feature:profile` permanece registrado como módulo aplazado, pero `app` no depende de él y un test de política impide volver a exponerlo. |
 
+### Vault Home SCDK-M143 — 2026-11-23
+
+Contrato de presentación: [Vault Home v1](../design/vault-home-v1.md). Resultados y estado real
+por AC: [agent report M143](agent-reports/SCDK-M143.md).
+
+| Requisito | Implementación M143 | Evidencia requerida |
+| --- | --- | --- |
+| `FR-UI-003`, `NFR-UI-002/003` | Shell canónico, creación flotante con panel inferior, lista adaptable y semántica de estados | Tests Compose, previews EN/ES y recorrido TalkBack |
+| `NFR-RESILIENCE-001/002`, `SPEC-VAULT-SYNC-V2` | Disponibilidad local independiente de sync; estado preservado y solicitud inicial no consumida por una guarda de progreso | Tests existentes de Home/sync, regresión de entrada con sync activa y contenido retenido/retry |
+| `SEC-UI-001`, `SEC-PRIVACY-001`, `NFR-UI-004` | Sin secretos ni error raw; copy EN/ES e icono/texto/state description de drafts/conflictos | Fixtures sintéticos, paridad de recursos y tests merged/unmerged |
+| `NFR-UI-005` | Goldens de estados críticos y adaptación | Gate visual read-only y revisión PNG según informe |
+
+Evidencia anterior al refinamiento visual final: `ciVerify` PASS, 795 tests JVM, 17 casos
+instrumentados de Home/shell/resiliencia y 57 referencias visuales (16 nuevas, las 41 anteriores
+con hashes idénticos). Estado de M143: `PARTIAL` por recorrido TalkBack y aprobación visual humana
+pendientes. No se promueve la spec global a `VERIFIED`; no cambia Room, retries, protocolo,
+UiState ni resolución de conflictos. La corrección posterior del ViewModel evita perder la
+solicitud inicial si otra sync está activa, sin añadir refresh periódico o al regresar limpio.
+El informe separa evidencia y revisión pendiente.
+
+Refinamiento del owner (2026-11-24): Home tiene cuatro previews privadas al final de
+`VaultScreen.kt`: vacío/contenido, cada uno EN claro/ES oscuro, sin Hilt/servicios.
+La pantalla usa AppBar libre, banner remoto cerrable sin hueco en idle/progreso y cards sin fecha
+con icono de tipo y chips cálidos. La navegación inferior compacta conserva labels e insets.
+La pantalla delega listado, tarjetas, feedback de sync y panel en componentes
+cohesionados, conservando las firmas y contratos funcionales. El panel mantiene
+sus previews propias; los estados críticos, 200% y ventana media conservan cobertura en goldens.
+Verificación previa, tras la extracción: debug/release y 72 tests del módulo PASS; 17 casos instrumentados
+PASS; `ciVerify` PASS (795 tests JVM, 57 goldens, lint, Kover y release). Las 57 referencias
+conservan su SHA-256; la revisión manual pendiente no se sustituye por estas pruebas.
+
+Verificación final de la composición elegida: `ciVerify` PASS con 797 tests JVM y 57 goldens;
+53/53 casos instrumentados PASS en Pixel_8a API 36 tras reiniciar el emulador que había reportado
+un crash del sistema. Se comprueban cierre y foco del banner, nuevo aviso tras cambios/ciclo,
+fin de vuelta sin bloquear input, escala cero y navegación compacta. Se inspeccionaron los 22
+PNG afectados (15 Home + 7 navegación/shell); las otras 35 referencias conservan su SHA-256.
+Las dos regresiones de sync inicial fallaron antes de corregir la guarda y pasan después.
+
 ### Account entry SCDK-M141 — 2026-11-10
 
 Contrato de composición: [auth entry v1](../design/auth-entry-v1.md). Evidencia y estado real por

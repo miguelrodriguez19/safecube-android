@@ -27,14 +27,15 @@ No component defines a feature-specific palette or domain state machine.
 | Components | Supported states | Accessibility and actions |
 |---|---|---|
 | `SafeCubeButton` | Primary, secondary, text, destructive; default, pressed, focused, disabled, loading | Button role, visible label, minimum 48dp, loading announcement; disabled/loading suppress callbacks |
-| `SafeCubeIconButton` | Default, pressed, focused, disabled, loading | Required localized accessible label, minimum 48dp |
+| `SafeCubeIconButton` | Default, pressed, focused, disabled, loading; spinner default or rotating-icon loading | Required localized accessible label, minimum 48dp; rotation finishes its current turn without extending logical loading; system scale zero skips motion |
+| `SafeCubeFloatingActionButton` (M143) | Enabled/disabled create entry point | Localized accessible label, 56dp target, focus restoration target and guarded disabled callback; uses shared shape/color/elevation tokens |
 | `SafeCubeTextField` | Default, focused, disabled, error; supporting text | Persistent label, editable semantics, keyboard/IME actions, contextual error |
 | `SecretOutlinedTextField` | Masked by default; optional explicit reveal; focused, disabled, error | Localized show/hide action and visibility state; hidden plaintext absent from semantics |
 | `SafeCubeTopAppBar` | Title, optional navigation action, action slot | Heading title; named navigation/action controls |
-| `SafeCubeBottomNavigation` | Selected/unselected, focused, pressed, disabled entries | Tab role, labels, selection and callback; no destination resolution |
-| `SafeCubeScaffold` (M140) | Top/bottom bars, snackbar and content slots | Single-owner safe insets and 16dp content margins; state and navigation remain with callers |
+| `SafeCubeBottomNavigation` | Selected/unselected, focused, pressed, disabled entries; compact 64dp minimum content | Tab role, visible labels, subtle selected-icon background and callback; grows with font scale, owns bottom/horizontal safe insets; no destination resolution |
+| `SafeCubeScaffold` (M140/M143) | Top/bottom bars, snackbar, optional floating action and content slots | Single-owner safe insets and 16dp content margins; FAB sits above navigation; state and navigation remain with callers |
 | `SafeCubeCard`, `SafeCubeItemRow` | Static or actionable; enabled/disabled; interaction feedback; optional row status | Static content has no click action; actionable content has 48dp target; row status is textual and announced |
-| `SafeCubeBanner` | Info, warning, error, offline, draft, conflict, success; optional enabled/loading action | Localized label and message form one reading unit, without a duplicate state description. Polite live region and independently accessible contextual action. Static content uses `announceState = false` to disable live announcements |
+| `SafeCubeBanner` | Info, warning, error, offline, draft, conflict, success; optional enabled/loading action and optional close | Localized label and message form one reading unit, without a duplicate state description. Polite live region and independently accessible action/upper-right close. Close has a localized label and 48dp target. Static content uses `announceState = false` to disable live announcements |
 | `SafeCubeConfirmationDialog` | Normal/destructive, confirming/loading | Heading, confirm/dismiss callbacks; loading blocks duplicate confirmation and dismissal |
 | `SafeCubeProgress` | Indeterminate or explicitly determined | Message and progress semantics |
 | `SafeCubeEmptyState` | Empty, optional action | Heading, explanation and optional named action |

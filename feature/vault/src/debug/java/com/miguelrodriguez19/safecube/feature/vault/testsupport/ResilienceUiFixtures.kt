@@ -1,6 +1,9 @@
 package com.miguelrodriguez19.safecube.feature.vault.testsupport
 
 import androidx.compose.runtime.Composable
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.ui.Modifier
 import com.miguelrodriguez19.safecube.feature.vault.presentation.home.state.VaultHomeUiState
 import com.miguelrodriguez19.safecube.feature.vault.presentation.home.ui.VaultHomeContent
 import com.miguelrodriguez19.safecube.feature.vault.presentation.recovery.action.RecoveryKeyUiAction
@@ -19,6 +22,9 @@ fun ResilienceVaultHomeContent(
     onVault: () -> Unit,
     onSettings: () -> Unit,
     onSyncNow: () -> Unit,
+    modifier: Modifier = Modifier,
+    initialCreateSheetVisible: Boolean = false,
+    listState: LazyListState = rememberLazyListState(),
 ) {
     VaultHomeContent(
         uiState = uiState,
@@ -29,6 +35,9 @@ fun ResilienceVaultHomeContent(
         onVault = onVault,
         onSettings = onSettings,
         onSyncNow = onSyncNow,
+        modifier = modifier,
+        initialCreateSheetVisible = initialCreateSheetVisible,
+        listState = listState,
     )
 }
 

@@ -1,0 +1,572 @@
+package com.miguelrodriguez19.safecube
+
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.State
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.AccessibilityManager
+import androidx.compose.ui.platform.LocalAccessibilityManager
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.assert
+import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsFocused
+import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.isHeading
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.test.printToString
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.miguelrodriguez19.safecube.app.testsupport.visual.VaultHomeVisualScenario
+import com.miguelrodriguez19.safecube.app.testsupport.visual.VaultHomeVisualTheme
+import com.miguelrodriguez19.safecube.app.testsupport.visual.vaultHomeVisualState
+import com.miguelrodriguez19.safecube.core.ui.R as CoreUiR
+import com.miguelrodriguez19.safecube.core.ui.theme.AppearanceMode
+import com.miguelrodriguez19.safecube.core.vault.domain.model.sync.VaultSyncResult
+import com.miguelrodriguez19.safecube.feature.vault.R as VaultR
+import com.miguelrodriguez19.safecube.feature.vault.presentation.home.state.VaultHomeUiState
+import com.miguelrodriguez19.safecube.feature.vault.testsupport.ResilienceVaultHomeContent
+import java.util.Locale
+import java.util.UUID
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+
+private const val SCREEN_TAG = "vault_home_screen"
+private const val SYNC_TAG = "vault_home_sync"
+private const val CREATE_TAG = "vault_home_create"
+private const val CREATE_SHEET_TAG = "vault_home_create_sheet"
+private const val CREATE_PASSWORD_TAG = "vault_home_create_password"
+private const val CREATE_NOTE_TAG = "vault_home_create_note"
+private const val CLOSE_CREATE_SHEET_TAG = "vault_home_close_create_sheet"
+private const val LOCAL_ERROR_TAG = "vault_home_local_error"
+private const val SYNC_FEEDBACK_TAG = "vault_home_sync_feedback"
+private const val SYNC_RESULT_TAG = "vault_home_sync_result"
+private const val DRAFT_DIAGNOSTIC = "fixture-only-draft-diagnostic-7d39"
+private val ITEM_TIMESTAMP_PATTERN = Regex(
+    """(?:\b\d{1,4}[-/.]\d{1,2}[-/.]\d{1,4}\b|\b\d{1,2}:\d{2}\b)""",
+)
+
+private val PASSWORD_ITEM_TAG = itemTag("00000000-0000-0000-0000-000000000101")
+private val NOTE_ITEM_TAG = itemTag("00000000-0000-0000-0000-000000000102")
+private val CREATE_DRAFT_TAG = itemTag("00000000-0000-0000-0000-000000000201")
+private val UPDATE_DRAFT_TAG = itemTag("00000000-0000-0000-0000-000000000202")
+private val DELETE_DRAFT_TAG = itemTag("00000000-0000-0000-0000-000000000203")
+private val CONFLICT_ITEM_TAG = itemTag("00000000-0000-0000-0000-000000000204")
+
+@RunWith(AndroidJUnit4::class)
+class VaultHomeSemanticsTest {
+    @get:Rule
+    val composeRule = createComposeRule()
+
+    @Test
+    fun homeDistinguishesLoadingEmptyContentAndLocalReadError() {
+        val state = mutableStateOf(vaultHomeVisualState(VaultHomeVisualScenario.Loading))
+        setVaultHomeContent(state)
+
+        composeRule.onNodeWithTag(SCREEN_TAG).assertIsDisplayed()
+        composeRule.onNodeWithText(targetContext().getString(CoreUiR.string.vault_home_loading))
+            .assertIsDisplayed()
+
+        composeRule.runOnIdle {
+            state.value = vaultHomeVisualState(VaultHomeVisualScenario.Empty)
+        }
+        composeRule.onNodeWithText(targetContext().getString(VaultR.string.vault_home_empty_local_title))
+            .assertIsDisplayed()
+
+        composeRule.runOnIdle {
+            state.value = vaultHomeVisualState(VaultHomeVisualScenario.Content)
+        }
+        composeRule.onNodeWithTag(PASSWORD_ITEM_TAG).performScrollTo().assertIsDisplayed()
+
+        composeRule.runOnIdle {
+            state.value = vaultHomeVisualState(VaultHomeVisualScenario.LocalErrorWithoutItems)
+        }
+        composeRule.onNodeWithTag(LOCAL_ERROR_TAG).performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag(PASSWORD_ITEM_TAG).assertDoesNotExist()
+    }
+
+    @Test
+    fun localReadErrorRetainsPreviouslyAvailableItems() {
+        val state = mutableStateOf(
+            vaultHomeVisualState(VaultHomeVisualScenario.LocalErrorWithRetainedItems),
+        )
+        setVaultHomeContent(state)
+
+        composeRule.onNodeWithTag(LOCAL_ERROR_TAG).performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag(PASSWORD_ITEM_TAG).performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag(NOTE_ITEM_TAG).performScrollTo().assertIsDisplayed()
+    }
+
+    @Test
+    fun homeContentHasNoListHeadingsOrItemTimestamps() {
+        setVaultHomeContent(
+            uiState = mutableStateOf(vaultHomeVisualState(VaultHomeVisualScenario.Content)),
+        )
+
+        composeRule.onNodeWithTag(PASSWORD_ITEM_TAG).performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag(NOTE_ITEM_TAG).performScrollTo().assertIsDisplayed()
+        composeRule.onAllNodes(isHeading()).assertCountEquals(1)
+        composeRule.onAllNodes(
+            isHeading() and hasAnyAncestor(hasTestTag("vault_home_list")),
+            useUnmergedTree = true,
+        ).assertCountEquals(0)
+
+        listOf(PASSWORD_ITEM_TAG, NOTE_ITEM_TAG).forEach { itemTag ->
+            val itemText = composeRule.onNodeWithTag(itemTag)
+                .fetchSemanticsNode()
+                .config[SemanticsProperties.Text]
+                .joinToString(separator = " ") { it.text }
+            assertFalse(ITEM_TIMESTAMP_PATTERN.containsMatchIn(itemText))
+        }
+    }
+
+    @Test
+    fun retryUsesOneSyncActionAndIsBlockedWhileSyncing() {
+        val state = mutableStateOf(
+            vaultHomeVisualState(VaultHomeVisualScenario.OfflineRetryable),
+        )
+        val actions = mutableListOf<String>()
+        setVaultHomeContent(state, onSyncNow = { actions += "sync" })
+
+        composeRule.onNodeWithTag(PASSWORD_ITEM_TAG).performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag(SYNC_FEEDBACK_TAG).assertIsDisplayed()
+        composeRule.onAllNodesWithTag(SYNC_TAG).assertCountEquals(1)
+        composeRule.onNodeWithTag(SYNC_TAG).assertIsEnabled().performClick()
+        assertEquals(listOf("sync"), actions)
+        composeRule.onNodeWithContentDescription(
+            targetContext().getString(VaultR.string.vault_home_retry_sync),
+        ).assertIsDisplayed()
+        composeRule.onAllNodesWithText(
+            targetContext().getString(VaultR.string.vault_home_retry_sync),
+            useUnmergedTree = true,
+        ).assertCountEquals(0)
+
+        composeRule.runOnIdle {
+            state.value = state.value.copy(isSyncing = true)
+        }
+        composeRule.onNodeWithTag(SYNC_TAG).assertIsNotEnabled()
+        assertEquals(listOf("sync"), actions)
+
+        composeRule.runOnIdle {
+            state.value = vaultHomeVisualState(VaultHomeVisualScenario.Terminal)
+        }
+        composeRule.onNodeWithTag(PASSWORD_ITEM_TAG).performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag(SYNC_FEEDBACK_TAG).assertIsDisplayed()
+        composeRule.onAllNodesWithTag(SYNC_TAG).assertCountEquals(1)
+        composeRule.onNodeWithTag(SYNC_TAG).assertIsEnabled()
+        composeRule.onNodeWithContentDescription(
+            targetContext().getString(CoreUiR.string.sync_now_action),
+        ).assertIsDisplayed()
+        composeRule.onNodeWithContentDescription(
+            targetContext().getString(VaultR.string.vault_home_retry_sync),
+        ).assertDoesNotExist()
+
+    }
+
+    @Test
+    fun syncErrorBannerTakesPriorityOverPendingChanges() {
+        val state = mutableStateOf(
+            vaultHomeVisualState(VaultHomeVisualScenario.OfflineRetryable).copy(isDirty = true),
+        )
+        setVaultHomeContent(state)
+
+        composeRule.onNodeWithTag(SYNC_FEEDBACK_TAG).assertIsDisplayed()
+        composeRule.onNodeWithText(
+            targetContext().getString(CoreUiR.string.sync_error_offline_timeout),
+        ).assertIsDisplayed()
+        composeRule.onNodeWithText(
+            targetContext().getString(VaultR.string.vault_home_sync_pending_description),
+        ).assertDoesNotExist()
+    }
+
+    @Test
+    fun dismissingSyncErrorRestoresSyncFocusAndNextCycleRedisplaysIt() {
+        val state = mutableStateOf(
+            vaultHomeVisualState(VaultHomeVisualScenario.OfflineRetryable),
+        )
+        val dismissLabel = targetContext().getString(CoreUiR.string.design_system_dismiss_notice)
+        setVaultHomeContent(state)
+
+        composeRule.onNodeWithContentDescription(dismissLabel).assertIsDisplayed().performClick()
+        composeRule.onNodeWithTag(SYNC_FEEDBACK_TAG).assertDoesNotExist()
+        composeRule.onNodeWithTag(SYNC_TAG).assertIsFocused()
+
+        composeRule.runOnIdle {
+            state.value = state.value.copy(isSyncing = true)
+        }
+        composeRule.onNodeWithTag(SYNC_FEEDBACK_TAG).assertDoesNotExist()
+        composeRule.runOnIdle {
+            state.value = state.value.copy(isSyncing = false)
+        }
+        composeRule.onNodeWithTag(SYNC_FEEDBACK_TAG).assertIsDisplayed()
+    }
+
+    @Test
+    fun changedPendingDraftIdentityRedisplaysDismissedBanner() {
+        val state = mutableStateOf(
+            vaultHomeVisualState(VaultHomeVisualScenario.MixedDraftTypes),
+        )
+        val dismissLabel = targetContext().getString(CoreUiR.string.design_system_dismiss_notice)
+        setVaultHomeContent(state)
+
+        composeRule.onNodeWithTag(SYNC_FEEDBACK_TAG).assertIsDisplayed()
+        composeRule.onNodeWithContentDescription(dismissLabel).performClick()
+        composeRule.onNodeWithTag(SYNC_FEEDBACK_TAG).assertDoesNotExist()
+
+        composeRule.runOnIdle {
+            state.value = state.value.copy(items = state.value.items.dropLast(1))
+        }
+        composeRule.onNodeWithTag(SYNC_FEEDBACK_TAG).assertIsDisplayed()
+    }
+
+    @Test
+    fun spanishRetryActionHasLocalizedSyncLabel() {
+        setVaultHomeContent(
+            uiState = mutableStateOf(
+                vaultHomeVisualState(VaultHomeVisualScenario.OfflineRetryable),
+            ),
+            localeTag = "es",
+        )
+        composeRule.onNodeWithContentDescription(
+            targetContext().createConfigurationContext(
+                android.content.res.Configuration(targetContext().resources.configuration).apply {
+                    setLocale(Locale.forLanguageTag("es"))
+                },
+            ).getString(VaultR.string.vault_home_retry_sync),
+        ).assertIsDisplayed()
+    }
+
+    @Test
+    fun draftRowsExposeTypeAndConflictStateWithoutRawDiagnostic() {
+        val state = mutableStateOf(
+            vaultHomeVisualState(VaultHomeVisualScenario.MixedDraftTypes),
+        )
+        setVaultHomeContent(state)
+
+        assertStateDescriptionContains(CREATE_DRAFT_TAG, "create")
+        assertStateDescriptionContains(UPDATE_DRAFT_TAG, "update")
+        assertFalse(composeRule.onRoot(useUnmergedTree = true).printToString().contains(DRAFT_DIAGNOSTIC))
+        assertStateDescriptionContains(DELETE_DRAFT_TAG, "delete")
+
+        composeRule.runOnIdle {
+            state.value = vaultHomeVisualState(VaultHomeVisualScenario.ConflictFocus)
+        }
+        assertStateDescriptionContains(CONFLICT_ITEM_TAG, "conflict")
+
+        val semantics = composeRule.onRoot(useUnmergedTree = true).printToString()
+        assertFalse(semantics.contains(DRAFT_DIAGNOSTIC))
+    }
+
+    @Test
+    fun selectingRowsDispatchesTheMatchingIdAndItemType() {
+        val actions = mutableListOf<String>()
+        setVaultHomeContent(
+            uiState = mutableStateOf(vaultHomeVisualState(VaultHomeVisualScenario.Content)),
+            onEditPassword = { actions += "password:$it" },
+            onEditNote = { actions += "note:$it" },
+        )
+
+        composeRule.onNodeWithTag(PASSWORD_ITEM_TAG).performClick()
+        composeRule.onNodeWithTag(NOTE_ITEM_TAG).performScrollTo().performClick()
+
+        assertEquals(
+            listOf(
+                "password:00000000-0000-0000-0000-000000000101",
+                "note:00000000-0000-0000-0000-000000000102",
+            ),
+            actions,
+        )
+    }
+
+    @Test
+    fun createSheetOpensClosesAndDispatchesEachCreateCallbackOnce() {
+        val actions = mutableListOf<String>()
+        setVaultHomeContent(
+            uiState = mutableStateOf(vaultHomeVisualState(VaultHomeVisualScenario.Content)),
+            onCreatePassword = { actions += "password" },
+            onCreateNote = { actions += "note" },
+        )
+
+        composeRule.onNodeWithTag(CREATE_TAG)
+            .performSemanticsAction(SemanticsActions.RequestFocus) { it() }
+            .assertIsFocused()
+            .performClick()
+        composeRule.onNodeWithTag(CREATE_SHEET_TAG).assertIsDisplayed()
+        composeRule.onNodeWithTag(CLOSE_CREATE_SHEET_TAG).performClick()
+        composeRule.onNodeWithTag(CREATE_SHEET_TAG).assertDoesNotExist()
+        waitForCreateActionFocus()
+
+        composeRule.onNodeWithTag(CREATE_TAG).performClick()
+        composeRule.onNodeWithTag(CREATE_PASSWORD_TAG).performClick()
+        composeRule.waitUntil(5_000) { actions.size == 1 }
+        assertEquals(listOf("password"), actions)
+        composeRule.onNodeWithTag(CREATE_SHEET_TAG).assertDoesNotExist()
+
+        composeRule.onNodeWithTag(CREATE_TAG).performClick()
+        composeRule.onNodeWithTag(CREATE_NOTE_TAG).performClick()
+        composeRule.waitUntil(5_000) { actions.size == 2 }
+        assertEquals(listOf("password", "note"), actions)
+        composeRule.onNodeWithTag(CREATE_SHEET_TAG).assertDoesNotExist()
+    }
+
+    @Test
+    fun initiallyVisibleCreateSheetIsTheProductionPanelAndCanClose() {
+        setVaultHomeContent(
+            uiState = mutableStateOf(vaultHomeVisualState(VaultHomeVisualScenario.CreateSheet)),
+            initialCreateSheetVisible = true,
+        )
+
+        composeRule.onNodeWithTag(CREATE_SHEET_TAG).assertIsDisplayed()
+        composeRule.onNodeWithTag(CLOSE_CREATE_SHEET_TAG).performClick()
+        composeRule.onNodeWithTag(CREATE_SHEET_TAG).assertDoesNotExist()
+    }
+
+    @Test
+    fun backDismissesCreateSheetAndRestoresCreateActionFocus() {
+        setVaultHomeContent(mutableStateOf(vaultHomeVisualState(VaultHomeVisualScenario.Content)))
+        composeRule.onNodeWithTag(CREATE_TAG).performClick()
+        composeRule.onNodeWithTag(CREATE_SHEET_TAG).assertIsDisplayed()
+        androidx.test.espresso.Espresso.pressBack()
+        composeRule.onNodeWithTag(CREATE_SHEET_TAG).assertDoesNotExist()
+        waitForCreateActionFocus()
+    }
+
+    @Test
+    fun twoHundredPercentSpanishKeepsPrimaryActionsAndDraftRowsReachable() {
+        setVaultHomeContent(
+            uiState = mutableStateOf(
+                vaultHomeVisualState(VaultHomeVisualScenario.MixedDraftTypes),
+            ),
+            localeTag = "es",
+            fontScale = 2f,
+        )
+
+        composeRule.onNodeWithTag(SCREEN_TAG).assertIsDisplayed()
+        composeRule.onNodeWithTag(CREATE_TAG).assertIsDisplayed()
+        composeRule.onNodeWithTag(SYNC_TAG).assertIsDisplayed()
+        composeRule.onNodeWithTag("vault_home_list").performScrollToNode(hasTestTag(DELETE_DRAFT_TAG))
+        composeRule.onNodeWithTag(DELETE_DRAFT_TAG).assertIsDisplayed()
+    }
+
+    @Test
+    fun mediumWindowConfigurationKeepsSyncAndCreateActionsReachable() {
+        setVaultHomeContent(
+            uiState = mutableStateOf(vaultHomeVisualState(VaultHomeVisualScenario.Content)),
+            mediumWindowWidth = 700.dp,
+            mediumWindowHeight = 480.dp,
+        )
+
+        composeRule.onNodeWithTag(SCREEN_TAG).assertIsDisplayed()
+        composeRule.onNodeWithTag(CREATE_TAG).assertIsDisplayed()
+        composeRule.onNodeWithTag(SYNC_TAG).assertIsDisplayed()
+        composeRule.onNodeWithTag(PASSWORD_ITEM_TAG).assertIsDisplayed()
+    }
+
+    @Test
+    fun successSnackbarIsTransitionOnlyAndRepeatedSameResultIsShownAgain() {
+        val success = VaultSyncResult.Success(
+            uploadedCount = 1,
+            downloadedCount = 2,
+            conflictCount = 0,
+        )
+        val state = mutableStateOf(
+            vaultHomeVisualState(VaultHomeVisualScenario.Content).copy(lastSyncResult = success),
+        )
+        val syncRequests = mutableListOf<Unit>()
+        val compositionGeneration = mutableStateOf(0)
+        val accessibilityManager = RecordingAccessibilityManager()
+        setVaultHomeContent(
+            uiState = state,
+            onSyncNow = {
+                syncRequests += Unit
+                state.value = state.value.copy(isSyncing = true)
+            },
+            accessibilityManager = accessibilityManager,
+            compositionGeneration = compositionGeneration,
+        )
+
+        composeRule.onNodeWithTag(SYNC_RESULT_TAG).assertDoesNotExist()
+        runManualSyncAndComplete(state, success, syncRequests)
+        assertEquals(1, syncRequests.size)
+        composeRule.onNodeWithTag(SYNC_RESULT_TAG).assertIsDisplayed()
+        composeRule.runOnIdle {
+            assertTrue(accessibilityManager.requests.any { it.containsText })
+        }
+
+        val recommendedTimeout = accessibilityManager.requests.last().originalTimeoutMillis + 10_000L
+        composeRule.mainClock.advanceTimeBy(accessibilityManager.requests.last().originalTimeoutMillis + 1_000L)
+        composeRule.onNodeWithTag(SYNC_RESULT_TAG).assertIsDisplayed()
+        composeRule.mainClock.advanceTimeBy(recommendedTimeout)
+        composeRule.onNodeWithTag(SYNC_RESULT_TAG).assertDoesNotExist()
+        composeRule.runOnIdle {
+            compositionGeneration.value += 1
+        }
+        composeRule.onNodeWithTag(SYNC_RESULT_TAG).assertDoesNotExist()
+
+        runManualSyncAndComplete(state, success, syncRequests)
+        assertEquals(2, syncRequests.size)
+        composeRule.onNodeWithTag(SYNC_RESULT_TAG).assertIsDisplayed()
+        composeRule.onAllNodesWithTag(SYNC_RESULT_TAG).assertCountEquals(1)
+        composeRule.runOnIdle { state.value = state.value.copy(isSyncing = true) }
+        composeRule.runOnIdle { state.value = state.value.copy(isSyncing = false) }
+        composeRule.onNodeWithTag(SYNC_RESULT_TAG).assertDoesNotExist()
+    }
+
+    @Test
+    fun ignoredManualRequestDoesNotAnnounceALaterAutomaticSync() {
+        val state = mutableStateOf(vaultHomeVisualState(VaultHomeVisualScenario.Content))
+        setVaultHomeContent(state)
+        composeRule.onNodeWithTag(SYNC_TAG).performClick()
+        composeRule.mainClock.advanceTimeBy(64)
+        composeRule.runOnIdle { state.value = state.value.copy(isSyncing = true) }
+        composeRule.runOnIdle {
+            state.value = state.value.copy(
+                isSyncing = false,
+                lastSyncResult = VaultSyncResult.Success(1, 0, 0),
+            )
+        }
+        composeRule.onNodeWithTag(SYNC_RESULT_TAG).assertDoesNotExist()
+    }
+
+    private fun assertStateDescriptionContains(tag: String, expected: String) {
+        composeRule.onNodeWithTag("vault_home_list").performScrollToNode(hasTestTag(tag))
+        val stateDescription = composeRule.onNodeWithTag(tag)
+            .performScrollTo()
+            .fetchSemanticsNode()
+            .config[SemanticsProperties.StateDescription]
+        assertTrue(
+            "Expected $tag stateDescription '$stateDescription' to contain '$expected'",
+            stateDescription.contains(expected, ignoreCase = true),
+        )
+    }
+
+    private fun runManualSyncAndComplete(
+        state: androidx.compose.runtime.MutableState<VaultHomeUiState>,
+        result: VaultSyncResult,
+        syncRequests: MutableList<Unit>,
+    ) {
+        val expectedRequestCount = syncRequests.size + 1
+        composeRule.onNodeWithTag(SYNC_TAG).performClick()
+        composeRule.runOnIdle {
+            state.value = state.value.copy(isSyncing = true)
+        }
+        composeRule.runOnIdle {
+            state.value = state.value.copy(isSyncing = false, lastSyncResult = result)
+        }
+        assertEquals(expectedRequestCount, syncRequests.size)
+    }
+
+    private fun setVaultHomeContent(
+        uiState: State<VaultHomeUiState>,
+        onCreatePassword: () -> Unit = {},
+        onCreateNote: () -> Unit = {},
+        onEditPassword: (UUID) -> Unit = {},
+        onEditNote: (UUID) -> Unit = {},
+        onSyncNow: () -> Unit = {},
+        initialCreateSheetVisible: Boolean = false,
+        localeTag: String = "en",
+        fontScale: Float = 1f,
+        mediumWindowWidth: Dp? = null,
+        mediumWindowHeight: Dp? = null,
+        accessibilityManager: AccessibilityManager? = null,
+        compositionGeneration: State<Int>? = null,
+    ) {
+        composeRule.setContent {
+            VaultHomeVisualTheme(
+                mode = AppearanceMode.Light,
+                localeTag = localeTag,
+                fontScale = fontScale,
+                windowWidthDp = mediumWindowWidth?.value?.toInt(),
+                windowHeightDp = mediumWindowHeight?.value?.toInt(),
+            ) {
+                val renderContent: @Composable () -> Unit = {
+                    ResilienceVaultHomeContent(
+                        uiState = uiState.value,
+                        onCreatePassword = onCreatePassword,
+                        onCreateNote = onCreateNote,
+                        onEditPassword = onEditPassword,
+                        onEditNote = onEditNote,
+                        onVault = {},
+                        onSettings = {},
+                        onSyncNow = onSyncNow,
+                        modifier = Modifier,
+                        initialCreateSheetVisible = initialCreateSheetVisible,
+                    )
+                }
+                val providedContent: @Composable () -> Unit = {
+                    if (accessibilityManager == null) {
+                        renderContent()
+                    } else {
+                        CompositionLocalProvider(
+                            LocalAccessibilityManager provides accessibilityManager,
+                            content = renderContent,
+                        )
+                    }
+                }
+                key(compositionGeneration?.value ?: 0) { providedContent() }
+            }
+        }
+    }
+
+    private fun waitForCreateActionFocus() {
+        composeRule.waitUntil(timeoutMillis = 5_000L) {
+            composeRule.onNodeWithTag(CREATE_TAG)
+                .fetchSemanticsNode()
+                .config[SemanticsProperties.Focused]
+        }
+        composeRule.onNodeWithTag(CREATE_TAG).assertIsFocused()
+    }
+
+    private fun targetContext() =
+        androidx.test.platform.app.InstrumentationRegistry.getInstrumentation().targetContext
+
+}
+
+private data class TimeoutRequest(
+    val originalTimeoutMillis: Long,
+    val containsIcons: Boolean,
+    val containsText: Boolean,
+    val containsControls: Boolean,
+)
+
+private class RecordingAccessibilityManager : AccessibilityManager {
+    val requests = mutableListOf<TimeoutRequest>()
+
+    override fun calculateRecommendedTimeoutMillis(
+        originalTimeoutMillis: Long,
+        containsIcons: Boolean,
+        containsText: Boolean,
+        containsControls: Boolean,
+    ): Long {
+        requests += TimeoutRequest(
+            originalTimeoutMillis = originalTimeoutMillis,
+            containsIcons = containsIcons,
+            containsText = containsText,
+            containsControls = containsControls,
+        )
+        return originalTimeoutMillis + 10_000L
+    }
+}
+
+private fun itemTag(id: String) = "vault_home_item_$id"

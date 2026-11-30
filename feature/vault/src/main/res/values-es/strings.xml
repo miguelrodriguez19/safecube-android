@@ -1,3 +1,14 @@
 <resources>
+    <string name="vault_home_create_action">Crear item</string>
+    <string name="vault_home_create_sheet_title">Crear item</string>
+    <string name="vault_home_close_create_sheet">Cerrar creación de item</string>
+    <string name="vault_home_retry_sync">Reintentar sincronización</string>
+    <string name="vault_home_empty_local_title">Aún no hay elementos guardados aquí</string>
+    <string name="vault_home_empty_local_description">Crea una contraseña o nota segura, o sincroniza para recibir elementos de tu cuenta.</string>
+    <string name="vault_home_sync_pending_description">Hay cambios locales pendientes de sincronización.</string>
+    <string name="vault_home_draft_sync_failure">No se ha podido sincronizar este cambio local.</string>
+    <string name="vault_home_item_state_with_status">%1$s · %2$s</string>
+    <string name="vault_home_sync_complete_counts">Sincronizado ahora: %1$s, %2$s, %3$s.</string>
+    <string name="vault_home_sync_result_counts">Sincronización completada: %1$s, %2$s, %3$s. Algunos cambios locales aún necesitan atención.</string>
     <string name="editor_navigate_back">Atrás</string>
 </resources>

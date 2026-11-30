@@ -31,6 +31,7 @@ fun SafeCubeScaffold(
     topBar: @Composable () -> Unit = EmptyTopBar,
     bottomBar: @Composable () -> Unit = {},
     snackbarHost: @Composable () -> Unit = {},
+    floatingActionButton: @Composable () -> Unit = {},
     content: @Composable BoxScope.() -> Unit,
 ) {
     Scaffold(
@@ -51,6 +52,7 @@ fun SafeCubeScaffold(
         },
         bottomBar = bottomBar,
         snackbarHost = snackbarHost,
+        floatingActionButton = floatingActionButton,
         contentWindowInsets = WindowInsets.safeDrawing,
     ) { innerPadding ->
         Box(

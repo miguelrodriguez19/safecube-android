@@ -1,6 +1,13 @@
 package com.miguelrodriguez19.safecube.core.ui.theme
 
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.CloudOff
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.Description
+import androidx.compose.material.icons.rounded.Edit
+import androidx.compose.material.icons.rounded.Key
+import androidx.compose.material.icons.rounded.SyncProblem
+import androidx.compose.material.icons.rounded.Warning
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material.icons.rounded.Settings
@@ -8,6 +15,13 @@ import androidx.compose.material.icons.rounded.Sync
 import androidx.compose.ui.graphics.vector.ImageVector
 
 object SafeCubeIcons {
+    val Offline: ImageVector = Icons.Rounded.CloudOff
+    val Close: ImageVector = Icons.Rounded.Close
+    val Note: ImageVector = Icons.Rounded.Description
+    val Draft: ImageVector = Icons.Rounded.Edit
+    val Password: ImageVector = Icons.Rounded.Key
+    val SyncProblem: ImageVector = Icons.Rounded.SyncProblem
+    val Warning: ImageVector = Icons.Rounded.Warning
     val Vault: ImageVector = Icons.Rounded.Home
     val Home: ImageVector = Icons.Rounded.Home
     val Settings: ImageVector = Icons.Rounded.Settings

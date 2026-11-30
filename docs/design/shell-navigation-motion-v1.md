@@ -65,7 +65,15 @@ entry decorators. The state-injected `SafeCubeNavigationHost` is also used by de
 Ordinary authorized tab/editor pushes and pops use the fade policy, including Navigation3's
 predictive-pop transition hook. Splash, authentication, bootstrap, recovery and unlock boundaries,
 root replacement and current-entry replacement are instant. There is no slide or size animation.
-Sync uses the canonical loading icon button instead of a manually repeating animation coroutine.
+Owner refinement (2026-11-24): Sync uses the canonical icon button's rotating-icon variant.
+The icon makes linear clockwise one-second turns and completes its current turn after progress
+ends; rotation never extends functional input blocking. Motion scale zero removes rotation and
+waiting. Other icon buttons retain the spinner default.
+
+The canonical bottom navigation has a 64dp minimum content height plus its existing safe insets,
+with a subtle rounded selected-icon background and visible labels. It grows with large text
+instead of clipping labels or shrinking the 48dp interactive target. This compact treatment
+applies consistently to Vault and Settings; routes and selection callbacks are unchanged.
 
 Compose applies the system animation duration scale once. Zero removes animation waiting;
 navigation, selection, focus traversal and callbacks do not wait for animation completion.

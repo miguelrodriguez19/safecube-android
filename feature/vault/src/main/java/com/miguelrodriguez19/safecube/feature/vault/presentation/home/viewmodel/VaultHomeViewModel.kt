@@ -57,6 +57,9 @@ class VaultHomeViewModel @Inject constructor(
                 mutableUiState.update { state ->
                     state.copy(isSyncing = isSyncing || syncJob?.isActive == true)
                 }
+                if (!isSyncing) {
+                    requestInitialSyncIfNeeded()
+                }
             }
         }
         viewModelScope.launch {
@@ -138,8 +141,7 @@ class VaultHomeViewModel @Inject constructor(
     fun onVaultScreenShown() {
         isVaultScreenVisible = true
         if (!hasTriggeredInitialSync) {
-            hasTriggeredInitialSync = true
-            requestSync(isInitialSync = true)
+            requestInitialSyncIfNeeded()
             return
         }
         if (dirtyState) {
@@ -149,6 +151,12 @@ class VaultHomeViewModel @Inject constructor(
 
     fun onVaultScreenHidden() {
         isVaultScreenVisible = false
+    }
+
+    private fun requestInitialSyncIfNeeded() {
+        if (isVaultScreenVisible && !hasTriggeredInitialSync) {
+            requestSync(isInitialSync = true)
+        }
     }
 
     private fun mapToUiItems(
@@ -194,6 +202,9 @@ class VaultHomeViewModel @Inject constructor(
     private fun requestSync(isInitialSync: Boolean) {
         if (mutableUiState.value.isSyncing || syncJob?.isActive == true) {
             return
+        }
+        if (isInitialSync) {
+            hasTriggeredInitialSync = true
         }
         mutableUiState.update { state ->
             state.copy(isSyncing = true)

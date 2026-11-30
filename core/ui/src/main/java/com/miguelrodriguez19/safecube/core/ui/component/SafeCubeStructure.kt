@@ -1,7 +1,16 @@
 package com.miguelrodriguez19.safecube.core.ui.component
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
@@ -18,12 +27,17 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.focus.focusProperties
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
@@ -35,6 +49,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import com.miguelrodriguez19.safecube.core.ui.theme.SafeCubeElevation
 import com.miguelrodriguez19.safecube.core.ui.theme.SafeCubeIconSize
+import com.miguelrodriguez19.safecube.core.ui.theme.SafeCubeShape
 import com.miguelrodriguez19.safecube.core.ui.theme.SafeCubeSpacing
 
 @Composable
@@ -44,6 +59,7 @@ fun SafeCubeTopAppBar(
     navigationIcon: ImageVector? = null,
     navigationContentDescription: String? = null,
     onNavigationClick: () -> Unit = {},
+    titleTextStyle: TextStyle = MaterialTheme.typography.headlineMedium,
     actions: @Composable RowScope.() -> Unit = {},
 ) {
     require(navigationIcon == null || !navigationContentDescription.isNullOrBlank()) {
@@ -80,7 +96,7 @@ fun SafeCubeTopAppBar(
                 modifier = Modifier
                     .weight(1f)
                     .semantics { heading() },
-                style = MaterialTheme.typography.titleLarge,
+                style = titleTextStyle,
             )
             Row(
                 verticalAlignment = Alignment.CenterVertically,
@@ -111,30 +127,73 @@ fun SafeCubeBottomNavigation(
         "selectedItemId must match an item id"
     }
 
-    NavigationBar(modifier = modifier) {
-        items.forEach { item ->
-            val selected = item.id == selectedItemId
-            NavigationBarItem(
-                selected = selected,
-                onClick = { if (item.enabled) onItemClick(item.id) },
-                enabled = item.enabled,
-                icon = {
-                    Icon(
-                        imageVector = item.icon,
-                        contentDescription = null,
+    Surface(
+        modifier = modifier.fillMaxWidth(),
+        color = MaterialTheme.colorScheme.surface,
+        tonalElevation = SafeCubeElevation.Level0,
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .windowInsetsPadding(
+                    WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom + WindowInsetsSides.Horizontal),
+                ),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            items.forEach { item ->
+                val selected = item.id == selectedItemId
+                val contentColor = if (selected) {
+                    MaterialTheme.colorScheme.primary
+                } else {
+                    MaterialTheme.colorScheme.onSurfaceVariant
+                }
+                Column(
+                    modifier = Modifier
+                        .weight(1f)
+                        .focusProperties { canFocus = item.enabled }
+                        .selectable(
+                            selected = selected,
+                            enabled = item.enabled,
+                            role = Role.Tab,
+                            onClick = { if (item.enabled) onItemClick(item.id) },
+                        )
+                        .heightIn(min = 64.dp)
+                        .padding(
+                            horizontal = SafeCubeSpacing.ExtraSmall,
+                            vertical = SafeCubeSpacing.ExtraSmall,
+                        )
+                        .alpha(if (item.enabled) 1f else 0.38f),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(
+                        SafeCubeSpacing.ExtraSmall,
+                        Alignment.CenterVertically,
+                    ),
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(width = 64.dp, height = 32.dp)
+                            .clip(SafeCubeShape.Full)
+                            .background(
+                                if (selected) MaterialTheme.colorScheme.secondaryContainer
+                                else Color.Transparent,
+                            ),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Icon(
+                            imageVector = item.icon,
+                            contentDescription = null,
+                            tint = contentColor,
+                            modifier = Modifier.size(SafeCubeIconSize.Default),
+                        )
+                    }
+                    Text(
+                        text = item.label,
+                        style = MaterialTheme.typography.labelMedium,
+                        textAlign = TextAlign.Center,
+                        color = contentColor,
                     )
-                },
-                label = { Text(text = item.label) },
-                modifier = Modifier
-                    .defaultMinSize(
-                        minWidth = SafeCubeSpacing.TouchTarget,
-                        minHeight = SafeCubeSpacing.TouchTarget,
-                    )
-                    .semantics {
-                        role = Role.Tab
-                        this.selected = selected
-                    },
-            )
+                }
+            }
         }
     }
 }

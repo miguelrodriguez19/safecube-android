@@ -406,17 +406,19 @@ es una ruta canónica esperada para el export aprobado.
 
 - Sync ocupa la acción superior derecha con target mínimo de `48dp`; crear item es una acción
   flotante inferior derecha, situada sobre la navegación y fuera de su área táctil.
-- Las filas no reservan un thumbnail ni un icono decorativo. El tipo se muestra como texto
-  secundario breve (`Password` o `Secure note`) porque ayuda a distinguir títulos coincidentes sin
-  competir con el nombre; M143 deberá validar si sigue aportando valor con contenido real.
-- La ausencia de badge significa que el item está sincronizado. `Draft` y `Conflict` se muestran en
-  la línea del título, con texto y `stateDescription`; el acento cálido refuerza el estado, pero no
-  es su única señal.
+- Corrección del owner (2026-11-24): cada item usa una card independiente, icono de tipo a la
+  izquierda (el mismo del panel de creación), título y tipo secundario. No se muestra la fecha.
+  No hay thumbnails, contenido secreto ni título del listado.
+- La ausencia de badge significa que el item está sincronizado. Los tipos de borrador y
+  `Conflict` se muestran como chips redondeados con icono, texto y una `stateDescription`
+  combinada en la fila. Comparten una paleta cálida coherente y pueden pasar debajo del título.
 - `Synced just now` representa feedback transitorio después de un sync manual correcto, no una
   cabecera permanente. Debe anunciarse accesiblemente y desaparecer usando el timeout recomendado
   por el sistema; con TalkBack o tiempo extendido debe permanecer lo suficiente para comprenderlo.
-- Un aviso de sync pausado sí permanece mientras la condición siga vigente. La recuperación se
-  ejecuta desde la acción de sync superior, evitando duplicar `Retry sync` dentro del banner.
+- Corrección del owner (2026-11-24): los avisos remotos de error o cambios pendientes se pueden
+  cerrar con una X. El cierre no borra el estado funcional; nuevas operaciones o condiciones
+  pueden mostrar otro aviso. Idle y progreso no muestran banners. La recuperación se ejecuta
+  desde la acción de sync superior, evitando duplicar `Retry sync` dentro del banner.
 
 ### Fixtures permitidos
 

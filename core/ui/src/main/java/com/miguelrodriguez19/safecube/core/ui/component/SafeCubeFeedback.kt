@@ -38,6 +38,7 @@ import com.miguelrodriguez19.safecube.core.ui.theme.SafeCubeElevation
 import com.miguelrodriguez19.safecube.core.ui.theme.SafeCubeIconSize
 import com.miguelrodriguez19.safecube.core.ui.theme.SafeCubeShape
 import com.miguelrodriguez19.safecube.core.ui.theme.SafeCubeSpacing
+import com.miguelrodriguez19.safecube.core.ui.theme.SafeCubeIcons
 
 enum class SafeCubeBannerVariant {
     Info,
@@ -64,8 +65,12 @@ fun SafeCubeBanner(
     actionLoading: Boolean = false,
     liveRegionMode: LiveRegionMode? = LiveRegionMode.Polite,
     announceState: Boolean = true,
+    onDismiss: (() -> Unit)? = null,
+    dismissContentDescription: String? = null,
 ) {
     requireOptionalAction(actionLabel, onAction)
+    val dismissLabel = dismissContentDescription ?: stringResource(R.string.design_system_dismiss_notice)
+    require(onDismiss == null || dismissLabel.isNotBlank()) { "Banner close description must not be blank" }
 
     val stateLabel = stringResource(variant.labelRes())
     val palette = variant.palette()
@@ -109,6 +114,14 @@ fun SafeCubeBanner(
                     Text(
                         text = message,
                         style = MaterialTheme.typography.bodyMedium,
+                    )
+                }
+                if (onDismiss != null) {
+                    SafeCubeIconButton(
+                        modifier = Modifier.align(Alignment.Top),
+                        imageVector = SafeCubeIcons.Close,
+                        contentDescription = dismissLabel,
+                        onClick = onDismiss,
                     )
                 }
             }
