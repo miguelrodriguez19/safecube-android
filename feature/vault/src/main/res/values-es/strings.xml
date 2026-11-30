@@ -3,6 +3,10 @@
     <string name="vault_home_create_sheet_title">Crear item</string>
     <string name="vault_home_close_create_sheet">Cerrar creación de item</string>
     <string name="vault_home_retry_sync">Reintentar sincronización</string>
+    <string name="vault_home_search_label">Buscar en la bóveda</string>
+    <string name="vault_home_search_empty_title">No hay elementos coincidentes</string>
+    <string name="vault_home_search_empty_description">Prueba con otro nombre o tipo de elemento.</string>
+    <string name="vault_home_search_clear">Borrar búsqueda</string>
     <string name="vault_home_empty_local_title">Aún no hay elementos guardados aquí</string>
     <string name="vault_home_empty_local_description">Crea una contraseña o nota segura, o sincroniza para recibir elementos de tu cuenta.</string>
     <string name="vault_home_sync_pending_description">Hay cambios locales pendientes de sincronización.</string>

@@ -13,5 +13,6 @@ internal object VaultHomeTestTags {
     const val CREATE_PASSWORD = "vault_home_create_password"
     const val CREATE_NOTE = "vault_home_create_note"
     const val LOCAL_ERROR = "vault_home_local_error"
+    const val SEARCH = "vault_home_search"
     fun item(id: UUID) = "vault_home_item_$id"
 }

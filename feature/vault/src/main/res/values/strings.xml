@@ -3,6 +3,10 @@
     <string name="vault_home_create_sheet_title">Create item</string>
     <string name="vault_home_close_create_sheet">Close create item</string>
     <string name="vault_home_retry_sync">Retry sync</string>
+    <string name="vault_home_search_label">Search vault</string>
+    <string name="vault_home_search_empty_title">No matching items</string>
+    <string name="vault_home_search_empty_description">Try another name or item type.</string>
+    <string name="vault_home_search_clear">Clear search</string>
     <string name="vault_home_empty_local_title">No locally saved items yet</string>
     <string name="vault_home_empty_local_description">Create a password or secure note, or sync to receive items from your account.</string>
     <string name="vault_home_sync_pending_description">Local changes are waiting to sync.</string>

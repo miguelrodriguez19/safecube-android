@@ -9,16 +9,23 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import com.miguelrodriguez19.safecube.core.ui.component.SafeCubeBanner
 import com.miguelrodriguez19.safecube.core.ui.component.SafeCubeBannerVariant
 import com.miguelrodriguez19.safecube.core.ui.component.SafeCubeEmptyState
 import com.miguelrodriguez19.safecube.core.ui.component.SafeCubeProgress
+import com.miguelrodriguez19.safecube.core.ui.component.SafeCubeTextField
 import com.miguelrodriguez19.safecube.core.ui.theme.SafeCubeSpacing
 import com.miguelrodriguez19.safecube.core.vault.domain.model.secureitem.SecureItemType
 import com.miguelrodriguez19.safecube.feature.vault.presentation.home.state.VaultHomeContentState
@@ -39,6 +46,19 @@ internal fun VaultHomeList(
     onDismissSyncBanner: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    var searchQuery by rememberSaveable { mutableStateOf("") }
+    val normalizedQuery = searchQuery.trim()
+    val passwordLabel = stringResource(UiR.string.vault_item_type_password)
+    val noteLabel = stringResource(UiR.string.vault_item_type_note)
+    val filteredItems = uiState.items.filter { item ->
+        normalizedQuery.isBlank() ||
+            item.displayHint.contains(normalizedQuery, ignoreCase = true) ||
+            when (item.itemType) {
+                SecureItemType.PASSWORD -> passwordLabel.contains(normalizedQuery, ignoreCase = true)
+                SecureItemType.NOTE -> noteLabel.contains(normalizedQuery, ignoreCase = true)
+            }
+    }
+
     Box(modifier = modifier.fillMaxSize()) {
         LazyColumn(
             state = listState,
@@ -61,6 +81,19 @@ internal fun VaultHomeList(
                         variant = syncBanner.variant,
                         onDismiss = onDismissSyncBanner,
                         modifier = Modifier.testTag(VaultHomeTestTags.SYNC_FEEDBACK),
+                    )
+                }
+            }
+            if (uiState.items.isNotEmpty()) {
+                item(key = "search") {
+                    SafeCubeTextField(
+                        value = searchQuery,
+                        onValueChange = { searchQuery = it },
+                        label = stringResource(VaultR.string.vault_home_search_label),
+                        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .testTag(VaultHomeTestTags.SEARCH),
                     )
                 }
             }
@@ -90,20 +123,38 @@ internal fun VaultHomeList(
                 }
                 VaultHomeContentState.Content,
                 VaultHomeContentState.Error,
-                -> items(
-                    items = uiState.items,
-                    key = { it.logicalItemId },
-                ) { item ->
-                    VaultItemCard(
-                        item = item,
-                        onClick = {
-                            when (item.itemType) {
-                                SecureItemType.PASSWORD -> onEditPassword(item.logicalItemId)
-                                SecureItemType.NOTE -> onEditNote(item.logicalItemId)
-                            }
-                        },
-                        modifier = Modifier.testTag(VaultHomeTestTags.item(item.logicalItemId)),
-                    )
+                -> {
+                    if (filteredItems.isEmpty() && uiState.items.isNotEmpty()) {
+                        item(key = "search_empty") {
+                            SafeCubeEmptyState(
+                                title = stringResource(VaultR.string.vault_home_search_empty_title),
+                                message = stringResource(
+                                    VaultR.string.vault_home_search_empty_description,
+                                ),
+                                actionLabel = stringResource(VaultR.string.vault_home_search_clear),
+                                onAction = { searchQuery = "" },
+                                modifier = Modifier.fillMaxWidth(),
+                            )
+                        }
+                    } else {
+                        items(
+                            items = filteredItems,
+                            key = { it.logicalItemId },
+                        ) { item ->
+                            VaultItemCard(
+                                item = item,
+                                onClick = {
+                                    when (item.itemType) {
+                                        SecureItemType.PASSWORD -> onEditPassword(item.logicalItemId)
+                                        SecureItemType.NOTE -> onEditNote(item.logicalItemId)
+                                    }
+                                },
+                                modifier = Modifier.testTag(
+                                    VaultHomeTestTags.item(item.logicalItemId),
+                                ),
+                            )
+                        }
+                    }
                 }
             }
         }

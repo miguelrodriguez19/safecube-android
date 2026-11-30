@@ -30,6 +30,8 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.test.performTextClearance
+import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.printToString
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -139,6 +141,34 @@ class VaultHomeSemanticsTest {
                 .joinToString(separator = " ") { it.text }
             assertFalse(ITEM_TIMESTAMP_PATTERN.containsMatchIn(itemText))
         }
+    }
+
+    @Test
+    fun searchFiltersByVisibleNameAndTypeAndCanBeClearedWhenThereAreNoMatches() {
+        setVaultHomeContent(
+            uiState = mutableStateOf(vaultHomeVisualState(VaultHomeVisualScenario.Content)),
+        )
+        val searchField = composeRule.onNodeWithTag("vault_home_search")
+
+        searchField.performTextInput("mail")
+        composeRule.onNodeWithTag(PASSWORD_ITEM_TAG).assertIsDisplayed()
+        composeRule.onNodeWithTag(NOTE_ITEM_TAG).assertDoesNotExist()
+
+        searchField.performTextClearance()
+        searchField.performTextInput("note")
+        composeRule.onNodeWithTag(NOTE_ITEM_TAG).assertIsDisplayed()
+        composeRule.onNodeWithTag(PASSWORD_ITEM_TAG).assertDoesNotExist()
+
+        searchField.performTextClearance()
+        searchField.performTextInput("no match")
+        composeRule.onNodeWithText(
+            targetContext().getString(VaultR.string.vault_home_search_empty_title),
+        ).assertIsDisplayed()
+        composeRule.onNodeWithText(
+            targetContext().getString(VaultR.string.vault_home_search_clear),
+        ).performClick()
+        composeRule.onNodeWithTag(PASSWORD_ITEM_TAG).assertIsDisplayed()
+        composeRule.onNodeWithTag(NOTE_ITEM_TAG).assertIsDisplayed()
     }
 
     @Test

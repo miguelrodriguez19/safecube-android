@@ -61,6 +61,9 @@ Independent cards prioritize the existing display hint and item type. The leadin
 the same Password/Note alias used in the creation panel. The update date is not displayed;
 its model value and ordering remain unchanged. Draft/conflict chips use a rounded warm-toned
 surface, icon and text, and wrap rather than crowding or truncating the title.
+When local items exist, a localized search field sits immediately below sync feedback and before
+the item cards. It filters locally by display hint or item type, retains the list state contract,
+and offers a clear-search action when there are no matches. Search never inspects secret contents.
 Draft create/update/delete and conflict expose text, icon and a combined state description.
 Conflict takes precedence over pending; ordinary items have no redundant synchronized badge.
 Raw `lastDraftError` is never rendered. Localized safe feedback conveys failure without payloads,
