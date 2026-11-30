@@ -47,6 +47,7 @@ import com.miguelrodriguez19.safecube.app.testsupport.visual.VaultHomeVisualThem
 import com.miguelrodriguez19.safecube.app.testsupport.visual.vaultHomeVisualState
 import com.miguelrodriguez19.safecube.core.ui.R as CoreUiR
 import com.miguelrodriguez19.safecube.core.ui.theme.AppearanceMode
+import com.miguelrodriguez19.safecube.core.ui.theme.SafeCubeDarkColorScheme
 import com.miguelrodriguez19.safecube.core.vault.domain.model.sync.VaultSyncResult
 import com.miguelrodriguez19.safecube.feature.vault.R as VaultR
 import com.miguelrodriguez19.safecube.feature.vault.presentation.home.state.VaultHomeUiState
@@ -528,7 +529,7 @@ class VaultHomeSemanticsTest {
 
         composeRule.setContent {
             VaultHomeVisualTheme(mode = AppearanceMode.Dark) {
-                expectedContentColor = MaterialTheme.colorScheme.inverseOnSurface
+                expectedContentColor = SafeCubeDarkColorScheme.onSurface
                 ResilienceVaultHomeContent(
                     uiState = state.value,
                     onCreatePassword = {},

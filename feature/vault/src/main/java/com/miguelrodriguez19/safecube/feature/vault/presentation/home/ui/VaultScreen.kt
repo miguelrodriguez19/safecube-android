@@ -5,7 +5,6 @@ import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.Snackbar
 import androidx.compose.material3.SnackbarHost
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.collectAsState
@@ -27,6 +26,7 @@ import com.miguelrodriguez19.safecube.core.ui.component.SafeCubeIconButton
 import com.miguelrodriguez19.safecube.core.ui.component.SafeCubeIconButtonLoadingIndicator
 import com.miguelrodriguez19.safecube.core.ui.component.SafeCubeScaffold
 import com.miguelrodriguez19.safecube.core.ui.component.SafeCubeTopAppBar
+import com.miguelrodriguez19.safecube.core.ui.theme.SafeCubeDarkColorScheme
 import com.miguelrodriguez19.safecube.core.ui.theme.SafeCubeIcons
 import com.miguelrodriguez19.safecube.core.ui.theme.SafeCubeTheme
 import com.miguelrodriguez19.safecube.core.vault.domain.model.secureitem.SecureItemType
@@ -136,11 +136,11 @@ internal fun VaultHomeContent(
             SnackbarHost(hostState = syncFeedback.snackbarHostState) { data ->
                 Snackbar(
                     snackbarData = data,
-                    containerColor = MaterialTheme.colorScheme.inverseSurface,
-                    contentColor = MaterialTheme.colorScheme.inverseOnSurface,
-                    actionColor = MaterialTheme.colorScheme.inversePrimary,
-                    actionContentColor = MaterialTheme.colorScheme.inversePrimary,
-                    dismissActionContentColor = MaterialTheme.colorScheme.inverseOnSurface,
+                    containerColor = SafeCubeDarkColorScheme.surface,
+                    contentColor = SafeCubeDarkColorScheme.onSurface,
+                    actionColor = SafeCubeDarkColorScheme.primary,
+                    actionContentColor = SafeCubeDarkColorScheme.primary,
+                    dismissActionContentColor = SafeCubeDarkColorScheme.onSurface,
                     modifier = Modifier.testTag(VaultHomeTestTags.SYNC_RESULT),
                 )
             }
