@@ -134,7 +134,15 @@ internal fun VaultHomeContent(
         },
         snackbarHost = {
             SnackbarHost(hostState = syncFeedback.snackbarHostState) { data ->
-                Snackbar(data, modifier = Modifier.testTag(VaultHomeTestTags.SYNC_RESULT))
+                Snackbar(
+                    snackbarData = data,
+                    containerColor = MaterialTheme.colorScheme.inverseSurface,
+                    contentColor = MaterialTheme.colorScheme.inverseOnSurface,
+                    actionColor = MaterialTheme.colorScheme.inversePrimary,
+                    actionContentColor = MaterialTheme.colorScheme.inversePrimary,
+                    dismissActionContentColor = MaterialTheme.colorScheme.inverseOnSurface,
+                    modifier = Modifier.testTag(VaultHomeTestTags.SYNC_RESULT),
+                )
             }
         },
         floatingActionButton = {

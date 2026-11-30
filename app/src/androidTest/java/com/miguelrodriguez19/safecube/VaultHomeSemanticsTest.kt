@@ -5,17 +5,23 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.State
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.AccessibilityManager
 import androidx.compose.ui.platform.LocalAccessibilityManager
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.assertHasClickAction
+import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertWidthIsAtLeast
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.isHeading
@@ -144,7 +150,7 @@ class VaultHomeSemanticsTest {
     }
 
     @Test
-    fun searchFiltersByVisibleNameAndTypeAndCanBeClearedWhenThereAreNoMatches() {
+    fun searchFiltersByVisibleNameOnlyAndCanBeClearedWhenThereAreNoMatches() {
         setVaultHomeContent(
             uiState = mutableStateOf(vaultHomeVisualState(VaultHomeVisualScenario.Content)),
         )
@@ -155,7 +161,13 @@ class VaultHomeSemanticsTest {
         composeRule.onNodeWithTag(NOTE_ITEM_TAG).assertDoesNotExist()
 
         searchField.performTextClearance()
-        searchField.performTextInput("note")
+        searchField.performTextInput("Password")
+        composeRule.onNodeWithText(
+            targetContext().getString(VaultR.string.vault_home_search_empty_title),
+        ).assertIsDisplayed()
+
+        searchField.performTextClearance()
+        searchField.performTextInput("notes")
         composeRule.onNodeWithTag(NOTE_ITEM_TAG).assertIsDisplayed()
         composeRule.onNodeWithTag(PASSWORD_ITEM_TAG).assertDoesNotExist()
 
@@ -168,6 +180,43 @@ class VaultHomeSemanticsTest {
             targetContext().getString(VaultR.string.vault_home_search_clear),
         ).performClick()
         composeRule.onNodeWithTag(PASSWORD_ITEM_TAG).assertIsDisplayed()
+        composeRule.onNodeWithTag(NOTE_ITEM_TAG).assertIsDisplayed()
+    }
+
+    @Test
+    fun filterActionIsVisibleAndAccessibleBesideSearch() {
+        setVaultHomeContent(
+            uiState = mutableStateOf(vaultHomeVisualState(VaultHomeVisualScenario.Content)),
+        )
+
+        composeRule.onNodeWithTag("vault_home_filter")
+            .assertIsDisplayed()
+            .assertIsEnabled()
+            .assertHasClickAction()
+            .assertWidthIsAtLeast(48.dp)
+            .assertHeightIsAtLeast(48.dp)
+        composeRule.onNodeWithContentDescription(
+            targetContext().getString(VaultR.string.vault_home_filter_action),
+        ).assertIsDisplayed()
+    }
+
+    @Test
+    fun filterMenuCanLimitItemsBySecureItemType() {
+        setVaultHomeContent(
+            uiState = mutableStateOf(vaultHomeVisualState(VaultHomeVisualScenario.Content)),
+        )
+
+        composeRule.onNodeWithTag("vault_home_filter").performClick()
+        composeRule.onNodeWithText(
+            targetContext().getString(CoreUiR.string.vault_item_type_password),
+        ).performClick()
+        composeRule.onNodeWithTag(PASSWORD_ITEM_TAG).assertIsDisplayed()
+        composeRule.onNodeWithTag(NOTE_ITEM_TAG).assertDoesNotExist()
+
+        composeRule.onNodeWithTag("vault_home_filter").performClick()
+        composeRule.onNodeWithText(
+            targetContext().getString(VaultR.string.vault_home_filter_all),
+        ).performClick()
         composeRule.onNodeWithTag(NOTE_ITEM_TAG).assertIsDisplayed()
     }
 
@@ -461,6 +510,70 @@ class VaultHomeSemanticsTest {
         composeRule.runOnIdle { state.value = state.value.copy(isSyncing = true) }
         composeRule.runOnIdle { state.value = state.value.copy(isSyncing = false) }
         composeRule.onNodeWithTag(SYNC_RESULT_TAG).assertDoesNotExist()
+    }
+
+    @Test
+    fun successSnackbarUsesReadableInverseColorsInDarkTheme() {
+        val success = VaultSyncResult.Success(
+            uploadedCount = 1,
+            downloadedCount = 2,
+            conflictCount = 0,
+        )
+        val state = mutableStateOf(
+            vaultHomeVisualState(VaultHomeVisualScenario.Content).copy(lastSyncResult = success),
+        )
+        val syncRequests = mutableListOf<Unit>()
+        var expectedContentColor = Color.Unspecified
+        val layouts = mutableListOf<TextLayoutResult>()
+
+        composeRule.setContent {
+            VaultHomeVisualTheme(mode = AppearanceMode.Dark) {
+                expectedContentColor = MaterialTheme.colorScheme.inverseOnSurface
+                ResilienceVaultHomeContent(
+                    uiState = state.value,
+                    onCreatePassword = {},
+                    onCreateNote = {},
+                    onEditPassword = {},
+                    onEditNote = {},
+                    onVault = {},
+                    onSettings = {},
+                    onSyncNow = { syncRequests += Unit },
+                    modifier = Modifier,
+                )
+            }
+        }
+
+        runManualSyncAndComplete(state, success, syncRequests)
+
+        val uploaded = targetContext().resources.getQuantityString(
+            CoreUiR.plurals.sync_uploaded_count,
+            1,
+            1,
+        )
+        val downloaded = targetContext().resources.getQuantityString(
+            CoreUiR.plurals.sync_downloaded_count,
+            2,
+            2,
+        )
+        val conflicts = targetContext().resources.getQuantityString(
+            CoreUiR.plurals.sync_conflict_count,
+            0,
+            0,
+        )
+        val message = targetContext().getString(
+            VaultR.string.vault_home_sync_complete_counts,
+            uploaded,
+            downloaded,
+            conflicts,
+        )
+
+        composeRule.onNodeWithText(message).performSemanticsAction(
+            SemanticsActions.GetTextLayoutResult,
+        ) { action -> action(layouts) }
+        assertTrue("Snackbar text must expose its rendered layout", layouts.isNotEmpty())
+        layouts.forEach { layout ->
+            assertEquals(expectedContentColor, layout.layoutInput.style.color)
+        }
     }
 
     @Test
