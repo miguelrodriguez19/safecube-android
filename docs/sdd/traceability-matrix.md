@@ -109,25 +109,25 @@ Los builds finales debug/release, lint de app, tests de core UI y `koverVerify` 
 corrección restaurada. La comprobación visual específica de MIUI sigue pendiente.
 Modularización posterior (2026-11-30, `FR-UI-002`, `NFR-UI-003`, ADR-0004):
 `SafeCubeSnackbar`/`SafeCubeSnackbarHost` viven en `core:ui`, sin dependencias de dominio;
-`VaultSyncSnackbar` compone los contadores fuera de `VaultScreen`. Icono y texto de conflictos
-comparten un tono de error legible sobre la superficie inversa. Se conserva el tamaño actual;
-el ancho responsive queda explícitamente aplazado. Verificación detallada en el informe M143.
+`VaultSyncSnackbar` compone el resultado fuera de `VaultScreen`. Los mensajes son
+`Sync completed` / `Sinc. completada` y `Review conflicts` / `Revisa los conflictos`, según el
+predicate actual `conflictCount > 0`; sin consulta adicional a Room. El texto completo y un icono
+decorativo de conflicto usan `SafeCubeSnackbarDefaults.errorContentColor`.
 Core UI: 19 tests y compilación debug/release/lint PASS. Suite ampliada Android 11: 24/25 PASS;
 todos los checks de snackbar pasan (contraste, píxeles de icono/texto, timeout, acción y cierre).
 El único fallo es el selector `Password` del test existente de filtros, ajeno al snackbar.
-Refinamiento de contadores: solo se muestran grupos con valor positivo; todos a cero muestran
-`No changes` / `Sin cambios`. `VaultHomeSemanticsTest` cubre las ocho combinaciones en EN claro
-y ES oscuro, incluidos iconos/labels ausentes para ceros, sin alterar el resultado funcional.
-Verificación enfocada final: 9/9 tests Android 11 PASS (35s), incluidos todos los contadores,
-contraste, timeout accesible, ausencia de reanuncios y acciones/cierre del host compartido.
+Refinamiento posterior: los contadores funcionales ya no se presentan en el snackbar. `VaultHomeSemanticsTest`
+cubre las dos frases EN/ES para resultados con/sin conflicto en todos los patrones de conteo; el
+test confirma que los labels de subida/descarga/conflicto no aparecen. El texto completo y el icono
+de conflicto se verifican con el color de error en ambos temas.
 `ciVerify`: 799 tests JVM PASS; mismos 29/57 fallos visuales que la evidencia anterior,
 sin casos adicionales ni cambios en PNG de referencia. M143 conserva sus pendientes manuales.
 Release, lint de app/Vault/core UI, `verifyKover` y geometría del logo completados aparte: PASS.
 
 Refinamiento posterior autorizado por el owner: el snackbar se ajusta al contenido mediante
 la superficie compartida en `SafeCubeSnackbar`, con gutters de 12dp y máximo previo de Material
-de 600dp. `SafeCubeSnackbarHost` lo centra; `VaultSyncSnackbar` centra cada línea de contadores
-también cuando envuelve. El host Material conserva animación, cola, semántica y timeout accesible.
+de 600dp. `SafeCubeSnackbarHost` lo centra; `VaultSyncSnackbar` centra el mensaje. El host
+Material conserva animación, cola, semántica y timeout accesible.
 Las acciones canónicas y el cierre se mantienen accesibles, con salto de línea cuando hace falta.
 Verificación de tamaño/centrado y evidencia sintética en el informe M143.
 Parámetros de los overloads compartidos y del adaptador Vault: `textAlign = TextAlign.Center`
@@ -138,6 +138,17 @@ callback/cierre con acción en nueva línea. Dos capturas sintéticas ES oscuro 
 Previews del componente y de las seis configuraciones junto a `SafeCubeSnackbar.kt`, EN claro/
 ES oscuro. `ciVerify --continue`: 799 tests JVM PASS y release/lint/cobertura PASS; solo persisten
 los mismos 29/57 casos visuales previos, sin nuevas referencias ni casos adicionales.
+Corrección posterior de visibilidad del banner: `VaultHomeList` desplaza al primer item cuando
+aparece/cambia un aviso remoto, con un efecto ligado al banner y sin reiniciar el scroll por
+recomposiciones ordinarias. Las dos regresiones de error/pendientes tras desplazar 30 items
+fallan antes de la corrección; también cubren reaparición tras cierre/ciclo y ausencia de sync extra.
+Tras corregirlo: 34/34 tests instrumentados Home/snackbar PASS en Android 11 (41.818s), incluidos
+los dos fallos previos, cambio de error, scroll manual posterior, foco/cierre y callbacks.
+Se excluye el test de filtros con selector ambiguo ya registrado, sin modificarlo ni debilitarlo.
+Gate final del banner: `ciVerify --continue` completa release/lint/cobertura y 799 tests JVM PASS;
+29/57 referencias visuales siguen fallando (mismo conjunto de casos, cero errores de render).
+No se aceptan/regeneran PNG; los casos Home ya fallidos pueden reflejar además la nueva política
+de mostrar el aviso. La corrección del banner queda en el diff posterior al commit `1e0a754`.
 
 ### Account entry SCDK-M141 — 2026-11-10
 

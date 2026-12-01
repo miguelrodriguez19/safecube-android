@@ -13,7 +13,6 @@ import androidx.compose.ui.platform.LocalAccessibilityManager
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asAndroidBitmap
-import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.semantics.SemanticsActions
@@ -58,6 +57,8 @@ import com.miguelrodriguez19.safecube.core.ui.theme.SafeCubeDarkColorScheme
 import com.miguelrodriguez19.safecube.core.ui.theme.SafeCubeLightColorScheme
 import com.miguelrodriguez19.safecube.core.ui.component.SafeCubeSnackbarDefaults
 import com.miguelrodriguez19.safecube.core.vault.domain.model.sync.VaultSyncResult
+import com.miguelrodriguez19.safecube.core.vault.domain.model.secureitem.SecureItemDraftType
+import com.miguelrodriguez19.safecube.core.vault.domain.model.secureitem.SecureItemDraftSyncStatus
 import com.miguelrodriguez19.safecube.feature.vault.R as VaultR
 import com.miguelrodriguez19.safecube.feature.vault.presentation.home.state.VaultHomeUiState
 import com.miguelrodriguez19.safecube.feature.vault.testsupport.ResilienceVaultHomeContent
@@ -273,6 +274,92 @@ class VaultHomeSemanticsTest {
             targetContext().getString(VaultR.string.vault_home_retry_sync),
         ).assertDoesNotExist()
 
+    }
+
+    @Test
+    fun newSyncErrorBannerIsRevealedWithoutResettingLaterUserScroll() {
+        val state = mutableStateOf(contentWithManyItems())
+        val syncRequests = mutableListOf<Unit>()
+        setVaultHomeContent(state, onSyncNow = { syncRequests += Unit })
+        val lastItemTag = itemTag(state.value.items.last().logicalItemId.toString())
+        scrollToLastItem(lastItemTag)
+
+        val offline = vaultHomeVisualState(VaultHomeVisualScenario.OfflineRetryable)
+        composeRule.runOnIdle {
+            state.value = state.value.copy(
+                lastSyncError = offline.lastSyncError,
+                lastSyncResult = offline.lastSyncResult,
+                syncErrorCategory = offline.syncErrorCategory,
+            )
+        }
+        composeRule.onNodeWithTag(SYNC_FEEDBACK_TAG).assertIsDisplayed()
+
+        scrollToLastItem(lastItemTag)
+        composeRule.runOnIdle {
+            state.value = state.value.copy(
+                items = state.value.items.mapIndexed { index, item ->
+                    if (index == 0) item.copy(displayHint = "Synthetic updated item") else item
+                },
+            )
+        }
+        composeRule.onNodeWithTag(lastItemTag).assertIsDisplayed()
+
+        val terminal = vaultHomeVisualState(VaultHomeVisualScenario.Terminal)
+        composeRule.runOnIdle {
+            state.value = state.value.copy(
+                lastSyncError = terminal.lastSyncError,
+                lastSyncResult = terminal.lastSyncResult,
+                syncErrorCategory = terminal.syncErrorCategory,
+            )
+        }
+        composeRule.onNodeWithTag(SYNC_FEEDBACK_TAG).assertIsDisplayed()
+        assertTrue(syncRequests.isEmpty())
+    }
+
+    @Test
+    fun newPendingBannerAndRedisplayedBannerAreRevealedAfterScrolling() {
+        val state = mutableStateOf(contentWithManyItems())
+        setVaultHomeContent(state)
+        val lastItemTag = itemTag(state.value.items.last().logicalItemId.toString())
+        scrollToLastItem(lastItemTag)
+        composeRule.runOnIdle {
+            state.value = state.value.copy(
+                isDirty = true,
+                items = state.value.items.mapIndexed { index, item ->
+                    if (index == state.value.items.lastIndex) {
+                        item.copy(
+                            hasDraft = true,
+                            draftType = SecureItemDraftType.UPDATE,
+                            draftSyncStatus = SecureItemDraftSyncStatus.READY_TO_SYNC,
+                        )
+                    } else item
+                },
+            )
+        }
+        composeRule.onNodeWithTag(SYNC_FEEDBACK_TAG).assertIsDisplayed()
+        composeRule.onNodeWithContentDescription(
+            targetContext().getString(CoreUiR.string.design_system_dismiss_notice),
+        ).performClick()
+        composeRule.onNodeWithTag(SYNC_FEEDBACK_TAG).assertDoesNotExist()
+        scrollToLastItem(lastItemTag)
+        composeRule.runOnIdle { state.value = state.value.copy(isSyncing = true) }
+        composeRule.runOnIdle { state.value = state.value.copy(isSyncing = false) }
+        composeRule.onNodeWithTag(SYNC_FEEDBACK_TAG).assertIsDisplayed()
+    }
+
+    private fun scrollToLastItem(tag: String) {
+        composeRule.onNodeWithTag("vault_home_list").performScrollToNode(hasTestTag(tag))
+        composeRule.onNodeWithTag(tag).assertIsDisplayed()
+    }
+
+    private fun contentWithManyItems(): VaultHomeUiState {
+        val content = vaultHomeVisualState(VaultHomeVisualScenario.Content)
+        val item = content.items.first()
+        return content.copy(
+            items = List(30) { index ->
+                item.copy(logicalItemId = UUID(0L, 1_000L + index), displayHint = "Synthetic item $index")
+            },
+        )
     }
 
     @Test
@@ -560,30 +647,8 @@ class VaultHomeSemanticsTest {
 
         runManualSyncAndComplete(state, success, syncRequests)
 
-        val uploaded = targetContext().resources.getQuantityString(
-            CoreUiR.plurals.sync_uploaded_count,
-            1,
-            1,
-        )
-        val downloaded = targetContext().resources.getQuantityString(
-            CoreUiR.plurals.sync_downloaded_count,
-            2,
-            2,
-        )
-        composeRule.onNodeWithContentDescription(
-            targetContext().getString(VaultR.string.vault_home_sync_uploaded_icon_description),
-        ).assertIsDisplayed()
-        composeRule.onNodeWithContentDescription(
-            targetContext().getString(VaultR.string.vault_home_sync_downloaded_icon_description),
-        ).assertIsDisplayed()
-        composeRule.onNodeWithContentDescription(
-            targetContext().getString(VaultR.string.vault_home_sync_conflict_icon_description),
-        ).assertDoesNotExist()
-
-        composeRule.onNodeWithText(uploaded).performSemanticsAction(
-            SemanticsActions.GetTextLayoutResult,
-        ) { action -> action(layouts) }
-        composeRule.onNodeWithText(downloaded).performSemanticsAction(
+        val successMessage = targetContext().getString(VaultR.string.vault_home_sync_completed)
+        composeRule.onNodeWithText(successMessage).performSemanticsAction(
             SemanticsActions.GetTextLayoutResult,
         ) { action -> action(layouts) }
         assertTrue("Snackbar text must expose its rendered layout", layouts.isNotEmpty())
@@ -619,8 +684,8 @@ class VaultHomeSemanticsTest {
         }
         runManualSyncAndComplete(state, success, requests)
 
-        val uploaded = targetContext().resources.getQuantityString(CoreUiR.plurals.sync_uploaded_count, 1, 1)
-        composeRule.onNodeWithText(uploaded).performSemanticsAction(SemanticsActions.GetTextLayoutResult) {
+        val successMessage = targetContext().getString(VaultR.string.vault_home_sync_completed)
+        composeRule.onNodeWithText(successMessage).performSemanticsAction(SemanticsActions.GetTextLayoutResult) {
             action -> action(layouts)
         }
         val scheme = SafeCubeDarkColorScheme
@@ -637,7 +702,7 @@ class VaultHomeSemanticsTest {
     }
 
     @Test
-    fun successSnackbarFitsShortContentAndCentersEveryWrappedCounterLine() {
+    fun syncSnackbarFitsContentAndKeepsMessageCentered() {
         val state = mutableStateOf(vaultHomeVisualState(VaultHomeVisualScenario.Content))
         val requests = mutableListOf<Unit>()
         setVaultHomeContent(
@@ -658,39 +723,21 @@ class VaultHomeSemanticsTest {
 
         val screen = composeRule.onNodeWithTag(SCREEN_TAG).fetchSemanticsNode().boundsInRoot
         val shortSnackbar = composeRule.onNodeWithTag(SYNC_RESULT_TAG).fetchSemanticsNode().boundsInRoot
-        val noChanges = composeRule.onNodeWithText(resources.getString(VaultR.string.vault_home_sync_no_changes))
+        val successMessage = composeRule.onNodeWithText(resources.getString(VaultR.string.vault_home_sync_completed))
             .fetchSemanticsNode().boundsInRoot
         assertTrue("Short feedback should shrink to content", shortSnackbar.width < screen.width * 0.8f)
         assertTrue(abs(shortSnackbar.center.x - screen.center.x) <= 2f)
-        assertTrue(abs(noChanges.center.x - shortSnackbar.center.x) <= 2f)
+        assertTrue(abs(successMessage.center.x - shortSnackbar.center.x) <= 2f)
         saveSnackbarSizingEvidence("m143-snackbar-short.png")
 
         runManualSyncAndComplete(state, VaultSyncResult.Success(1, 2, 1), requests)
         val snackbar = composeRule.onNodeWithTag(SYNC_RESULT_TAG).fetchSemanticsNode().boundsInRoot
         assertTrue(snackbar.width > shortSnackbar.width)
         assertTrue(snackbar.left >= screen.left && snackbar.right <= screen.right)
-        val counters = listOf(
-            Triple(1, CoreUiR.plurals.sync_uploaded_count, VaultR.string.vault_home_sync_uploaded_icon_description),
-            Triple(2, CoreUiR.plurals.sync_downloaded_count, VaultR.string.vault_home_sync_downloaded_icon_description),
-            Triple(1, CoreUiR.plurals.sync_conflict_count, VaultR.string.vault_home_sync_conflict_icon_description),
-        ).map { (count, plural, iconDescription) ->
-            val label = composeRule.onNodeWithText(resources.getQuantityString(plural, count, count))
-                .assertIsDisplayed().fetchSemanticsNode().boundsInRoot
-            val icon = composeRule.onNodeWithContentDescription(resources.getString(iconDescription))
-                .assertIsDisplayed().fetchSemanticsNode().boundsInRoot
-            label.enclosing(icon)
-        }
-        val rows = mutableListOf<Rect>()
-        counters.sortedBy { it.top }.forEach { bounds ->
-            val row = rows.indexOfFirst { abs(it.center.y - bounds.center.y) <= 2f }
-            if (row == -1) rows += bounds else rows[row] = rows[row].enclosing(bounds)
-        }
-        assertTrue("Large Spanish counters must exercise wrapping", rows.size >= 2)
-        rows.forEach { bounds ->
-            assertTrue("Every wrapped line must be centered", abs(bounds.center.x - snackbar.center.x) <= 2f)
-            assertTrue(bounds.left >= snackbar.left && bounds.right <= snackbar.right)
-            assertTrue(bounds.top >= snackbar.top && bounds.bottom <= snackbar.bottom)
-        }
+        val conflictMessage = composeRule.onNodeWithText(
+            resources.getString(VaultR.string.vault_home_sync_review_conflicts),
+        ).assertIsDisplayed().fetchSemanticsNode().boundsInRoot
+        assertTrue(abs(conflictMessage.center.x - snackbar.center.x) <= 2f)
         saveSnackbarSizingEvidence("m143-snackbar-wrapped.png")
     }
 
@@ -701,24 +748,17 @@ class VaultHomeSemanticsTest {
         }
     }
 
-    private fun Rect.enclosing(other: Rect) = Rect(
-        left = minOf(left, other.left),
-        top = minOf(top, other.top),
-        right = maxOf(right, other.right),
-        bottom = maxOf(bottom, other.bottom),
-    )
-
     @Test
-    fun successSnackbarShowsOnlyPerformedActionsInEnglish() {
-        assertSnackbarPerformedActions(localeTag = "en", mode = AppearanceMode.Light)
+    fun syncSnackbarUsesOnlyTwoMessagesInEnglish() {
+        assertSyncSnackbarMessages(localeTag = "en", mode = AppearanceMode.Light)
     }
 
     @Test
-    fun successSnackbarShowsOnlyPerformedActionsInSpanishDarkTheme() {
-        assertSnackbarPerformedActions(localeTag = "es", mode = AppearanceMode.Dark)
+    fun syncSnackbarUsesOnlyTwoMessagesInSpanishDarkTheme() {
+        assertSyncSnackbarMessages(localeTag = "es", mode = AppearanceMode.Dark)
     }
 
-    private fun assertSnackbarPerformedActions(localeTag: String, mode: AppearanceMode) {
+    private fun assertSyncSnackbarMessages(localeTag: String, mode: AppearanceMode) {
         val state = mutableStateOf(vaultHomeVisualState(VaultHomeVisualScenario.Content))
         val requests = mutableListOf<Unit>()
         setVaultHomeContent(
@@ -747,51 +787,36 @@ class VaultHomeSemanticsTest {
         results.forEach { result ->
             runManualSyncAndComplete(state, result, requests)
             composeRule.onNodeWithTag(SYNC_RESULT_TAG).assertIsDisplayed()
-            val counters = listOf(
-                Triple(
-                    result.uploadedCount,
-                    CoreUiR.plurals.sync_uploaded_count,
-                    VaultR.string.vault_home_sync_uploaded_icon_description,
-                ),
-                Triple(
-                    result.downloadedCount,
-                    CoreUiR.plurals.sync_downloaded_count,
-                    VaultR.string.vault_home_sync_downloaded_icon_description,
-                ),
-                Triple(
-                    result.conflictCount,
-                    CoreUiR.plurals.sync_conflict_count,
-                    VaultR.string.vault_home_sync_conflict_icon_description,
-                ),
-            )
-            counters.forEach { (count, plural, iconDescription) ->
-                val icon = composeRule.onNodeWithContentDescription(resources.getString(iconDescription))
-                val label = composeRule.onNodeWithText(resources.getQuantityString(plural, count, count))
-                if (count > 0) {
-                    icon.assertIsDisplayed()
-                    label.assertIsDisplayed()
-                } else {
-                    icon.assertDoesNotExist()
-                    label.assertDoesNotExist()
-                }
-            }
-            val noChanges = composeRule.onNodeWithText(resources.getString(VaultR.string.vault_home_sync_no_changes))
-            if (result.uploadedCount == 0 && result.downloadedCount == 0 && result.conflictCount == 0) {
-                noChanges.assertIsDisplayed()
+            val expectedMessage = if (result.conflictCount > 0) {
+                resources.getString(VaultR.string.vault_home_sync_review_conflicts)
             } else {
-                noChanges.assertDoesNotExist()
+                resources.getString(VaultR.string.vault_home_sync_completed)
+            }
+            composeRule.onNodeWithText(expectedMessage).assertIsDisplayed()
+            val hiddenMessage = if (result.conflictCount > 0) {
+                resources.getString(VaultR.string.vault_home_sync_completed)
+            } else {
+                resources.getString(VaultR.string.vault_home_sync_review_conflicts)
+            }
+            composeRule.onNodeWithText(hiddenMessage).assertDoesNotExist()
+            listOf(
+                CoreUiR.plurals.sync_uploaded_count,
+                CoreUiR.plurals.sync_downloaded_count,
+                CoreUiR.plurals.sync_conflict_count,
+            ).forEach { plural ->
+                composeRule.onNodeWithText(resources.getQuantityString(plural, 1, 1)).assertDoesNotExist()
             }
         }
         assertEquals(results.size, requests.size)
     }
 
     @Test
-    fun successSnackbarConflictIconAndLabelUseReadableErrorColorInLightTheme() {
+    fun conflictSnackbarMessageAndIconUseReadableErrorColorInLightTheme() {
         assertSnackbarConflictColors(AppearanceMode.Light)
     }
 
     @Test
-    fun successSnackbarConflictIconAndLabelUseReadableErrorColorInDarkTheme() {
+    fun conflictSnackbarMessageAndIconUseReadableErrorColorInDarkTheme() {
         assertSnackbarConflictColors(AppearanceMode.Dark)
     }
 
@@ -799,12 +824,10 @@ class VaultHomeSemanticsTest {
         val state = mutableStateOf(vaultHomeVisualState(VaultHomeVisualScenario.Content))
         val requests = mutableListOf<Unit>()
         var expectedError = Color.Unspecified
-        var expectedNeutral = Color.Unspecified
         var expectedBackground = Color.Unspecified
         composeRule.setContent {
             VaultHomeVisualTheme(mode = mode) {
                 expectedError = SafeCubeSnackbarDefaults.errorContentColor
-                expectedNeutral = MaterialTheme.colorScheme.inverseOnSurface
                 expectedBackground = MaterialTheme.colorScheme.inverseSurface
                 ResilienceVaultHomeContent(
                     uiState = state.value,
@@ -821,7 +844,7 @@ class VaultHomeSemanticsTest {
         runManualSyncAndComplete(state, VaultSyncResult.Success(1, 2, 1), requests)
 
         val errorLayouts = mutableListOf<TextLayoutResult>()
-        val conflict = targetContext().resources.getQuantityString(CoreUiR.plurals.sync_conflict_count, 1, 1)
+        val conflict = targetContext().getString(VaultR.string.vault_home_sync_review_conflicts)
         composeRule.onNodeWithText(conflict).performSemanticsAction(SemanticsActions.GetTextLayoutResult) {
             action -> action(errorLayouts)
         }
@@ -836,19 +859,9 @@ class VaultHomeSemanticsTest {
         val luminances = listOf(expectedError.luminance(), expectedBackground.luminance())
         assertTrue((luminances.max() + 0.05f) / (luminances.min() + 0.05f) >= 4.5f)
 
-        val iconImage = composeRule.onNodeWithContentDescription(
-            targetContext().getString(VaultR.string.vault_home_sync_conflict_icon_description),
-        ).captureToImage()
-        val pixels = IntArray(iconImage.width * iconImage.height).also { iconImage.readPixels(it) }
+        val snackbarImage = composeRule.onNodeWithTag(SYNC_RESULT_TAG).captureToImage()
+        val pixels = IntArray(snackbarImage.width * snackbarImage.height).also { snackbarImage.readPixels(it) }
         assertTrue("Conflict icon must use the same error tint as its label", pixels.contains(expectedError.toArgb()))
-
-        val neutralLayouts = mutableListOf<TextLayoutResult>()
-        val uploaded = targetContext().resources.getQuantityString(CoreUiR.plurals.sync_uploaded_count, 1, 1)
-        composeRule.onNodeWithText(uploaded).performSemanticsAction(SemanticsActions.GetTextLayoutResult) {
-            action -> action(neutralLayouts)
-        }
-        assertTrue(neutralLayouts.isNotEmpty())
-        neutralLayouts.forEach { assertEquals(expectedNeutral, it.layoutInput.style.color) }
     }
 
     @Test

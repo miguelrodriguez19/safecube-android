@@ -14,9 +14,7 @@
     <string name="vault_home_sync_pending_description">Hay cambios locales pendientes de sincronización.</string>
     <string name="vault_home_draft_sync_failure">No se ha podido sincronizar este cambio local.</string>
     <string name="vault_home_item_state_with_status">%1$s · %2$s</string>
-    <string name="vault_home_sync_no_changes">Sinc. sin cambios</string>
-    <string name="vault_home_sync_uploaded_icon_description">Subidos</string>
-    <string name="vault_home_sync_downloaded_icon_description">Descargados</string>
-    <string name="vault_home_sync_conflict_icon_description">Conflictos</string>
+    <string name="vault_home_sync_completed">Sinc. completada</string>
+    <string name="vault_home_sync_review_conflicts">Revisa los conflictos</string>
     <string name="editor_navigate_back">Atrás</string>
 </resources>

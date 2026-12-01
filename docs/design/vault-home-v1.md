@@ -47,16 +47,17 @@ window opts out of automatic Force Dark so platform rendering does not reinterpr
 The Android 11/System-dark regression checks resolved text color and rendered foreground/background
 pixels; a vendor-specific MIUI report still requires a real-device confirmation.
 `SafeCubeSnackbar` and `SafeCubeSnackbarHost` in `core:ui` own the shared presentation and
-Material host behavior. `VaultSyncSnackbar` composes the localized counters outside
-`VaultScreen`; `VaultHomeSyncFeedback` still owns when a manual result is shown.
-The conflict icon and label share an error tone with AA contrast on the inverse surface:
+Material host behavior. `VaultSyncSnackbar` renders one localized result outside `VaultScreen`;
+`VaultHomeSyncFeedback` still owns when a manual result is shown. Successful results show
+“Sync completed” / “Sinc. completada” when `conflictCount` is zero, and
+“Review conflicts” / “Revisa los conflictos” when it is greater than zero.
+For conflicts, the full message and a decorative conflict icon share an error tone with AA contrast on the inverse surface:
 dark red on the light snackbar and light red on the dark snackbar. Readable themed error
 colors are retained; otherwise the approved brand error tone for that inverse surface is used.
-Upload/download content retains the inverse foreground. The shared visual surface fits its
+Successful messages retain the inverse foreground. The shared visual surface fits its
 content, with 12dp outer gutters and the existing Material 600dp maximum container width.
 The Material host centers it horizontally; it still owns the queue, animation, announcements
 and accessible timeout. Long content wraps within the available width and grows vertically.
-Each wrapped counter line is centered, including a lone conflict or no-changes message.
 Shared message/action/dismiss presentation uses canonical controls; actions can wrap and the
 explicit action-on-new-line option is preserved. Intrinsic measurement avoids an initial
 full-width frame or resize effects.
@@ -73,9 +74,8 @@ SafeCubeSnackbar(
 )
 ```
 
-Only counters greater than zero are rendered, including their icon and accessible label. When
-upload, download and conflict counts are all zero, the snackbar shows only localized “No changes”
-/ “Sin cambios”. The result message likewise contains only the performed actions. The existing
+The counters remain in the sync result but are not rendered in this snackbar. Conflict selection
+uses the existing `conflictCount > 0` predicate without an additional Room read. The existing
 sync result, manual-intent guard and accessible duration are unchanged.
 
 Remote error/protocol and pending banners have an upper-right close action. Dismissal hides the
@@ -83,6 +83,11 @@ current notice during that screen composition,
 without clearing errors or drafts; another sync cycle or relevant condition change permits a
 new notice. Closing returns focus to Sync. Local-read failures remain distinct persistent
 explanations. Sync feedback does not rely on Toast.
+When a remote error/pending banner appears or its message/variant changes, the list scrolls to
+the first item so the notice is visible even after browsing lower items. The effect is keyed to
+the visible banner, not ordinary item recompositions: later manual scrolling is preserved until
+another notice appears. A notice redisplayed after a new sync cycle is revealed again. This
+does not request input/accessibility focus, alter search/filter state or initiate synchronization.
 
 The sync icon itself rotates clockwise in one-second linear turns. Completion finishes the
 current turn, while enabled state follows only functional progress. Motion scale zero removes

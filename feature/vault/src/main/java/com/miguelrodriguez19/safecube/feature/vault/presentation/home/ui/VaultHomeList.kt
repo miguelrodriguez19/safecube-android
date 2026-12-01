@@ -19,6 +19,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -66,6 +67,12 @@ internal fun VaultHomeList(
     val filteredItems = uiState.items.filter { item ->
         (selectedTypeFilter == null || item.itemType == selectedTypeFilter) &&
             (normalizedQuery.isBlank() || item.displayHint.contains(normalizedQuery, ignoreCase = true))
+    }
+
+    LaunchedEffect(syncBanner, listState) {
+        if (syncBanner != null) {
+            listState.animateScrollToItem(index = 0)
+        }
     }
 
     Box(modifier = modifier.fillMaxSize()) {

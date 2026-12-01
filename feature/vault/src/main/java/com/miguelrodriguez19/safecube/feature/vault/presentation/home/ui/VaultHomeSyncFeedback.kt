@@ -1,6 +1,5 @@
 package com.miguelrodriguez19.safecube.feature.vault.presentation.home.ui
 
-import android.icu.text.ListFormatter
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarVisuals
@@ -13,8 +12,6 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
-import androidx.compose.ui.platform.LocalConfiguration
-import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import com.miguelrodriguez19.safecube.core.ui.component.SafeCubeBannerVariant
 import com.miguelrodriguez19.safecube.core.vault.domain.model.secureitem.SecureItemDraftSyncStatus
@@ -26,7 +23,6 @@ import com.miguelrodriguez19.safecube.feature.vault.presentation.shared.sync.asU
 import com.miguelrodriguez19.safecube.feature.vault.presentation.shared.sync.toUiCategory
 import java.util.UUID
 import kotlinx.coroutines.launch
-import com.miguelrodriguez19.safecube.core.ui.R as UiR
 import com.miguelrodriguez19.safecube.feature.vault.R as VaultR
 
 internal data class VaultHomeSyncBanner(
@@ -43,9 +39,7 @@ internal data class VaultHomeSyncFeedback(
 
 internal data class VaultHomeSyncSnackbarVisuals(
     override val message: String,
-    val uploadedLabel: String?,
-    val downloadedLabel: String?,
-    val conflictLabel: String?,
+    val hasConflicts: Boolean,
 ) : SnackbarVisuals {
     override val actionLabel: String? = null
     override val withDismissAction: Boolean = false
@@ -145,25 +139,12 @@ internal fun rememberVaultHomeSyncFeedback(
 
 @Composable
 private fun VaultSyncResult.Success.toManualSnackbarVisuals(): VaultHomeSyncSnackbarVisuals {
-    val uploadedLabel = uploadedCount.takeIf { it > 0 }?.let {
-        pluralStringResource(UiR.plurals.sync_uploaded_count, it, it)
-    }
-    val downloadedLabel = downloadedCount.takeIf { it > 0 }?.let {
-        pluralStringResource(UiR.plurals.sync_downloaded_count, it, it)
-    }
-    val conflictLabel = conflictCount.takeIf { it > 0 }?.let {
-        pluralStringResource(UiR.plurals.sync_conflict_count, it, it)
-    }
-    val labels = listOfNotNull(uploadedLabel, downloadedLabel, conflictLabel)
-    val message = if (labels.isEmpty()) {
-        stringResource(VaultR.string.vault_home_sync_no_changes)
-    } else {
-        ListFormatter.getInstance(LocalConfiguration.current.locales[0]).format(labels)
-    }
+    val hasConflicts = conflictCount > 0
     return VaultHomeSyncSnackbarVisuals(
-        message = message,
-        uploadedLabel = uploadedLabel,
-        downloadedLabel = downloadedLabel,
-        conflictLabel = conflictLabel,
+        message = stringResource(
+            if (hasConflicts) VaultR.string.vault_home_sync_review_conflicts
+            else VaultR.string.vault_home_sync_completed,
+        ),
+        hasConflicts = hasConflicts,
     )
 }
