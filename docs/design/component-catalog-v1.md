@@ -13,6 +13,12 @@ own business validation, navigation, operation outcomes and lifecycle cleanup of
 Components never access repositories, ViewModels, network, storage or feature types. Callers
 resolve functional messages from localized resources. All built-in labels have EN/ES parity.
 
+Each independent structural component has its own source file. `SafeCubeTopAppBar`,
+`SafeCubeBottomNavigation` (including `SafeCubeNavigationItem`), `SafeCubeCard` and
+`SafeCubeItemRow` keep their public package/API and have private EN-light/ES-dark previews
+co-located with the component. This source-file organization does not establish subpackages; any
+future package reorganization must update this public-package documentation and all source imports.
+
 Localized text is grouped in one `strings.xml` per module, source set and language: English in
 `values` and Spanish in `values-es`. Production and debug catalog resources remain separate.
 Keep existing resource names when reorganizing files; grouping by component family does not

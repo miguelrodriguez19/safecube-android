@@ -1,5 +1,5 @@
 # Package Structure
-Updated: 02-12-2026 06:51:38
+Updated: 02-12-2026 07:04:48
 
 ```
 safecube-android/
@@ -748,15 +748,18 @@ safecube-android/
 │   │   │   ├── main/
 │   │   │   │   ├── java/com/miguelrodriguez19/safecube/core/ui/
 │   │   │   │   │   ├── component/
+│   │   │   │   │   │   ├── SafeCubeBottomNavigation.kt
 │   │   │   │   │   │   ├── SafeCubeButton.kt
+│   │   │   │   │   │   ├── SafeCubeCard.kt
 │   │   │   │   │   │   ├── SafeCubeFeedback.kt
 │   │   │   │   │   │   ├── SafeCubeFloatingActionButton.kt
+│   │   │   │   │   │   ├── SafeCubeItemRow.kt
 │   │   │   │   │   │   ├── SafeCubeRecoveryKey.kt
 │   │   │   │   │   │   ├── SafeCubeScaffold.kt
 │   │   │   │   │   │   ├── SafeCubeSearchBar.kt
 │   │   │   │   │   │   ├── SafeCubeSnackbar.kt
-│   │   │   │   │   │   ├── SafeCubeStructure.kt
 │   │   │   │   │   │   ├── SafeCubeTextField.kt
+│   │   │   │   │   │   ├── SafeCubeTopAppBar.kt
 │   │   │   │   │   │   └── SecretOutlinedTextField.kt
 │   │   │   │   │   └── theme/
 │   │   │   │   │       ├── Appearance.kt
