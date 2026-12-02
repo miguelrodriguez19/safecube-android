@@ -60,7 +60,7 @@ internal fun VaultHomeList(
 ) {
     var searchQuery by rememberSaveable { mutableStateOf("") }
     var filterMenuExpanded by remember { mutableStateOf(false) }
-    var selectedTypeFilter by remember { mutableStateOf<SecureItemType?>(null) }
+    var selectedTypeFilter by rememberSaveable { mutableStateOf<SecureItemType?>(null) }
     val normalizedQuery = searchQuery.trim()
     val passwordLabel = stringResource(UiR.string.vault_item_type_password)
     val noteLabel = stringResource(UiR.string.vault_item_type_note)
@@ -69,10 +69,12 @@ internal fun VaultHomeList(
             (normalizedQuery.isBlank() || item.displayHint.contains(normalizedQuery, ignoreCase = true))
     }
 
+    var previouslyObservedBanner by remember { mutableStateOf(syncBanner) }
     LaunchedEffect(syncBanner, listState) {
-        if (syncBanner != null) {
+        if (syncBanner != null && syncBanner != previouslyObservedBanner) {
             listState.animateScrollToItem(index = 0)
         }
+        previouslyObservedBanner = syncBanner
     }
 
     Box(modifier = modifier.fillMaxSize()) {

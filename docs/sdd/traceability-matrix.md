@@ -196,6 +196,14 @@ informativos. Compilación debug/release y de instrumentación PASS. Revisión h
 y aceptación de referencias visuales siguen pendientes.
 Contrato visual: [Vault Home v1](../design/vault-home-v1.md#items-and-accessibility).
 Evidencia de verificación de este refinamiento en el [informe M143](agent-reports/SCDK-M143.md).
+
+Paso 4: `rememberLazyListState` restaura índice y offset mediante el `SaveableStateHolder` de la
+entrada Navigation3 al volver del editor. El tipo de filtro también usa estado saveable. El efecto
+de banner inicializa su referencia con el banner ya presente, por lo que solo desplaza la lista si
+el aviso cambia mientras Home permanece compuesta; al restaurar la entrada no pisa la posición.
+Se añade prueba instrumentada con 30 items, offset no nulo, retorno desde editor simulado y los
+casos de banner presente/ausente. La prueba está añadida, pendiente de ejecución solicitada por el
+agente padre.
 ### Vault access SCDK-M142 — 2026-11-23
 
 Long-notice follow-up (2026-11-24): `ComposeDesignSystemFeedbackTest` matches HTML-rendered

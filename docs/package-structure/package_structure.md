@@ -1,5 +1,5 @@
 # Package Structure
-Updated: 02-12-2026 07:17:53
+Updated: 02-12-2026 07:26:56
 
 ```
 safecube-android/
@@ -43,6 +43,7 @@ safecube-android/
 │   │   │   ├── ShellSystemBarsTest.kt
 │   │   │   ├── SnackbarSizingTest.kt
 │   │   │   ├── VaultAccessSemanticsTest.kt
+│   │   │   ├── VaultHomeEntryRestorationTest.kt
 │   │   │   ├── VaultHomeFeedbackComponentsTest.kt
 │   │   │   ├── VaultHomeMotionTest.kt
 │   │   │   ├── VaultHomeSemanticsTest.kt

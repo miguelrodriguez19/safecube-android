@@ -93,6 +93,12 @@ The sync icon itself rotates clockwise in one-second linear turns. Completion fi
 current turn, while enabled state follows only functional progress. Motion scale zero removes
 rotation and waiting. The generic icon button keeps its original spinner default elsewhere.
 
+Home's `LazyListState` and selected type filter are saveable within the Navigation3 entry, so
+opening an item and returning restores both the visible list position and its pixel offset. A
+banner is revealed when it changes while Home remains composed. On a restored Home entry, an
+already visible banner does not override the restored scroll position; the comparison state is
+composition-local and does not persist banner text or diagnostics.
+
 Initial sync remains once per Home ViewModel, with dirty-state behavior unchanged. A request
 blocked by an already active operation must not consume the initial-request marker; it starts
 when that operation ends if Home is still visible. Leaving Home defers that initial request
