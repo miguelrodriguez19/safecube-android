@@ -157,31 +157,6 @@ internal fun VaultItemCard(
                 )
             }
         }
-
-        val hasFailure = item.hasDraft && item.lastDraftError != null
-        if (hasFailure) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .background(MaterialTheme.colorScheme.error, MaterialTheme.shapes.medium)
-                    .padding(SafeCubeSpacing.Small),
-                horizontalArrangement = Arrangement.spacedBy(SafeCubeSpacing.Small),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Icon(
-                    imageVector = SafeCubeIcons.Warning,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onError,
-                    modifier = Modifier.size(SafeCubeIconSize.Medium),
-                )
-                Text(
-                    text = stringResource(VaultR.string.vault_home_draft_sync_failure),
-                    modifier = Modifier.weight(1f),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onError,
-                )
-            }
-        }
     }
 }
 
@@ -364,29 +339,6 @@ private fun VaultItemCardPreview(item: VaultItemSummaryUiModel) {
             )
         }
     }
-}
-
-@Preview(
-    name = "Item sync failure · EN light",
-    locale = "en",
-    widthDp = 360,
-    uiMode = Configuration.UI_MODE_NIGHT_NO
-)
-@Preview(
-    name = "Item fallo sync · ES oscuro",
-    locale = "es",
-    widthDp = 360,
-    uiMode = Configuration.UI_MODE_NIGHT_YES
-)
-@Composable
-private fun VaultItemCardFailurePreview() {
-    VaultItemCardPreview(
-        item = previewItem(
-            id = "00000000-0000-0000-0000-000000000304",
-            displayHint = previewDisplayHint(),
-            draftType = SecureItemDraftType.UPDATE,
-        ).copy(lastDraftError = "synthetic-preview-failure"),
-    )
 }
 
 private fun previewItem(
