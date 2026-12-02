@@ -184,6 +184,50 @@ informativos. Compilación debug/release y de instrumentación PASS. Revisión h
 y aceptación de referencias visuales siguen pendientes.
 Contrato visual: [Vault Home v1](../design/vault-home-v1.md#items-and-accessibility).
 Evidencia de verificación de este refinamiento en el [informe M143](agent-reports/SCDK-M143.md).
+### Vault access SCDK-M142 — 2026-11-23
+
+Long-notice follow-up (2026-11-24): `ComposeDesignSystemFeedbackTest` matches HTML-rendered
+notice text rather than its pre-render newline representation. The 200-percent overflow range,
+scroll action, visible acknowledgement and single confirmation checks remain intact.
+Focused API-30 feedback class PASS (12 tests, zero failures/skips); full hosted rerun pending.
+
+Runner follow-up (2026-11-24): localized HTML assertions match rendered text and acknowledge
+the reminder modal before accessing the underlying screen. Focused API-30 Recovery/privacy and
+accessibility suite PASS (25 tests, zero skipped/failures). CI diagnostics bound each adb call
+and the entire collection step; shell syntax and a simulated unresponsive-adb run PASS.
+GitHub-hosted re-execution remains pending; production state machines are unchanged.
+
+Sources: [presentation contract](../design/vault-access-v1.md),
+[agent report](agent-reports/SCDK-M142.md). Task status `PARTIAL`: code and automated
+verification complete; real TalkBack walkthrough and owner visual acceptance pending.
+
+| Requirement | Implementation and intended evidence |
+| --- | --- |
+| `FR-UI-003` | Canonical gate, create, recovery, unlock and quick-unlock presentation |
+| `NFR-UI-002/003` | Scroll/IME, pane headings, labeled actions, 200 percent adaptation and TalkBack Unlock walkthrough |
+| `NFR-UI-004/005` | EN/ES parity, theme previews, safe visual references and semantic regression tests |
+| `SEC-UI-001` | Hidden recovery by default, explicit ephemeral reveal, immediate lifecycle hiding, no saved secrets or clipboard |
+| Phase 7 behavior | Existing state-machine, navigation, process-death and device-credential tests retained |
+| Recovery interaction guard (owner approval) | Controlled `SafeCubeRecoveryKey` and screen-local interception; `VaultAccessSemanticsTest.recoveryContinueRequiresRevealAndSecondConfirmation`, manual Show/Hide and ES 200-percent polite guidance; `VaultRecoveryPrivacyTest` covers pause, resumed explicit reveal, key replacement, disposal and saved-instance restoration |
+
+Owner decisions: preserve gate retry for existing non-loading failures; recovery is hidden until
+explicit Show or the owner-approved premature Continue interaction. Confirmation now requires
+actual presentation in this screen instance and renewed checkbox consent after interception. No crypto/storage or
+route-priority change. Evidence: 795 JVM tests, 93 API-30 general instrumented tests and 5
+credential-isolated tests PASS; 16 safe new goldens, 57 total, with all 41 previous hashes
+unchanged. `ciVerify`, version bump and diff checks PASS. Manual TalkBack is not inferred from
+semantic assertions; see the report's remaining acceptance criterion.
+
+Reveal-before-confirmation follow-up: 27 focused API-30 instrumented tests PASS (privacy,
+accessibility and resilience), including restored-instance reset and first reveal after foregrounding.
+`ciVerify` PASS with all 57 goldens; two Recovery references reconciled with existing owner visuals.
+ViewModel cleanup/retry tests remain unchanged and passing. No manual TalkBack result is claimed.
+
+Owner-selected refinement: compact expandable Recovery card, without visible hidden/demo
+captions; one accessible header action, immediate lifecycle hiding, monospaced revealed value
+and a concise warning below. Access/privacy/resilience subset PASS (20); final caption/privacy
+regressions PASS (4), `ciVerify` PASS. Three Recovery references updated; three Create references
+reconciled to current rendered spacing without changing Create production code.
 
 ### Account entry SCDK-M141 — 2026-11-10
 

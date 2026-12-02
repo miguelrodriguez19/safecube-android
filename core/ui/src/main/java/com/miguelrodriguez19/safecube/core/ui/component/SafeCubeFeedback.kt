@@ -29,6 +29,8 @@ import androidx.constraintlayout.compose.ConstraintLayout
 import androidx.constraintlayout.compose.Dimension
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.fromHtml
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -192,6 +194,8 @@ fun SafeCubeConfirmationDialog(
     destructive: Boolean = false,
     loading: Boolean = false,
     dismissLabel: String? = null,
+    showDismissAction: Boolean = true,
+    onDismissRequest: (() -> Unit)? = null,
 ) {
     require(confirmLabel.isNotBlank()) { "confirmLabel must not be blank" }
     require(dismissLabel == null || dismissLabel.isNotBlank()) {
@@ -214,7 +218,7 @@ fun SafeCubeConfirmationDialog(
     }
 
     AlertDialog(
-        onDismissRequest = { if (!loading) onDismiss() },
+        onDismissRequest = { if (!loading) (onDismissRequest ?: onDismiss)() },
         modifier = modifier,
         title = {
             Text(
@@ -222,7 +226,12 @@ fun SafeCubeConfirmationDialog(
                 modifier = Modifier.semantics { heading() },
             )
         },
-        text = { Text(text = message) },
+        text = {
+            Text(
+                text = AnnotatedString.fromHtml(message),
+                modifier = Modifier.verticalScroll(rememberScrollState())
+            )
+        },
         confirmButton = {
             SafeCubeButton(
                 text = confirmLabel,
@@ -238,7 +247,7 @@ fun SafeCubeConfirmationDialog(
                     .heightIn(min = SafeCubeSpacing.TouchTarget)
             )
         },
-        dismissButton = dismissButton,
+        dismissButton = if (showDismissAction) dismissButton else null,
     )
 }
 
