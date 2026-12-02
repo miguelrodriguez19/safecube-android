@@ -158,6 +158,13 @@ de mostrar el aviso. La corrección del banner queda en el diff posterior al com
 
 #### Refinamiento de tarjetas — SCDK-M143 — 2026-12-02
 
+Validación final de los cinco follow-ups: commits locales independientes para extracción,
+familias de componentes, orden alfabético, restauración de lista y mini banner. Cada paso
+compila antes de su commit. Tests instrumentados restauración/banners 4/4 PASS y mini banner
+8/8 PASS en emulator-5554; `ciVerify --continue` final PASS (1m47s), 73/73 referencias visuales.
+32 referencias reconciliadas tras revisión individual; otras 41 con hash intacto, sin cambios
+de umbral ni excepciones a gates. Evidencia local: `SCDK-M143-followups-2026-12-02.md`.
+
 Paso 3: Vault Home ordena los items visibles por el `displayHint` final después del overlay de
 draft, con `Collator.PRIMARY` de la locale actual y UUID canónico como desempate estable. El test
 determinista de `VaultHomeViewModel` fija `es-ES` y cubre mayúsculas/acentos, draft create, cambio

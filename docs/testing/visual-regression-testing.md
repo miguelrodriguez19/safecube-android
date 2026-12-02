@@ -310,6 +310,22 @@ static images alone do not establish accessibility or security. Recovery Spanish
 scroll reachability is checked separately. Human TalkBack acceptance remains explicit in the
 [M142 report](../sdd/agent-reports/SCDK-M142.md).
 
+## SCDK-M143 follow-up validation — 2026-12-02
+
+The structural extraction and component-family migration retain component behavior. Home
+alphabetical ordering and saved scroll behavior are verified separately from rendering.
+The new mini banner keeps colocated development previews and focused semantic/contrast tests.
+
+The initial integrated gate found 32 mismatches among 73 selected references. Coordinator
+reviewed each reference/render pair, including Home compact 200%, conflict/draft, retained
+local errors, shared feedback, shell, Welcome and Vault Access. Differences reconcile the
+already approved Home/search/status/title-margin and shared banner/navigation presentation;
+no secret content or raw diagnostic is present. `:app:updateDebugScreenshotTest` updated
+exactly these 32 PNGs; hashes of the other 41 are unchanged, with no added or removed cases.
+No comparison threshold was changed. Final `ciVerify --continue` PASS (1m47s), including all
+73 visual cases. Instrumented restoration/banner subset PASS (4); mini-banner subset PASS (8),
+both explicitly restricted to emulator-5554. Spoken TalkBack remains a manual review item.
+
 ## Upstream documentation
 
 - [Compose Preview Screenshot Testing](https://developer.android.com/studio/preview/compose-screenshot-testing)
