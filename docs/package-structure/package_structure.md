@@ -1,5 +1,5 @@
 # Package Structure
-Updated: 02-12-2026 06:42:28
+Updated: 02-12-2026 06:51:38
 
 ```
 safecube-android/
@@ -758,8 +758,6 @@ safecube-android/
 │   │   │   │   │   │   ├── SafeCubeStructure.kt
 │   │   │   │   │   │   ├── SafeCubeTextField.kt
 │   │   │   │   │   │   └── SecretOutlinedTextField.kt
-│   │   │   │   │   ├── components/
-│   │   │   │   │   │   └── .gitkeep
 │   │   │   │   │   └── theme/
 │   │   │   │   │       ├── Appearance.kt
 │   │   │   │   │       ├── Color.kt
