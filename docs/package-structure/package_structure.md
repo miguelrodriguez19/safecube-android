@@ -1,5 +1,5 @@
 # Package Structure
-Updated: 02-12-2026 07:12:54
+Updated: 02-12-2026 07:17:53
 
 ```
 safecube-android/
@@ -1328,6 +1328,7 @@ safecube-android/
 │       │   │   │   │   │   ├── VaultScreen.kt
 │       │   │   │   │   │   └── VaultSyncSnackbar.kt
 │       │   │   │   │   └── viewmodel/
+│       │   │   │   │       ├── VaultHomeItemOrdering.kt
 │       │   │   │   │       └── VaultHomeViewModel.kt
 │       │   │   │   ├── passphrase/
 │       │   │   │   │   ├── action/

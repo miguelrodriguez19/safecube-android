@@ -100,13 +100,19 @@ until re-entry. No periodic refresh, retries or protocol behavior are introduced
 
 ## Items and accessibility
 
+Home sorts visible items by their final `displayHint` after applying draft overlays. It uses the
+current locale's `Collator.PRIMARY`, making case and accents equivalent for ordering; canonical
+UUID text is the deterministic tie-breaker. Create drafts participate with their draft title, and
+an update draft moves the existing item according to its overlaid title. `updatedAt` does not
+affect presentation order; storage and sync ordering are unchanged.
+
 Compose constraint layouts use `androidx.constraintlayout.compose` and the
 `libs.androidx.constraintlayout.compose` dependency, versioned separately as
 `constraintlayoutCompose`. The View/XML artifact is not required by these composables.
 
 Independent cards prioritize the existing display hint and item type. The leading type icon is
-the same Password/Note alias used in the creation panel. The update date is not displayed;
-its model value and ordering remain unchanged. Owner-approved option A (2026-12-02) places
+the same Password/Note alias used in the creation panel. The update date is not displayed.
+Owner-approved option A (2026-12-02) places
 at most one status chip. The owner's later refinement on the same day places it at the
 trailing edge beside the title, reserving its natural width while the title fills the
 remaining space and wraps to at most two lines, with ellipsis if it still does not fit.

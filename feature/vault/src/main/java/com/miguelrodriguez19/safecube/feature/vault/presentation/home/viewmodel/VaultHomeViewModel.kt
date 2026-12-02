@@ -20,6 +20,7 @@ import com.miguelrodriguez19.safecube.feature.vault.presentation.home.state.Vaul
 import com.miguelrodriguez19.safecube.feature.vault.presentation.shared.sync.VaultSyncUiErrorCategory
 import com.miguelrodriguez19.safecube.feature.vault.presentation.shared.sync.toUiCategory
 import dagger.hilt.android.lifecycle.HiltViewModel
+import java.util.Locale
 import javax.inject.Inject
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
@@ -192,7 +193,7 @@ class VaultHomeViewModel @Inject constructor(
                     lastDraftError = draft.lastSyncError,
                 )
             }
-        return (officialItems + createDrafts).sortedByDescending(VaultItemSummaryUiModel::updatedAt)
+        return sortVaultItemsAlphabetically(officialItems + createDrafts, Locale.getDefault())
     }
 
     fun syncNow() {

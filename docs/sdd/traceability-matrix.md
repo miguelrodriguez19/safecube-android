@@ -158,6 +158,12 @@ de mostrar el aviso. La corrección del banner queda en el diff posterior al com
 
 #### Refinamiento de tarjetas — SCDK-M143 — 2026-12-02
 
+Paso 3: Vault Home ordena los items visibles por el `displayHint` final después del overlay de
+draft, con `Collator.PRIMARY` de la locale actual y UUID canónico como desempate estable. El test
+determinista de `VaultHomeViewModel` fija `es-ES` y cubre mayúsculas/acentos, draft create, cambio
+de posición por título de update y fechas discordantes. Cambio solo de presentación; no modifica
+Room ni sync. La validación queda al agente padre por instrucción expresa.
+
 Decisión posterior del owner sustituye la colocación inferior: chip al extremo derecho
 junto al título. El título ocupa el ancho restante y puede envolver; el subtítulo queda
 debajo de ambos mediante barrera inferior. Sin chip, el título llega al borde final.

@@ -20,6 +20,7 @@ import com.miguelrodriguez19.safecube.core.vault.domain.usecase.sync.SyncVaultNo
 import com.miguelrodriguez19.safecube.core.vault.domain.session.VaultSessionManager
 import com.miguelrodriguez19.safecube.feature.vault.presentation.home.state.VaultHomeContentState
 import com.miguelrodriguez19.safecube.feature.vault.presentation.home.state.VaultHomeLocalReadError
+import com.miguelrodriguez19.safecube.feature.vault.presentation.home.state.VaultItemSummaryUiModel
 import com.miguelrodriguez19.safecube.feature.vault.presentation.shared.sync.VaultSyncUiErrorCategory
 import com.miguelrodriguez19.safecube.feature.vault.test.MainDispatcherRule
 import io.mockk.coEvery
@@ -28,6 +29,7 @@ import io.mockk.every
 import io.mockk.mockk
 import java.io.IOException
 import java.time.Instant
+import java.util.Locale
 import java.util.UUID
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.flow.Flow
@@ -199,6 +201,56 @@ class VaultHomeViewModelTest {
         val createDraftItem = target.uiState.value.items.single { it.logicalItemId == createDraftId }
         assertEquals(SecureItemDraftType.CREATE, createDraftItem.draftType)
         assertTrue(createDraftItem.isDraftConflict)
+    }
+
+    @Test
+    fun `merged items sort by localized visible title ignoring dates and using draft titles`() = runTest {
+        val firstTieId = UUID.fromString("00000000-0000-0000-0000-000000000001")
+        val zuluId = UUID.fromString("00000000-0000-0000-0000-000000000002")
+        val updateId = UUID.fromString("00000000-0000-0000-0000-000000000003")
+        val createId = UUID.fromString("00000000-0000-0000-0000-000000000004")
+        every { observeVaultItemSummariesUseCase.invoke() } returns flowOf(
+            listOf(
+                itemSummary(firstTieId, "arbol", Instant.parse("2025-01-04T00:00:00Z")),
+                itemSummary(zuluId, "Zulu", Instant.parse("2025-01-03T00:00:00Z")),
+                itemSummary(updateId, "Mango", Instant.parse("2025-01-02T00:00:00Z")),
+                itemSummary(UUID.fromString("00000000-0000-0000-0000-000000000005"), "ÁRBOL", Instant.parse("2025-01-01T00:00:00Z")),
+            ),
+        )
+        every { observeVaultDraftSummariesUseCase.invoke() } returns flowOf(
+            listOf(
+                draftSummary(
+                    logicalItemId = updateId,
+                    displayHint = "Éclair",
+                    updatedAt = Instant.parse("2024-01-01T00:00:00Z"),
+                    draftType = SecureItemDraftType.UPDATE,
+                ),
+                draftSummary(
+                    logicalItemId = createId,
+                    displayHint = "Beta",
+                    updatedAt = Instant.parse("2030-01-01T00:00:00Z"),
+                    draftType = SecureItemDraftType.CREATE,
+                ),
+            ),
+        )
+        stubSyncObservers()
+
+        val previousLocale = Locale.getDefault()
+        Locale.setDefault(Locale.forLanguageTag("es-ES"))
+        try {
+            val target = target()
+            advanceUntilIdle()
+
+            assertEquals(
+                listOf("arbol", "ÁRBOL", "Beta", "Éclair", "Zulu"),
+                target.uiState.value.items.map { it.displayHint },
+            )
+            assertEquals(SecureItemDraftType.CREATE, target.uiState.value.items[2].draftType)
+            assertEquals(updateId, target.uiState.value.items[3].logicalItemId)
+            assertTrue(target.uiState.value.items[3].hasDraft)
+        } finally {
+            Locale.setDefault(previousLocale)
+        }
     }
 
     @Test
@@ -420,12 +472,31 @@ class VaultHomeViewModelTest {
         every { observeVaultSyncingUseCase.invoke() } returns MutableStateFlow(false)
     }
 
-    private fun itemSummary(): VaultItemSummary = VaultItemSummary(
-        logicalItemId = UUID.randomUUID(),
+    private fun itemSummary(
+        logicalItemId: UUID = UUID.randomUUID(),
+        displayHint: String = UUID.randomUUID().toString(),
+        updatedAt: Instant = Instant.now(),
+    ): VaultItemSummary = VaultItemSummary(
+        logicalItemId = logicalItemId,
         itemType = SecureItemType.NOTE,
-        displayHint = UUID.randomUUID().toString(),
-        updatedAt = Instant.now(),
+        displayHint = displayHint,
+        updatedAt = updatedAt,
         syncState = SecureItemSyncState.SYNCED,
+        lastSyncError = null,
+    )
+
+    private fun draftSummary(
+        logicalItemId: UUID,
+        displayHint: String,
+        updatedAt: Instant,
+        draftType: SecureItemDraftType,
+    ) = VaultItemDraftSummary(
+        logicalItemId = logicalItemId,
+        itemType = SecureItemType.NOTE,
+        displayHint = displayHint,
+        updatedAt = updatedAt,
+        draftType = draftType,
+        draftSyncStatus = SecureItemDraftSyncStatus.READY_TO_SYNC,
         lastSyncError = null,
     )
 
