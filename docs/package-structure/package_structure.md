@@ -1,5 +1,5 @@
 # Package Structure
-Updated: 02-12-2026 07:26:56
+Updated: 02-12-2026 07:38:21
 
 ```
 safecube-android/
@@ -39,6 +39,7 @@ safecube-android/
 │   │   │   ├── QuickUnlockDeviceCredentialTest.kt
 │   │   │   ├── ResilienceInstrumentedTest.kt
 │   │   │   ├── ResilienceUiStateTest.kt
+│   │   │   ├── SafeCubeMiniBannerTest.kt
 │   │   │   ├── SafeCubeShellSemanticsTest.kt
 │   │   │   ├── ShellSystemBarsTest.kt
 │   │   │   ├── SnackbarSizingTest.kt
@@ -754,6 +755,7 @@ safecube-android/
 │   │   │   │   │   │   │   └── SafeCubeFloatingActionButton.kt
 │   │   │   │   │   │   ├── feedback/
 │   │   │   │   │   │   │   ├── SafeCubeFeedback.kt
+│   │   │   │   │   │   │   ├── SafeCubeMiniBanner.kt
 │   │   │   │   │   │   │   └── SafeCubeSnackbar.kt
 │   │   │   │   │   │   ├── input/
 │   │   │   │   │   │   │   ├── SafeCubeSearchBar.kt

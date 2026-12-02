@@ -204,6 +204,16 @@ el aviso cambia mientras Home permanece compuesta; al restaurar la entrada no pi
 Se añade prueba instrumentada con 30 items, offset no nulo, retorno desde editor simulado y los
 casos de banner presente/ausente. La prueba está añadida, pendiente de ejecución solicitada por el
 agente padre.
+
+Paso 5: `SafeCubeMiniBanner` aporta feedback compacto reutilizable en `core:ui`, con mensaje
+localizado aportado por el caller, variante e icono opcionales, anuncio polite configurable y cierre
+canónico opcional de 48dp. La variante Error usa roles `error/onError` para fondo, texto, iconos y
+cierre también con color dinámico; las demás reutilizan el mapeo de paletas existente. El componente
+no decide visibilidad ni se conecta a Home/ViewModels. Previews privadas EN claro/ES oscuro cubren
+Error, Warning, Offline y texto largo al 200%; recursos de preview mantienen paridad EN/ES.
+`SafeCubeMiniBannerTest` cubre callback/ausencia del cierre, localización, unidad de lectura, escala
+200%, no solapamiento y contraste de texto/cierre. Añadido para validación del agente padre; no se
+ejecutaron builds ni tests por instrucción.
 ### Vault access SCDK-M142 — 2026-11-23
 
 Long-notice follow-up (2026-11-24): `ComposeDesignSystemFeedbackTest` matches HTML-rendered

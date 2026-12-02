@@ -449,7 +449,7 @@ private fun requireOptionalAction(
     }
 }
 
-private data class SafeCubeFeedbackPalette(
+internal data class SafeCubeFeedbackPalette(
     val container: Color,
     val content: Color,
 )
@@ -464,7 +464,7 @@ private fun SafeCubeBannerVariant.labelRes(): Int = when (this) {
     SafeCubeBannerVariant.Success -> R.string.design_system_feedback_variant_success
 }
 
-private fun SafeCubeBannerVariant.icon(): ImageVector = when (this) {
+internal fun SafeCubeBannerVariant.icon(): ImageVector = when (this) {
     SafeCubeBannerVariant.Info -> Icons.Rounded.Info
     SafeCubeBannerVariant.Warning -> Icons.Rounded.Warning
     SafeCubeBannerVariant.Error -> Icons.Rounded.Error
@@ -475,7 +475,7 @@ private fun SafeCubeBannerVariant.icon(): ImageVector = when (this) {
 }
 
 @Composable
-private fun SafeCubeBannerVariant.palette(): SafeCubeFeedbackPalette {
+internal fun SafeCubeBannerVariant.palette(): SafeCubeFeedbackPalette {
     val colors = MaterialTheme.colorScheme
     return when (this) {
         SafeCubeBannerVariant.Info -> SafeCubeFeedbackPalette(

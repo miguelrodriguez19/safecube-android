@@ -1,6 +1,10 @@
 <resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
     <string name="action_save">Save</string>
     <string name="design_system_dismiss_notice">Dismiss notice</string>
+    <string name="design_system_mini_banner_preview_error">A local change could not be completed.</string>
+    <string name="design_system_mini_banner_preview_warning">A change needs your attention.</string>
+    <string name="design_system_mini_banner_preview_offline">Your vault is unavailable offline.</string>
+    <string name="design_system_mini_banner_preview_long">This local change could not be completed. Review the item and try again.</string>
     <string name="action_cancel">Cancel</string>
     <string name="action_delete">Delete</string>
     <string name="action_understood">Got it</string>

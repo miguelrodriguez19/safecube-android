@@ -1,6 +1,10 @@
 <resources>
     <string name="action_save">Guardar</string>
     <string name="design_system_dismiss_notice">Cerrar aviso</string>
+    <string name="design_system_mini_banner_preview_error">No se pudo completar un cambio local.</string>
+    <string name="design_system_mini_banner_preview_warning">Hay un cambio que requiere tu atención.</string>
+    <string name="design_system_mini_banner_preview_offline">La bóveda no está disponible sin conexión.</string>
+    <string name="design_system_mini_banner_preview_long">No se pudo completar este cambio local. Revisa el elemento e inténtalo de nuevo.</string>
     <string name="action_cancel">Cancelar</string>
     <string name="action_delete">Eliminar</string>
     <string name="action_understood">Entendido</string>
