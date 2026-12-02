@@ -1,6 +1,8 @@
 package com.miguelrodriguez19.safecube.feature.vault.presentation.home.state
 
+import androidx.compose.ui.graphics.vector.ImageVector
 import com.miguelrodriguez19.safecube.core.network.domain.model.RetryDecision
+import com.miguelrodriguez19.safecube.core.ui.theme.SafeCubeIcons
 import com.miguelrodriguez19.safecube.core.vault.domain.model.secureitem.SecureItemDraftSyncStatus
 import com.miguelrodriguez19.safecube.core.vault.domain.model.secureitem.SecureItemDraftType
 import com.miguelrodriguez19.safecube.core.vault.domain.model.secureitem.SecureItemType

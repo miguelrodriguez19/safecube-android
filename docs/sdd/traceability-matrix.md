@@ -150,6 +150,33 @@ Gate final del banner: `ciVerify --continue` completa release/lint/cobertura y 7
 No se aceptan/regeneran PNG; los casos Home ya fallidos pueden reflejar además la nueva política
 de mostrar el aviso. La corrección del banner queda en el diff posterior al commit `1e0a754`.
 
+#### Refinamiento de tarjetas — SCDK-M143 — 2026-12-02
+
+Refinamiento del owner: aviso de fallo en fila inferior independiente, con fondo `error` y
+texto/icono `onError`, sin divisor horizontal. El bloque superior no depende de anchors del
+aviso; previews EN/ES junto a la tarjeta.
+
+Corrección posterior de imports del diff del owner: `VaultItemCard` usa ConstraintLayout y
+Dimension de Compose; se retira la dependencia View no utilizada. Versión Compose explícita
+en el catálogo como `constraintlayoutCompose`. Compilación Vault debug/release PASS.
+
+Decisión del owner: opción A, un único chip bajo el subtítulo en `VaultItemCard`.
+`Conflict` / `Conflicto` sustituye visualmente a `Draft` / `Borrador`; no elimina el draft
+del dominio. Se mantienen operación y estado en `stateDescription`, tarjeta como única
+acción y mensajes sanitizados. Tokens terciarios para borrador y de error para conflicto.
+Previews privadas junto al componente: normal, borrador y conflicto en EN claro/ES oscuro.
+`VaultHomeSemanticsTest` añade exclusión y posición del chip, callbacks y título largo al 200 %;
+conserva además operación y estado sin diagnósticos crudos. `ciVerify --continue` ejecuta 799
+tests JVM sin fallos y completa release/lint/cobertura; solo falla la regresión visual (29/57).
+Las imágenes Home reflejan el cambio aprobado; no se regeneran referencias. Se inspeccionan
+los renders de drafts ES claro y conflicto compacto ES oscuro al 200 %.
+Cuatro tests instrumentados seleccionados PASS en emulator-5554/API 36 (26s), incluidos
+exclusividad/posición/callbacks y título largo al 200 %, sobre el código final con tags
+informativos. Compilación debug/release y de instrumentación PASS. Revisión humana TalkBack
+y aceptación de referencias visuales siguen pendientes.
+Contrato visual: [Vault Home v1](../design/vault-home-v1.md#items-and-accessibility).
+Evidencia de verificación de este refinamiento en el [informe M143](agent-reports/SCDK-M143.md).
+
 ### Account entry SCDK-M141 — 2026-11-10
 
 Contrato de composición: [auth entry v1](../design/auth-entry-v1.md). Evidencia y estado real por

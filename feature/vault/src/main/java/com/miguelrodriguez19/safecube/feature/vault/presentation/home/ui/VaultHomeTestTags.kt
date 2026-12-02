@@ -16,4 +16,8 @@ internal object VaultHomeTestTags {
     const val SEARCH = "vault_home_search"
     const val FILTER = "vault_home_filter"
     fun item(id: UUID) = "vault_home_item_$id"
+    fun itemTitle(id: UUID) = "vault_home_item_title_$id"
+    fun itemSubtitle(id: UUID) = "vault_home_item_subtitle_$id"
+    fun itemDraftStatus(id: UUID) = "vault_home_item_draft_status_$id"
+    fun itemConflictStatus(id: UUID) = "vault_home_item_conflict_status_$id"
 }

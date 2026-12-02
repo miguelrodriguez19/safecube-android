@@ -443,17 +443,172 @@ class VaultHomeSemanticsTest {
         setVaultHomeContent(state)
 
         assertStateDescriptionContains(CREATE_DRAFT_TAG, "create")
+        assertStateDescriptionContains(CREATE_DRAFT_TAG, "pending")
         assertStateDescriptionContains(UPDATE_DRAFT_TAG, "update")
+        assertStateDescriptionContains(UPDATE_DRAFT_TAG, "pending")
         assertFalse(composeRule.onRoot(useUnmergedTree = true).printToString().contains(DRAFT_DIAGNOSTIC))
         assertStateDescriptionContains(DELETE_DRAFT_TAG, "delete")
+        assertStateDescriptionContains(DELETE_DRAFT_TAG, "pending")
 
         composeRule.runOnIdle {
             state.value = vaultHomeVisualState(VaultHomeVisualScenario.ConflictFocus)
         }
         assertStateDescriptionContains(CONFLICT_ITEM_TAG, "conflict")
+        val conflictStateDescription = composeRule.onNodeWithTag(CONFLICT_ITEM_TAG)
+            .performScrollTo()
+            .fetchSemanticsNode()
+            .config[SemanticsProperties.StateDescription]
+        assertTrue(conflictStateDescription.contains("update", ignoreCase = true))
+        assertFalse(conflictStateDescription.contains("pending", ignoreCase = true))
 
         val semantics = composeRule.onRoot(useUnmergedTree = true).printToString()
         assertFalse(semantics.contains(DRAFT_DIAGNOSTIC))
+    }
+
+    @Test
+    fun draftAndConflictChipsAreExclusiveBelowSubtitleAndRowsRemainClickable() {
+        val state = mutableStateOf(vaultHomeVisualState(VaultHomeVisualScenario.MixedDraftTypes))
+        val actions = mutableListOf<String>()
+        setVaultHomeContent(
+            uiState = state,
+            onEditPassword = { actions += "password:$it" },
+            onEditNote = { actions += "note:$it" },
+        )
+
+        val draftRows = listOf(
+            Triple(
+                UUID.fromString("00000000-0000-0000-0000-000000000201"),
+                CREATE_DRAFT_TAG,
+                "password:00000000-0000-0000-0000-000000000201",
+            ),
+            Triple(
+                UUID.fromString("00000000-0000-0000-0000-000000000202"),
+                UPDATE_DRAFT_TAG,
+                "password:00000000-0000-0000-0000-000000000202",
+            ),
+            Triple(
+                UUID.fromString("00000000-0000-0000-0000-000000000203"),
+                DELETE_DRAFT_TAG,
+                "note:00000000-0000-0000-0000-000000000203",
+            ),
+        )
+        draftRows.forEach { (id, itemTag, expectedAction) ->
+            composeRule.onNodeWithTag(itemTag).performScrollTo()
+            val itemAncestor = hasAnyAncestor(hasTestTag(itemTag))
+            val draftChip = hasTestTag(itemDraftStatusTag(id)) and itemAncestor
+            val conflictChip = hasTestTag(itemConflictStatusTag(id)) and itemAncestor
+            composeRule.onAllNodes(draftChip, useUnmergedTree = true).assertCountEquals(1)
+            composeRule.onAllNodes(conflictChip, useUnmergedTree = true).assertCountEquals(0)
+
+            val chip = composeRule.onNode(draftChip, useUnmergedTree = true)
+                .performScrollTo()
+                .assertIsDisplayed()
+            val subtitle = composeRule.onNodeWithTag(
+                itemSubtitleTag(id),
+                useUnmergedTree = true,
+            ).performScrollTo()
+            assertTrue(
+                "Draft chip must be below its item type",
+                chip.fetchSemanticsNode().boundsInRoot.top >=
+                    subtitle.fetchSemanticsNode().boundsInRoot.bottom,
+            )
+            assertFalse(chip.fetchSemanticsNode().config.contains(SemanticsActions.OnClick))
+
+            composeRule.onNodeWithTag(itemTag).assertHasClickAction().performClick()
+            assertEquals(expectedAction, actions.last())
+        }
+
+        composeRule.runOnIdle {
+            state.value = vaultHomeVisualState(VaultHomeVisualScenario.ConflictFocus)
+        }
+        val conflictId = UUID.fromString("00000000-0000-0000-0000-000000000204")
+        composeRule.onNodeWithTag(CONFLICT_ITEM_TAG).performScrollTo()
+        val conflictAncestor = hasAnyAncestor(hasTestTag(CONFLICT_ITEM_TAG))
+        val conflictChip = hasTestTag(itemConflictStatusTag(conflictId)) and
+            conflictAncestor
+        val draftChip = hasTestTag(itemDraftStatusTag(conflictId)) and
+            conflictAncestor
+        composeRule.onAllNodes(conflictChip, useUnmergedTree = true).assertCountEquals(1)
+        composeRule.onAllNodes(draftChip, useUnmergedTree = true).assertCountEquals(0)
+
+        val visibleConflictChip = composeRule.onNode(conflictChip, useUnmergedTree = true)
+            .performScrollTo()
+            .assertIsDisplayed()
+        val conflictSubtitle = composeRule.onNodeWithTag(
+            itemSubtitleTag(conflictId),
+            useUnmergedTree = true,
+        ).performScrollTo()
+        assertTrue(
+            "Conflict chip must be below its item type",
+            visibleConflictChip.fetchSemanticsNode().boundsInRoot.top >=
+                conflictSubtitle.fetchSemanticsNode().boundsInRoot.bottom,
+        )
+        assertFalse(visibleConflictChip.fetchSemanticsNode().config.contains(SemanticsActions.OnClick))
+        composeRule.onNodeWithTag(CONFLICT_ITEM_TAG).assertHasClickAction().performClick()
+        assertEquals("password:00000000-0000-0000-0000-000000000204", actions.last())
+
+        composeRule.runOnIdle {
+            state.value = vaultHomeVisualState(VaultHomeVisualScenario.Content)
+        }
+        val normalId = UUID.fromString("00000000-0000-0000-0000-000000000101")
+        composeRule.onNodeWithTag(PASSWORD_ITEM_TAG).performScrollTo()
+        val normalAncestor = hasAnyAncestor(hasTestTag(PASSWORD_ITEM_TAG))
+        composeRule.onAllNodes(
+            hasTestTag(itemDraftStatusTag(normalId)) and normalAncestor,
+            useUnmergedTree = true,
+        ).assertCountEquals(0)
+        composeRule.onAllNodes(
+            hasTestTag(itemConflictStatusTag(normalId)) and normalAncestor,
+            useUnmergedTree = true,
+        ).assertCountEquals(0)
+    }
+
+    @Test
+    fun longDraftTitleWrapsAndKeepsChipBelowSubtitleAtTwoHundredPercent() {
+        val state = vaultHomeVisualState(VaultHomeVisualScenario.MixedDraftTypes)
+            .let { current ->
+                current.copy(
+                    items = current.items.map { item ->
+                        if (item.logicalItemId.toString().endsWith("202")) {
+                            item.copy(
+                                displayHint = "Example account with a long descriptive title that wraps across lines",
+                            )
+                        } else {
+                            item
+                        }
+                    },
+                )
+            }
+        val updatedId = UUID.fromString("00000000-0000-0000-0000-000000000202")
+        setVaultHomeContent(
+            uiState = mutableStateOf(state),
+            localeTag = "es",
+            fontScale = 2f,
+            mediumWindowWidth = 320.dp,
+        )
+
+        composeRule.onNodeWithTag(itemTag(updatedId.toString())).performScrollTo()
+        val title = composeRule.onNodeWithTag(
+            itemTitleTag(updatedId),
+            useUnmergedTree = true,
+        ).assertIsDisplayed()
+        val titleLayouts = mutableListOf<TextLayoutResult>()
+        title.performSemanticsAction(SemanticsActions.GetTextLayoutResult) { it(titleLayouts) }
+        assertTrue("Long title must wrap at 200% font scale", titleLayouts.single().lineCount > 1)
+
+        val chip = composeRule.onNodeWithTag(
+            itemDraftStatusTag(updatedId),
+            useUnmergedTree = true,
+        ).assertIsDisplayed()
+        val subtitle = composeRule.onNodeWithTag(
+            itemSubtitleTag(updatedId),
+            useUnmergedTree = true,
+        )
+        assertTrue(
+            "Draft chip must remain below its item type after title wrapping",
+            chip.fetchSemanticsNode().boundsInRoot.top >=
+                subtitle.fetchSemanticsNode().boundsInRoot.bottom,
+        )
     }
 
     @Test
@@ -1002,3 +1157,7 @@ private class RecordingAccessibilityManager : AccessibilityManager {
 }
 
 private fun itemTag(id: String) = "vault_home_item_$id"
+private fun itemTitleTag(id: UUID) = "vault_home_item_title_$id"
+private fun itemSubtitleTag(id: UUID) = "vault_home_item_subtitle_$id"
+private fun itemDraftStatusTag(id: UUID) = "vault_home_item_draft_status_$id"
+private fun itemConflictStatusTag(id: UUID) = "vault_home_item_conflict_status_$id"

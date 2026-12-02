@@ -100,17 +100,35 @@ until re-entry. No periodic refresh, retries or protocol behavior are introduced
 
 ## Items and accessibility
 
+Compose constraint layouts use `androidx.constraintlayout.compose` and the
+`libs.androidx.constraintlayout.compose` dependency, versioned separately as
+`constraintlayoutCompose`. The View/XML artifact is not required by these composables.
+
 Independent cards prioritize the existing display hint and item type. The leading type icon is
 the same Password/Note alias used in the creation panel. The update date is not displayed;
-its model value and ordering remain unchanged. Draft/conflict chips use a rounded warm-toned
-surface, icon and text, and wrap rather than crowding or truncating the title.
+its model value and ordering remain unchanged. Owner-approved option A (2026-12-02) places
+at most one status chip below the subtitle, aligned with the text column. Draft uses the
+localized generic “Draft” / “Borrador” label, document icon and tertiary colors. Conflict
+replaces that chip with “Conflict” / “Conflicto”, warning icon and the theme's error-container
+colors. A normal item has no chip. Text and cards grow vertically rather than truncating
+titles or crowding status into the title row.
 When local items exist, a localized search field sits immediately below sync feedback and before
 the item cards. It filters locally by display hint or item type, retains the list state contract,
 and offers a clear-search action when there are no matches. Search never inspects secret contents.
 Draft create/update/delete and conflict expose text, icon and a combined state description.
-Conflict takes precedence over pending; ordinary items have no redundant synchronized badge.
+The state description retains the draft operation even when the visible label is generic;
+conflict takes precedence over pending. Chips are informational, without independent focus
+or duplicate announcements; the card remains the single action. Visual exclusivity does not
+remove the underlying draft or alter conflict resolution. Ordinary items have no redundant
+synchronized badge. Colocated private card previews cover normal, draft and conflict in
+English light and Spanish dark.
 Raw `lastDraftError` is never rendered. Localized safe feedback conveys failure without payloads,
 tokens, backend bodies or arbitrary diagnostic strings.
+When a draft has a failure, its safe warning occupies a separate full-width lower row,
+with the theme's error background and contrasting onError text/icon, with inner padding
+and no horizontal divider. The upper layout and its vertical divider cover only
+the icon, title, subtitle and status. Without failure, neither the lower row nor its divider
+is composed. Failure previews are colocated with the card in EN light/ES dark.
 
 All visible copy has EN/ES parity. Targets are at least 48dp and critical actions remain reachable
 at 200% font scale and medium windows. Static availability messages are not live regions;
