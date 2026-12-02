@@ -152,6 +152,14 @@ de mostrar el aviso. La corrección del banner queda en el diff posterior al com
 
 #### Refinamiento de tarjetas — SCDK-M143 — 2026-12-02
 
+Decisión posterior del owner sustituye la colocación inferior: chip al extremo derecho
+junto al título. El título ocupa el ancho restante y puede envolver; el subtítulo queda
+debajo de ambos mediante barrera inferior. Sin chip, el título llega al borde final.
+El título admite como máximo dos líneas con ellipsis; la prueba al 200 % verifica ambos límites.
+
+Regresión de constraints corregida: el título no depende de un chip ausente; el chip
+se ancla debajo del subtítulo dentro del bloque superior, no fuera del borde derecho.
+
 Refinamiento del owner: aviso de fallo en fila inferior independiente, con fondo `error` y
 texto/icono `onError`, sin divisor horizontal. El bloque superior no depende de anchors del
 aviso; previews EN/ES junto a la tarjeta.

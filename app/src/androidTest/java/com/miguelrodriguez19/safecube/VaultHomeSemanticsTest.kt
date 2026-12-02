@@ -466,7 +466,7 @@ class VaultHomeSemanticsTest {
     }
 
     @Test
-    fun draftAndConflictChipsAreExclusiveBelowSubtitleAndRowsRemainClickable() {
+    fun draftAndConflictChipsAreExclusiveAtTitleEndAndRowsRemainClickable() {
         val state = mutableStateOf(vaultHomeVisualState(VaultHomeVisualScenario.MixedDraftTypes))
         val actions = mutableListOf<String>()
         setVaultHomeContent(
@@ -508,9 +508,9 @@ class VaultHomeSemanticsTest {
                 useUnmergedTree = true,
             ).performScrollTo()
             assertTrue(
-                "Draft chip must be below its item type",
-                chip.fetchSemanticsNode().boundsInRoot.top >=
-                    subtitle.fetchSemanticsNode().boundsInRoot.bottom,
+                "Draft chip must stay above the subtitle",
+                chip.fetchSemanticsNode().boundsInRoot.bottom <=
+                    subtitle.fetchSemanticsNode().boundsInRoot.top,
             )
             assertFalse(chip.fetchSemanticsNode().config.contains(SemanticsActions.OnClick))
 
@@ -539,9 +539,9 @@ class VaultHomeSemanticsTest {
             useUnmergedTree = true,
         ).performScrollTo()
         assertTrue(
-            "Conflict chip must be below its item type",
-            visibleConflictChip.fetchSemanticsNode().boundsInRoot.top >=
-                conflictSubtitle.fetchSemanticsNode().boundsInRoot.bottom,
+            "Conflict chip must stay above the subtitle",
+            visibleConflictChip.fetchSemanticsNode().boundsInRoot.bottom <=
+                conflictSubtitle.fetchSemanticsNode().boundsInRoot.top,
         )
         assertFalse(visibleConflictChip.fetchSemanticsNode().config.contains(SemanticsActions.OnClick))
         composeRule.onNodeWithTag(CONFLICT_ITEM_TAG).assertHasClickAction().performClick()
@@ -564,14 +564,14 @@ class VaultHomeSemanticsTest {
     }
 
     @Test
-    fun longDraftTitleWrapsAndKeepsChipBelowSubtitleAtTwoHundredPercent() {
+    fun longDraftTitleWrapsBesideChipAtTwoHundredPercent() {
         val state = vaultHomeVisualState(VaultHomeVisualScenario.MixedDraftTypes)
             .let { current ->
                 current.copy(
                     items = current.items.map { item ->
                         if (item.logicalItemId.toString().endsWith("202")) {
                             item.copy(
-                                displayHint = "Example account with a long descriptive title that wraps across lines",
+                                displayHint = "Example account with a long title",
                             )
                         } else {
                             item
@@ -595,6 +595,8 @@ class VaultHomeSemanticsTest {
         val titleLayouts = mutableListOf<TextLayoutResult>()
         title.performSemanticsAction(SemanticsActions.GetTextLayoutResult) { it(titleLayouts) }
         assertTrue("Long title must wrap at 200% font scale", titleLayouts.single().lineCount > 1)
+        assertEquals(2, titleLayouts.single().lineCount)
+        assertTrue("Truncated title must end with an ellipsis", titleLayouts.single().isLineEllipsized(1))
 
         val chip = composeRule.onNodeWithTag(
             itemDraftStatusTag(updatedId),
@@ -605,9 +607,15 @@ class VaultHomeSemanticsTest {
             useUnmergedTree = true,
         )
         assertTrue(
-            "Draft chip must remain below its item type after title wrapping",
-            chip.fetchSemanticsNode().boundsInRoot.top >=
-                subtitle.fetchSemanticsNode().boundsInRoot.bottom,
+            "Draft chip must remain beside the title without overlap",
+            title.fetchSemanticsNode().boundsInRoot.right <=
+                chip.fetchSemanticsNode().boundsInRoot.left,
+        )
+        assertTrue(
+            "Subtitle must follow both header elements",
+            subtitle.fetchSemanticsNode().boundsInRoot.top >=
+                maxOf(title.fetchSemanticsNode().boundsInRoot.bottom,
+                    chip.fetchSemanticsNode().boundsInRoot.bottom),
         )
     }
 

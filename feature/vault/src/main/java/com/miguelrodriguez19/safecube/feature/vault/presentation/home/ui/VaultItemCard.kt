@@ -4,7 +4,6 @@ import android.content.res.Configuration
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -25,6 +24,7 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.constraintlayout.compose.ConstraintLayout
 import androidx.constraintlayout.compose.Dimension
 import com.miguelrodriguez19.safecube.core.ui.component.SafeCubeCard
@@ -68,6 +68,12 @@ internal fun VaultItemCard(
     ) {
         ConstraintLayout(modifier = Modifier.fillMaxWidth()) {
             val (iconRef, dividerRef, titleRef, subtitleRef, statusRef) = createRefs()
+            val hasStatus = item.hasDraft || item.isDraftConflict
+            val headerBottom = if (hasStatus) {
+                createBottomBarrier(titleRef, statusRef)
+            } else {
+                titleRef.bottom
+            }
             Icon(
                 imageVector = when (item.itemType) {
                     SecureItemType.PASSWORD -> SafeCubeIcons.Password
@@ -85,7 +91,6 @@ internal fun VaultItemCard(
             )
             VerticalDivider(
                 modifier = Modifier
-                    .fillMaxHeight()
                     .background(MaterialTheme.colorScheme.outline)
                     .constrainAs(dividerRef) {
                         start.linkTo(iconRef.end, margin = SafeCubeSpacing.Small)
@@ -99,11 +104,17 @@ internal fun VaultItemCard(
             )
             Text(
                 text = item.displayHint,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
                 modifier = Modifier
                     .testTag(VaultHomeTestTags.itemTitle(item.logicalItemId))
                     .constrainAs(titleRef) {
                         start.linkTo(dividerRef.end, margin = SafeCubeSpacing.Small)
-                        end.linkTo(parent.end)
+                        if (hasStatus) {
+                            end.linkTo(statusRef.start, margin = SafeCubeSpacing.Small)
+                        } else {
+                            end.linkTo(parent.end)
+                        }
                         top.linkTo(parent.top)
                         width = Dimension.fillToConstraints
                     },
@@ -116,8 +127,8 @@ internal fun VaultItemCard(
                     .constrainAs(subtitleRef) {
                         start.linkTo(titleRef.start)
                         end.linkTo(parent.end)
-                        top.linkTo(titleRef.bottom, margin = SafeCubeSpacing.ExtraSmall)
-                        if (!item.hasDraft) bottom.linkTo(parent.bottom)
+                        top.linkTo(headerBottom, margin = SafeCubeSpacing.ExtraSmall)
+                        bottom.linkTo(parent.bottom)
                         width = Dimension.fillToConstraints
                     },
                 style = MaterialTheme.typography.bodyMedium,
@@ -125,9 +136,8 @@ internal fun VaultItemCard(
             )
 
             val statusModifier = Modifier.constrainAs(statusRef) {
-                start.linkTo(titleRef.start)
-                top.linkTo(subtitleRef.bottom, margin = SafeCubeSpacing.ExtraSmall)
-                bottom.linkTo(parent.bottom)
+                top.linkTo(parent.top)
+                end.linkTo(parent.end)
             }
             when {
                 item.isDraftConflict -> VaultItemStatusChip(

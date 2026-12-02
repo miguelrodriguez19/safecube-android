@@ -12,7 +12,7 @@
     <string name="vault_home_empty_local_title">Aún no hay elementos guardados aquí</string>
     <string name="vault_home_empty_local_description">Crea una contraseña o nota segura, o sincroniza para recibir elementos de tu cuenta.</string>
     <string name="vault_home_sync_pending_description">Hay cambios locales pendientes de sincronización.</string>
-    <string name="vault_home_draft_sync_failure">No se ha podido sincronizar este cambio local.</string>
+    <string name="vault_home_draft_sync_failure">No se pudo sincronizar este cambio local.</string>
     <string name="vault_home_item_state_with_status">%1$s · %2$s</string>
     <string name="vault_home_sync_completed">Sinc. completada</string>
     <string name="vault_home_sync_review_conflicts">Revisa los conflictos</string>

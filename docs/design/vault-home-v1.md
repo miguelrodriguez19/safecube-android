@@ -107,11 +107,14 @@ Compose constraint layouts use `androidx.constraintlayout.compose` and the
 Independent cards prioritize the existing display hint and item type. The leading type icon is
 the same Password/Note alias used in the creation panel. The update date is not displayed;
 its model value and ordering remain unchanged. Owner-approved option A (2026-12-02) places
-at most one status chip below the subtitle, aligned with the text column. Draft uses the
+at most one status chip. The owner's later refinement on the same day places it at the
+trailing edge beside the title, reserving its natural width while the title fills the
+remaining space and wraps to at most two lines, with ellipsis if it still does not fit.
+The full title remains in text semantics. The subtitle follows the taller of the title and chip. Without
+a chip the title fills the available text width. Draft uses the
 localized generic “Draft” / “Borrador” label, document icon and tertiary colors. Conflict
 replaces that chip with “Conflict” / “Conflicto”, warning icon and the theme's error-container
-colors. A normal item has no chip. Text and cards grow vertically rather than truncating
-titles or crowding status into the title row.
+colors. A normal item has no chip. Cards adapt to the title's bounded height and status.
 When local items exist, a localized search field sits immediately below sync feedback and before
 the item cards. It filters locally by display hint or item type, retains the list state contract,
 and offers a clear-search action when there are no matches. Search never inspects secret contents.
