@@ -29,14 +29,14 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.repeatOnLifecycle
 import com.miguelrodriguez19.safecube.core.ui.R as UiR
-import com.miguelrodriguez19.safecube.core.ui.component.SafeCubeBanner
-import com.miguelrodriguez19.safecube.core.ui.component.SafeCubeBannerVariant
-import com.miguelrodriguez19.safecube.core.ui.component.SafeCubeButton
-import com.miguelrodriguez19.safecube.core.ui.component.SafeCubeButtonVariant
-import com.miguelrodriguez19.safecube.core.ui.component.SafeCubeConfirmationDialog
-import com.miguelrodriguez19.safecube.core.ui.component.SafeCubeRetryableError
-import com.miguelrodriguez19.safecube.core.ui.component.SafeCubeTerminalError
-import com.miguelrodriguez19.safecube.core.ui.component.SecretOutlinedTextField
+import com.miguelrodriguez19.safecube.core.ui.component.feedback.SafeCubeBanner
+import com.miguelrodriguez19.safecube.core.ui.component.feedback.SafeCubeBannerVariant
+import com.miguelrodriguez19.safecube.core.ui.component.action.SafeCubeButton
+import com.miguelrodriguez19.safecube.core.ui.component.action.SafeCubeButtonVariant
+import com.miguelrodriguez19.safecube.core.ui.component.feedback.SafeCubeConfirmationDialog
+import com.miguelrodriguez19.safecube.core.ui.component.feedback.SafeCubeRetryableError
+import com.miguelrodriguez19.safecube.core.ui.component.feedback.SafeCubeTerminalError
+import com.miguelrodriguez19.safecube.core.ui.component.input.SecretOutlinedTextField
 import com.miguelrodriguez19.safecube.core.ui.theme.AppearanceMode
 import com.miguelrodriguez19.safecube.core.ui.theme.AppearanceSettings
 import com.miguelrodriguez19.safecube.core.ui.theme.SafeCubeTheme

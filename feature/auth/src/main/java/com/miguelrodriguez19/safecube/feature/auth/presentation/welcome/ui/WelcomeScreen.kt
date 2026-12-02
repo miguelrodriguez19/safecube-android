@@ -22,10 +22,10 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.miguelrodriguez19.safecube.core.ui.component.SafeCubeBanner
-import com.miguelrodriguez19.safecube.core.ui.component.SafeCubeBannerVariant
-import com.miguelrodriguez19.safecube.core.ui.component.SafeCubeButton
-import com.miguelrodriguez19.safecube.core.ui.component.SafeCubeButtonVariant
+import com.miguelrodriguez19.safecube.core.ui.component.feedback.SafeCubeBanner
+import com.miguelrodriguez19.safecube.core.ui.component.feedback.SafeCubeBannerVariant
+import com.miguelrodriguez19.safecube.core.ui.component.action.SafeCubeButton
+import com.miguelrodriguez19.safecube.core.ui.component.action.SafeCubeButtonVariant
 import com.miguelrodriguez19.safecube.core.ui.theme.AppearanceMode
 import com.miguelrodriguez19.safecube.core.ui.theme.AppearanceSettings
 import com.miguelrodriguez19.safecube.core.ui.theme.SafeCubeSpacing

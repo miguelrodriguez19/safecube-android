@@ -41,13 +41,17 @@ class DesignSystemContractTest {
 
     @Test
     fun `public components do not import app features or domain services`() {
-        val componentDirectory = module.resolve(
-            "src/main/java/com/miguelrodriguez19/safecube/core/ui/component",
-        )
+        val sourceRoot = module.resolve("src/main/java/com/miguelrodriguez19/safecube/core/ui")
+        val componentDirectories = listOf("action", "input", "layout", "navigation", "feedback", "security")
+            .map { family -> sourceRoot.resolve("component/$family") }
+        componentDirectories.forEach { directory ->
+            assertTrue("Component family directory must exist: $directory", directory.isDirectory)
+        }
         val forbidden = Regex(
             "(?m)^import com\\.miguelrodriguez19\\.safecube\\.(app|feature|core\\.(auth|vault|network|storage|crypto))\\.",
         )
-        componentDirectory.walkTopDown().filter { it.extension == "kt" }.forEach { source ->
+        sourceRoot.resolve("component").walkTopDown().filter { it.extension == "kt" }
+            .forEach { source ->
             assertFalse("Forbidden dependency in ${source.name}", forbidden.containsMatchIn(source.readText()))
         }
         val buildFile = module.resolve("build.gradle.kts").readText()

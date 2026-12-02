@@ -1,4 +1,4 @@
-package com.miguelrodriguez19.safecube.core.ui.component
+package com.miguelrodriguez19.safecube.core.ui.component.feedback
 
 import android.content.res.Configuration
 import androidx.compose.foundation.layout.Arrangement
@@ -34,6 +34,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.miguelrodriguez19.safecube.core.ui.R
+import com.miguelrodriguez19.safecube.core.ui.component.action.SafeCubeButton
+import com.miguelrodriguez19.safecube.core.ui.component.action.SafeCubeButtonVariant
+import com.miguelrodriguez19.safecube.core.ui.component.action.SafeCubeIconButton
 import com.miguelrodriguez19.safecube.core.ui.theme.SafeCubeDarkColorScheme
 import com.miguelrodriguez19.safecube.core.ui.theme.SafeCubeElevation
 import com.miguelrodriguez19.safecube.core.ui.theme.SafeCubeIcons

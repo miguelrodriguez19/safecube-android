@@ -55,7 +55,7 @@ import com.miguelrodriguez19.safecube.core.ui.R as CoreUiR
 import com.miguelrodriguez19.safecube.core.ui.theme.AppearanceMode
 import com.miguelrodriguez19.safecube.core.ui.theme.SafeCubeDarkColorScheme
 import com.miguelrodriguez19.safecube.core.ui.theme.SafeCubeLightColorScheme
-import com.miguelrodriguez19.safecube.core.ui.component.SafeCubeSnackbarDefaults
+import com.miguelrodriguez19.safecube.core.ui.component.feedback.SafeCubeSnackbarDefaults
 import com.miguelrodriguez19.safecube.core.vault.domain.model.sync.VaultSyncResult
 import com.miguelrodriguez19.safecube.core.vault.domain.model.secureitem.SecureItemDraftType
 import com.miguelrodriguez19.safecube.core.vault.domain.model.secureitem.SecureItemDraftSyncStatus

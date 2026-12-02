@@ -1,7 +1,7 @@
 package com.miguelrodriguez19.safecube.feature.vault.presentation.shared.sync
 
 import androidx.compose.runtime.Composable
-import com.miguelrodriguez19.safecube.core.ui.component.SafeCubeIconButton
+import com.miguelrodriguez19.safecube.core.ui.component.action.SafeCubeIconButton
 import com.miguelrodriguez19.safecube.core.ui.theme.SafeCubeIcons
 
 @Composable

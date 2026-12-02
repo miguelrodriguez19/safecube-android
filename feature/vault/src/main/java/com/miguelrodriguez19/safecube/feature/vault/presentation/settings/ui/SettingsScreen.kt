@@ -31,8 +31,8 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.repeatOnLifecycle
 import com.miguelrodriguez19.safecube.core.ui.R as UiR
-import com.miguelrodriguez19.safecube.core.ui.component.SafeCubeScaffold
-import com.miguelrodriguez19.safecube.core.ui.component.SafeCubeTopAppBar
+import com.miguelrodriguez19.safecube.core.ui.component.layout.SafeCubeScaffold
+import com.miguelrodriguez19.safecube.core.ui.component.navigation.SafeCubeTopAppBar
 import com.miguelrodriguez19.safecube.core.vault.domain.model.AutoLockTimeout
 import com.miguelrodriguez19.safecube.core.vault.domain.quickunlock.QuickUnlockOfferState
 import com.miguelrodriguez19.safecube.feature.vault.presentation.quickunlock.findFragmentActivity

@@ -5,8 +5,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import com.miguelrodriguez19.safecube.core.ui.R
-import com.miguelrodriguez19.safecube.core.ui.component.SafeCubeBottomNavigation
-import com.miguelrodriguez19.safecube.core.ui.component.SafeCubeNavigationItem
+import com.miguelrodriguez19.safecube.core.ui.component.navigation.SafeCubeBottomNavigation
+import com.miguelrodriguez19.safecube.core.ui.component.navigation.SafeCubeNavigationItem
 import com.miguelrodriguez19.safecube.core.ui.theme.SafeCubeIcons
 
 enum class AppTab(

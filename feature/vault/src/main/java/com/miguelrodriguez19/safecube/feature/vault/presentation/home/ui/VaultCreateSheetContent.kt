@@ -17,8 +17,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
-import com.miguelrodriguez19.safecube.core.ui.component.SafeCubeIconButton
-import com.miguelrodriguez19.safecube.core.ui.component.SafeCubeItemRow
+import com.miguelrodriguez19.safecube.core.ui.component.action.SafeCubeIconButton
+import com.miguelrodriguez19.safecube.core.ui.component.layout.SafeCubeItemRow
 import com.miguelrodriguez19.safecube.core.ui.theme.SafeCubeIcons
 import com.miguelrodriguez19.safecube.core.ui.theme.SafeCubeSpacing
 import com.miguelrodriguez19.safecube.core.ui.theme.SafeCubeTheme

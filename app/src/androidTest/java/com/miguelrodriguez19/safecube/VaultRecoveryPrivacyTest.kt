@@ -28,7 +28,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.filters.LargeTest
 import androidx.test.platform.app.InstrumentationRegistry
 import com.miguelrodriguez19.safecube.core.ui.R as UiR
-import com.miguelrodriguez19.safecube.core.ui.component.SafeCubeRecoveryKey
+import com.miguelrodriguez19.safecube.core.ui.component.security.SafeCubeRecoveryKey
 import com.miguelrodriguez19.safecube.core.ui.theme.AppearanceMode
 import com.miguelrodriguez19.safecube.core.ui.theme.AppearanceSettings
 import com.miguelrodriguez19.safecube.core.ui.theme.SafeCubeTheme

@@ -1,4 +1,4 @@
-package com.miguelrodriguez19.safecube.core.ui.component
+package com.miguelrodriguez19.safecube.core.ui.component.navigation
 
 import android.content.res.Configuration
 import androidx.compose.foundation.layout.Row
@@ -20,6 +20,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.tooling.preview.Preview
 import com.miguelrodriguez19.safecube.core.ui.R
+import com.miguelrodriguez19.safecube.core.ui.component.action.SafeCubeIconButton
 import com.miguelrodriguez19.safecube.core.ui.theme.SafeCubeElevation
 import com.miguelrodriguez19.safecube.core.ui.theme.SafeCubeSpacing
 import com.miguelrodriguez19.safecube.core.ui.theme.SafeCubeTheme

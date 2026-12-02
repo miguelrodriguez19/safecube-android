@@ -28,11 +28,11 @@ import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import com.miguelrodriguez19.safecube.core.ui.component.SafeCubeButton
-import com.miguelrodriguez19.safecube.core.ui.component.SafeCubeButtonVariant
-import com.miguelrodriguez19.safecube.core.ui.component.SafeCubeIconButton
-import com.miguelrodriguez19.safecube.core.ui.component.SafeCubeTextField
-import com.miguelrodriguez19.safecube.core.ui.component.SecretOutlinedTextField
+import com.miguelrodriguez19.safecube.core.ui.component.action.SafeCubeButton
+import com.miguelrodriguez19.safecube.core.ui.component.action.SafeCubeButtonVariant
+import com.miguelrodriguez19.safecube.core.ui.component.action.SafeCubeIconButton
+import com.miguelrodriguez19.safecube.core.ui.component.input.SafeCubeTextField
+import com.miguelrodriguez19.safecube.core.ui.component.input.SecretOutlinedTextField
 import androidx.test.platform.app.InstrumentationRegistry
 import com.miguelrodriguez19.safecube.core.ui.R
 import com.miguelrodriguez19.safecube.core.ui.theme.AppearanceMode

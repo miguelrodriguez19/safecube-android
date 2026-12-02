@@ -1,4 +1,4 @@
-package com.miguelrodriguez19.safecube.core.ui.component
+package com.miguelrodriguez19.safecube.core.ui.component.action
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing

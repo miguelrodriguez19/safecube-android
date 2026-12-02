@@ -13,7 +13,7 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.res.stringResource
-import com.miguelrodriguez19.safecube.core.ui.component.SafeCubeBannerVariant
+import com.miguelrodriguez19.safecube.core.ui.component.feedback.SafeCubeBannerVariant
 import com.miguelrodriguez19.safecube.core.vault.domain.model.secureitem.SecureItemDraftSyncStatus
 import com.miguelrodriguez19.safecube.core.vault.domain.model.secureitem.SecureItemDraftType
 import com.miguelrodriguez19.safecube.core.vault.domain.model.sync.VaultSyncResult

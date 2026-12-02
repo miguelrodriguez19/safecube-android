@@ -21,7 +21,7 @@ import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.traversalIndex
 import androidx.compose.ui.unit.dp
-import com.miguelrodriguez19.safecube.core.ui.component.SafeCubeScaffold
+import com.miguelrodriguez19.safecube.core.ui.component.layout.SafeCubeScaffold
 import com.miguelrodriguez19.safecube.core.ui.theme.SafeCubeSpacing
 
 @Composable

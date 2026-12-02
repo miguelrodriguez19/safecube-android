@@ -1,4 +1,4 @@
-package com.miguelrodriguez19.safecube.core.ui.component
+package com.miguelrodriguez19.safecube.core.ui.component.layout
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope

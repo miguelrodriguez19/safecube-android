@@ -38,11 +38,11 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import com.miguelrodriguez19.safecube.core.ui.component.SafeCubeBottomNavigation
-import com.miguelrodriguez19.safecube.core.ui.component.SafeCubeCard
-import com.miguelrodriguez19.safecube.core.ui.component.SafeCubeItemRow
-import com.miguelrodriguez19.safecube.core.ui.component.SafeCubeNavigationItem
-import com.miguelrodriguez19.safecube.core.ui.component.SafeCubeTopAppBar
+import com.miguelrodriguez19.safecube.core.ui.component.navigation.SafeCubeBottomNavigation
+import com.miguelrodriguez19.safecube.core.ui.component.layout.SafeCubeCard
+import com.miguelrodriguez19.safecube.core.ui.component.layout.SafeCubeItemRow
+import com.miguelrodriguez19.safecube.core.ui.component.navigation.SafeCubeNavigationItem
+import com.miguelrodriguez19.safecube.core.ui.component.navigation.SafeCubeTopAppBar
 import com.miguelrodriguez19.safecube.core.ui.theme.AppearanceMode
 import com.miguelrodriguez19.safecube.core.ui.theme.AppearanceSettings
 import com.miguelrodriguez19.safecube.core.ui.theme.SafeCubeTheme

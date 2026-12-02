@@ -8,16 +8,18 @@ Task: `SCDK-M139`. Normative sources: [SPEC-UI-V1](../specs/features/ui-brand-mo
 ## Ownership and composition
 
 Public components live in `core:ui`, package
-`com.miguelrodriguez19.safecube.core.ui.component`. They receive state and callbacks; callers
+`com.miguelrodriguez19.safecube.core.ui.component`, organized into `action`, `input`, `layout`,
+`navigation`, `feedback` and `security` subpackages. New components belong to the relevant
+family rather than the root. They receive state and callbacks; callers
 own business validation, navigation, operation outcomes and lifecycle cleanup of secret values.
 Components never access repositories, ViewModels, network, storage or feature types. Callers
 resolve functional messages from localized resources. All built-in labels have EN/ES parity.
 
 Each independent structural component has its own source file. `SafeCubeTopAppBar`,
 `SafeCubeBottomNavigation` (including `SafeCubeNavigationItem`), `SafeCubeCard` and
-`SafeCubeItemRow` keep their public package/API and have private EN-light/ES-dark previews
-co-located with the component. This source-file organization does not establish subpackages; any
-future package reorganization must update this public-package documentation and all source imports.
+`SafeCubeItemRow` retain their signatures and private EN-light/ES-dark previews co-located
+with the component. Imports across production, debug, screenshot and instrumented consumers
+use the relevant family package; no compatibility wrappers remain in the root.
 
 Localized text is grouped in one `strings.xml` per module, source set and language: English in
 `values` and Spanish in `values-es`. Production and debug catalog resources remain separate.

@@ -13,10 +13,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
-import com.miguelrodriguez19.safecube.core.ui.component.SafeCubeSnackbar
-import com.miguelrodriguez19.safecube.core.ui.component.SafeCubeSnackbarDefaults
-import com.miguelrodriguez19.safecube.core.ui.component.SafeCubeSnackbarHost
-import com.miguelrodriguez19.safecube.core.ui.component.SafeCubeSnackbarWidth
+import com.miguelrodriguez19.safecube.core.ui.component.feedback.SafeCubeSnackbar
+import com.miguelrodriguez19.safecube.core.ui.component.feedback.SafeCubeSnackbarDefaults
+import com.miguelrodriguez19.safecube.core.ui.component.feedback.SafeCubeSnackbarHost
+import com.miguelrodriguez19.safecube.core.ui.component.feedback.SafeCubeSnackbarWidth
 import com.miguelrodriguez19.safecube.core.ui.theme.SafeCubeIcons
 import com.miguelrodriguez19.safecube.core.ui.theme.SafeCubeSpacing
 import com.miguelrodriguez19.safecube.core.ui.theme.SafeCubeTheme

@@ -49,8 +49,8 @@ import com.miguelrodriguez19.safecube.app.presentation.navigation.route.Routes
 import com.miguelrodriguez19.safecube.app.presentation.ui.SplashGateScreen
 import com.miguelrodriguez19.safecube.core.auth.domain.model.SessionState
 import com.miguelrodriguez19.safecube.core.auth.domain.model.SessionTerminationReason
-import com.miguelrodriguez19.safecube.core.ui.component.SafeCubeScaffold
-import com.miguelrodriguez19.safecube.core.ui.component.SafeCubeTopAppBar
+import com.miguelrodriguez19.safecube.core.ui.component.layout.SafeCubeScaffold
+import com.miguelrodriguez19.safecube.core.ui.component.navigation.SafeCubeTopAppBar
 import com.miguelrodriguez19.safecube.core.ui.theme.AppearanceMode
 import com.miguelrodriguez19.safecube.core.ui.theme.AppearanceSettings
 import com.miguelrodriguez19.safecube.core.ui.theme.SafeCubeTheme

@@ -21,8 +21,8 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.unit.dp
-import com.miguelrodriguez19.safecube.core.ui.component.SafeCubeFloatingActionButton
-import com.miguelrodriguez19.safecube.core.ui.component.SafeCubeScaffold
+import com.miguelrodriguez19.safecube.core.ui.component.action.SafeCubeFloatingActionButton
+import com.miguelrodriguez19.safecube.core.ui.component.layout.SafeCubeScaffold
 import com.miguelrodriguez19.safecube.core.ui.theme.AppearanceMode
 import com.miguelrodriguez19.safecube.core.ui.theme.AppearanceSettings
 import com.miguelrodriguez19.safecube.core.ui.theme.SafeCubeTheme

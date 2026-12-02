@@ -35,15 +35,15 @@ import androidx.compose.ui.text.fromHtml
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.miguelrodriguez19.safecube.core.ui.R as UiR
-import com.miguelrodriguez19.safecube.core.ui.component.SafeCubeBanner
-import com.miguelrodriguez19.safecube.core.ui.component.SafeCubeBannerVariant
-import com.miguelrodriguez19.safecube.core.ui.component.SafeCubeButton
-import com.miguelrodriguez19.safecube.core.ui.component.SafeCubeConfirmationDialog
-import com.miguelrodriguez19.safecube.core.ui.component.SafeCubeButtonVariant
-import com.miguelrodriguez19.safecube.core.ui.component.SafeCubeProgress
-import com.miguelrodriguez19.safecube.core.ui.component.SafeCubeRecoveryKey
-import com.miguelrodriguez19.safecube.core.ui.component.SafeCubeRetryableError
-import com.miguelrodriguez19.safecube.core.ui.component.SafeCubeTerminalError
+import com.miguelrodriguez19.safecube.core.ui.component.feedback.SafeCubeBanner
+import com.miguelrodriguez19.safecube.core.ui.component.feedback.SafeCubeBannerVariant
+import com.miguelrodriguez19.safecube.core.ui.component.action.SafeCubeButton
+import com.miguelrodriguez19.safecube.core.ui.component.feedback.SafeCubeConfirmationDialog
+import com.miguelrodriguez19.safecube.core.ui.component.action.SafeCubeButtonVariant
+import com.miguelrodriguez19.safecube.core.ui.component.feedback.SafeCubeProgress
+import com.miguelrodriguez19.safecube.core.ui.component.security.SafeCubeRecoveryKey
+import com.miguelrodriguez19.safecube.core.ui.component.feedback.SafeCubeRetryableError
+import com.miguelrodriguez19.safecube.core.ui.component.feedback.SafeCubeTerminalError
 import com.miguelrodriguez19.safecube.core.ui.theme.AppearanceMode
 import com.miguelrodriguez19.safecube.core.ui.theme.AppearanceSettings
 import com.miguelrodriguez19.safecube.core.ui.theme.SafeCubeSpacing

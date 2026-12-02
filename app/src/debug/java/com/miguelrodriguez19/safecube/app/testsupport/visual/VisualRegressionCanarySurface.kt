@@ -20,7 +20,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.semantics
 import com.miguelrodriguez19.safecube.core.ui.R
-import com.miguelrodriguez19.safecube.core.ui.component.SecretOutlinedTextField
+import com.miguelrodriguez19.safecube.core.ui.component.input.SecretOutlinedTextField
 import com.miguelrodriguez19.safecube.core.ui.theme.SafeCubeSpacing
 
 enum class VisualRegressionCanaryAction {

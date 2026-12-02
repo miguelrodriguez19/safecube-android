@@ -19,11 +19,11 @@ import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.hilt.navigation.compose.hiltViewModel
-import com.miguelrodriguez19.safecube.core.ui.component.SafeCubeFloatingActionButton
-import com.miguelrodriguez19.safecube.core.ui.component.SafeCubeIconButton
-import com.miguelrodriguez19.safecube.core.ui.component.SafeCubeIconButtonLoadingIndicator
-import com.miguelrodriguez19.safecube.core.ui.component.SafeCubeScaffold
-import com.miguelrodriguez19.safecube.core.ui.component.SafeCubeTopAppBar
+import com.miguelrodriguez19.safecube.core.ui.component.action.SafeCubeFloatingActionButton
+import com.miguelrodriguez19.safecube.core.ui.component.action.SafeCubeIconButton
+import com.miguelrodriguez19.safecube.core.ui.component.action.SafeCubeIconButtonLoadingIndicator
+import com.miguelrodriguez19.safecube.core.ui.component.layout.SafeCubeScaffold
+import com.miguelrodriguez19.safecube.core.ui.component.navigation.SafeCubeTopAppBar
 import com.miguelrodriguez19.safecube.core.ui.theme.SafeCubeIcons
 import com.miguelrodriguez19.safecube.core.ui.theme.SafeCubeTheme
 import com.miguelrodriguez19.safecube.core.vault.domain.model.secureitem.SecureItemType

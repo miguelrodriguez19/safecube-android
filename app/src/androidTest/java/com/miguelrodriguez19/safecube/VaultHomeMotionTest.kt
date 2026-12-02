@@ -23,10 +23,10 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import com.miguelrodriguez19.safecube.core.ui.component.SafeCubeBottomNavigation
-import com.miguelrodriguez19.safecube.core.ui.component.SafeCubeIconButton
-import com.miguelrodriguez19.safecube.core.ui.component.SafeCubeIconButtonLoadingIndicator
-import com.miguelrodriguez19.safecube.core.ui.component.SafeCubeNavigationItem
+import com.miguelrodriguez19.safecube.core.ui.component.navigation.SafeCubeBottomNavigation
+import com.miguelrodriguez19.safecube.core.ui.component.action.SafeCubeIconButton
+import com.miguelrodriguez19.safecube.core.ui.component.action.SafeCubeIconButtonLoadingIndicator
+import com.miguelrodriguez19.safecube.core.ui.component.navigation.SafeCubeNavigationItem
 import com.miguelrodriguez19.safecube.core.ui.theme.AppearanceSettings
 import com.miguelrodriguez19.safecube.core.ui.theme.SafeCubeIcons
 import com.miguelrodriguez19.safecube.core.ui.theme.SafeCubeTheme

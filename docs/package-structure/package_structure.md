@@ -1,5 +1,5 @@
 # Package Structure
-Updated: 02-12-2026 07:04:48
+Updated: 02-12-2026 07:12:54
 
 ```
 safecube-android/
@@ -748,19 +748,25 @@ safecube-android/
 │   │   │   ├── main/
 │   │   │   │   ├── java/com/miguelrodriguez19/safecube/core/ui/
 │   │   │   │   │   ├── component/
-│   │   │   │   │   │   ├── SafeCubeBottomNavigation.kt
-│   │   │   │   │   │   ├── SafeCubeButton.kt
-│   │   │   │   │   │   ├── SafeCubeCard.kt
-│   │   │   │   │   │   ├── SafeCubeFeedback.kt
-│   │   │   │   │   │   ├── SafeCubeFloatingActionButton.kt
-│   │   │   │   │   │   ├── SafeCubeItemRow.kt
-│   │   │   │   │   │   ├── SafeCubeRecoveryKey.kt
-│   │   │   │   │   │   ├── SafeCubeScaffold.kt
-│   │   │   │   │   │   ├── SafeCubeSearchBar.kt
-│   │   │   │   │   │   ├── SafeCubeSnackbar.kt
-│   │   │   │   │   │   ├── SafeCubeTextField.kt
-│   │   │   │   │   │   ├── SafeCubeTopAppBar.kt
-│   │   │   │   │   │   └── SecretOutlinedTextField.kt
+│   │   │   │   │   │   ├── action/
+│   │   │   │   │   │   │   ├── SafeCubeButton.kt
+│   │   │   │   │   │   │   └── SafeCubeFloatingActionButton.kt
+│   │   │   │   │   │   ├── feedback/
+│   │   │   │   │   │   │   ├── SafeCubeFeedback.kt
+│   │   │   │   │   │   │   └── SafeCubeSnackbar.kt
+│   │   │   │   │   │   ├── input/
+│   │   │   │   │   │   │   ├── SafeCubeSearchBar.kt
+│   │   │   │   │   │   │   ├── SafeCubeTextField.kt
+│   │   │   │   │   │   │   └── SecretOutlinedTextField.kt
+│   │   │   │   │   │   ├── layout/
+│   │   │   │   │   │   │   ├── SafeCubeCard.kt
+│   │   │   │   │   │   │   ├── SafeCubeItemRow.kt
+│   │   │   │   │   │   │   └── SafeCubeScaffold.kt
+│   │   │   │   │   │   ├── navigation/
+│   │   │   │   │   │   │   ├── SafeCubeBottomNavigation.kt
+│   │   │   │   │   │   │   └── SafeCubeTopAppBar.kt
+│   │   │   │   │   │   └── security/
+│   │   │   │   │   │       └── SafeCubeRecoveryKey.kt
 │   │   │   │   │   └── theme/
 │   │   │   │   │       ├── Appearance.kt
 │   │   │   │   │       ├── Color.kt

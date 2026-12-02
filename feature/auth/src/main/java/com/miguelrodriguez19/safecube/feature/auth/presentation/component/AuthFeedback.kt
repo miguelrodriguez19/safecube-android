@@ -3,10 +3,10 @@ package com.miguelrodriguez19.safecube.feature.auth.presentation.component
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import com.miguelrodriguez19.safecube.core.ui.component.SafeCubeBanner
-import com.miguelrodriguez19.safecube.core.ui.component.SafeCubeBannerVariant
-import com.miguelrodriguez19.safecube.core.ui.component.SafeCubeRetryableError
-import com.miguelrodriguez19.safecube.core.ui.component.SafeCubeTerminalError
+import com.miguelrodriguez19.safecube.core.ui.component.feedback.SafeCubeBanner
+import com.miguelrodriguez19.safecube.core.ui.component.feedback.SafeCubeBannerVariant
+import com.miguelrodriguez19.safecube.core.ui.component.feedback.SafeCubeRetryableError
+import com.miguelrodriguez19.safecube.core.ui.component.feedback.SafeCubeTerminalError
 import com.miguelrodriguez19.safecube.feature.auth.R
 import com.miguelrodriguez19.safecube.feature.auth.presentation.state.AuthUiOperationState
 import com.miguelrodriguez19.safecube.feature.auth.presentation.state.isRetryable

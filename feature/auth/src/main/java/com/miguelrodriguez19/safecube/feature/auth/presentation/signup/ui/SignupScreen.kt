@@ -34,10 +34,10 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.miguelrodriguez19.safecube.core.ui.R as UiR
-import com.miguelrodriguez19.safecube.core.ui.component.SafeCubeButton
-import com.miguelrodriguez19.safecube.core.ui.component.SafeCubeButtonVariant
-import com.miguelrodriguez19.safecube.core.ui.component.SafeCubeTextField
-import com.miguelrodriguez19.safecube.core.ui.component.SecretOutlinedTextField
+import com.miguelrodriguez19.safecube.core.ui.component.action.SafeCubeButton
+import com.miguelrodriguez19.safecube.core.ui.component.action.SafeCubeButtonVariant
+import com.miguelrodriguez19.safecube.core.ui.component.input.SafeCubeTextField
+import com.miguelrodriguez19.safecube.core.ui.component.input.SecretOutlinedTextField
 import com.miguelrodriguez19.safecube.core.ui.theme.AppearanceMode
 import com.miguelrodriguez19.safecube.core.ui.theme.AppearanceSettings
 import com.miguelrodriguez19.safecube.core.ui.theme.SafeCubeSpacing

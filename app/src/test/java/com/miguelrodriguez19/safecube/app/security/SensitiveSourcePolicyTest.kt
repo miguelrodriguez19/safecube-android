@@ -83,6 +83,6 @@ class SensitiveSourcePolicyTest {
         val SECRET_FIELD_CALL = Regex("""\bSecretOutlinedTextField\s*\(""")
         val SECURE_FIELD_CALL = Regex("""\b(?:BasicSecureTextField|OutlinedSecureTextField)\s*\(""")
         const val SECRET_FIELD_COMPONENT =
-            "core/ui/src/main/java/com/miguelrodriguez19/safecube/core/ui/component/SecretOutlinedTextField.kt"
+            "core/ui/src/main/java/com/miguelrodriguez19/safecube/core/ui/component/input/SecretOutlinedTextField.kt"
     }
 }

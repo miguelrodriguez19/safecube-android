@@ -26,9 +26,9 @@ import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import com.miguelrodriguez19.safecube.core.ui.component.SafeCubeSnackbarHost
-import com.miguelrodriguez19.safecube.core.ui.component.SafeCubeSnackbar
-import com.miguelrodriguez19.safecube.core.ui.component.SafeCubeSnackbarWidth
+import com.miguelrodriguez19.safecube.core.ui.component.feedback.SafeCubeSnackbarHost
+import com.miguelrodriguez19.safecube.core.ui.component.feedback.SafeCubeSnackbar
+import com.miguelrodriguez19.safecube.core.ui.component.feedback.SafeCubeSnackbarWidth
 import com.miguelrodriguez19.safecube.core.ui.theme.SafeCubeTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue

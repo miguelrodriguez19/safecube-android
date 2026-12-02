@@ -2,6 +2,7 @@ package com.miguelrodriguez19.safecube.core.ui.component
 
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
+import com.miguelrodriguez19.safecube.core.ui.component.feedback.snackbarErrorContentColor
 import com.miguelrodriguez19.safecube.core.ui.theme.SafeCubeDarkColorScheme
 import com.miguelrodriguez19.safecube.core.ui.theme.SafeCubeLightColorScheme
 import org.junit.Assert.assertEquals

@@ -1,4 +1,4 @@
-package com.miguelrodriguez19.safecube.core.ui.component
+package com.miguelrodriguez19.safecube.core.ui.component.input
 
 import android.content.res.Configuration
 import androidx.compose.foundation.layout.Arrangement

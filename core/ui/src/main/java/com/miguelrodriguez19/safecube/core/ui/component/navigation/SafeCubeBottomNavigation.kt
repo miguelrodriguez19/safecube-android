@@ -1,4 +1,4 @@
-package com.miguelrodriguez19.safecube.core.ui.component
+package com.miguelrodriguez19.safecube.core.ui.component.navigation
 
 import android.content.res.Configuration
 import androidx.compose.foundation.background

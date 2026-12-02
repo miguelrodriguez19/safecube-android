@@ -24,7 +24,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.miguelrodriguez19.safecube.core.ui.R as UiR
-import com.miguelrodriguez19.safecube.core.ui.component.SecretOutlinedTextField
+import com.miguelrodriguez19.safecube.core.ui.component.input.SecretOutlinedTextField
 import com.miguelrodriguez19.safecube.feature.vault.presentation.passphrase.action.ChangePassphraseUiAction
 import com.miguelrodriguez19.safecube.feature.vault.presentation.passphrase.event.ChangePassphraseUiEvent
 import com.miguelrodriguez19.safecube.feature.vault.presentation.passphrase.state.ChangePassphraseUiState

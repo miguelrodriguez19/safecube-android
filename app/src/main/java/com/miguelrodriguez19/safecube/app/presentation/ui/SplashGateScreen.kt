@@ -17,7 +17,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.miguelrodriguez19.safecube.R
 import com.miguelrodriguez19.safecube.core.ui.R as UiR
-import com.miguelrodriguez19.safecube.core.ui.component.SafeCubeProgress
+import com.miguelrodriguez19.safecube.core.ui.component.feedback.SafeCubeProgress
 import com.miguelrodriguez19.safecube.core.ui.theme.SafeCubeSpacing
 
 private val SPLASH_MARK_SIZE = 96.dp
