@@ -1,5 +1,14 @@
 package com.miguelrodriguez19.safecube.core.ui.component.input
 
+import android.content.res.Configuration
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Surface
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.ui.tooling.preview.Preview
+import com.miguelrodriguez19.safecube.core.ui.theme.SafeCubeTheme
+
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.size
@@ -218,5 +227,26 @@ private fun keyboardActionHandler(
         performDefaultAction()
     } else {
         action.invoke(actionScope)
+    }
+}
+
+@Preview(name = "SecretOutlinedTextField · EN light", locale = "en", uiMode = Configuration.UI_MODE_NIGHT_NO)
+@Preview(name = "SecretOutlinedTextField · ES dark", locale = "es", uiMode = Configuration.UI_MODE_NIGHT_YES)
+@Composable
+private fun SecretOutlinedTextFieldPreview() {
+    SafeCubeTheme {
+        Surface(color = MaterialTheme.colorScheme.background) {
+            Column(
+                modifier = Modifier.padding(SafeCubeSpacing.Medium),
+                verticalArrangement = Arrangement.spacedBy(SafeCubeSpacing.Small),
+            ) {
+                SecretOutlinedTextField(
+                    value = "synthetic-preview-password",
+                    onValueChange = {},
+                    label = { Text(stringResource(R.string.password_label)) },
+                    allowReveal = true,
+                )
+            }
+        }
     }
 }

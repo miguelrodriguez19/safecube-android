@@ -51,7 +51,7 @@ fun SafeCubeTopAppBar(
                 .fillMaxWidth()
                 .defaultMinSize(minHeight = SafeCubeSpacing.TouchTarget)
                 .padding(
-                    horizontal = SafeCubeSpacing.Small,
+                    horizontal = SafeCubeSpacing.Large,
                     vertical = SafeCubeSpacing.Small,
                 ),
             verticalAlignment = Alignment.CenterVertically,

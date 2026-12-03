@@ -60,7 +60,10 @@ fun SafeCubeScaffold(
                 .fillMaxSize()
                 .padding(innerPadding)
                 .consumeWindowInsets(innerPadding)
-                .padding(SafeCubeSpacing.Large),
+                .padding(
+                    horizontal = SafeCubeSpacing.Large,
+                    vertical = SafeCubeSpacing.Small
+                ),
             content = content,
         )
     }

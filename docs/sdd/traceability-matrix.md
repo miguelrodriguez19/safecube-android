@@ -158,6 +158,13 @@ de mostrar el aviso. La corrección del banner queda en el diff posterior al com
 
 #### Refinamiento de tarjetas — SCDK-M143 — 2026-12-02
 
+Previews de VaultHomeList (2026-12-03): con/sin datos, EN claro/ES oscuro, junto al composable.
+Fixtures sintéticos deterministas de item normal, borrador y conflicto; sin ViewModel ni servicios.
+
+Previews de componentes (2026-12-03): SecretOutlinedTextField, SafeCubeButton/IconButton,
+FloatingActionButton y RecoveryKey tienen previews privadas EN claro/ES oscuro en su fichero,
+con recursos localizados y datos sintéticos, sin modificar comportamiento ni referencias visuales.
+
 Validación final de los cinco follow-ups: commits locales independientes para extracción,
 familias de componentes, orden alfabético, restauración de lista y mini banner. Cada paso
 compila antes de su commit. Tests instrumentados restauración/banners 4/4 PASS y mini banner

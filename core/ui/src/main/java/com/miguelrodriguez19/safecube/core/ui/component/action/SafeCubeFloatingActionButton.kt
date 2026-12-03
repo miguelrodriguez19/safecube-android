@@ -1,5 +1,15 @@
 package com.miguelrodriguez19.safecube.core.ui.component.action
 
+import android.content.res.Configuration
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Text
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.tooling.preview.Preview
+import com.miguelrodriguez19.safecube.core.ui.R
+import com.miguelrodriguez19.safecube.core.ui.theme.SafeCubeTheme
+
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.defaultMinSize
@@ -33,8 +43,8 @@ fun SafeCubeFloatingActionButton(
     Surface(
         modifier = modifier
             .defaultMinSize(
-                minWidth = SafeCubeSpacing.TouchTarget + SafeCubeSpacing.Small,
-                minHeight = SafeCubeSpacing.TouchTarget + SafeCubeSpacing.Small,
+                minWidth = SafeCubeSpacing.TouchTargetHuge + SafeCubeSpacing.Small,
+                minHeight = SafeCubeSpacing.TouchTargetHuge + SafeCubeSpacing.Small,
             )
             .shadow(
                 elevation = SafeCubeElevation.Level2,
@@ -66,6 +76,27 @@ fun SafeCubeFloatingActionButton(
                     minHeight = SafeCubeIconSize.Default,
                 ),
             )
+        }
+    }
+}
+
+@Preview(name = "SafeCubeFloatingActionButton · EN light", locale = "en", uiMode = Configuration.UI_MODE_NIGHT_NO)
+@Preview(name = "SafeCubeFloatingActionButton · ES dark", locale = "es", uiMode = Configuration.UI_MODE_NIGHT_YES)
+@Composable
+private fun SafeCubeFloatingActionButtonPreview() {
+    SafeCubeTheme {
+        Surface(color = MaterialTheme.colorScheme.background) {
+            Column(
+                modifier = Modifier.padding(SafeCubeSpacing.Medium),
+                verticalArrangement = Arrangement.spacedBy(SafeCubeSpacing.Small),
+            ) {
+                SafeCubeFloatingActionButton(
+                    contentDescription = stringResource(R.string.vault_create_action), onClick = {},
+                )
+                SafeCubeFloatingActionButton(
+                    contentDescription = stringResource(R.string.vault_create_action), onClick = {}, enabled = false,
+                )
+            }
         }
     }
 }

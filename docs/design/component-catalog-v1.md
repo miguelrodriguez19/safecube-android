@@ -7,6 +7,10 @@ Task: `SCDK-M139`. Normative sources: [SPEC-UI-V1](../specs/features/ui-brand-mo
 
 ## Ownership and composition
 
+Secret text field, button/icon button, floating action button and recovery-key components
+also provide private colocated EN-light/ES-dark development previews. Values are synthetic;
+recovery stays hidden by default. These previews do not add golden references.
+
 Public components live in `core:ui`, package
 `com.miguelrodriguez19.safecube.core.ui.component`, organized into `action`, `input`, `layout`,
 `navigation`, `feedback` and `security` subpackages. New components belong to the relevant

@@ -42,6 +42,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -178,7 +179,7 @@ fun SafeCubeBanner(
                         variant = SafeCubeButtonVariant.Text,
                         enabled = actionEnabled,
                         loading = actionLoading,
-                        modifier = Modifier.heightIn(min = SafeCubeSpacing.TouchTarget),
+                        modifier = Modifier.heightIn(min = SafeCubeSpacing.Huge),
                     )
                 }
             }
@@ -306,10 +307,12 @@ fun SafeCubeEmptyState(
         Text(
             text = title,
             modifier = Modifier.semantics { heading() },
+            textAlign = TextAlign.Center,
             style = MaterialTheme.typography.headlineSmall,
         )
         Text(
             text = message,
+            textAlign = TextAlign.Center,
             style = MaterialTheme.typography.bodyMedium,
         )
         if (actionLabel != null && onAction != null) {

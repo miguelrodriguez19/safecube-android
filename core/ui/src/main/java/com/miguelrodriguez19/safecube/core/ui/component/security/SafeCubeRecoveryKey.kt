@@ -1,5 +1,7 @@
 package com.miguelrodriguez19.safecube.core.ui.component.security
 
+import androidx.compose.ui.tooling.preview.Preview
+
 import android.content.res.Configuration
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -201,6 +203,22 @@ fun SafeCubeRecoveryKey(
                 }
             }
 
+        }
+    }
+}
+
+@Preview(name = "SafeCubeRecoveryKey · EN light", locale = "en", uiMode = Configuration.UI_MODE_NIGHT_NO)
+@Preview(name = "SafeCubeRecoveryKey · ES dark", locale = "es", uiMode = Configuration.UI_MODE_NIGHT_YES)
+@Composable
+private fun SafeCubeRecoveryKeyPreview() {
+    SafeCubeTheme {
+        Surface(color = MaterialTheme.colorScheme.background) {
+            Column(
+                modifier = Modifier.padding(SafeCubeSpacing.Medium),
+                verticalArrangement = Arrangement.spacedBy(SafeCubeSpacing.Small),
+            ) {
+                SafeCubeRecoveryKey(value = "NOT-A-REAL-RECOVERY-KEY")
+            }
         }
     }
 }

@@ -35,7 +35,8 @@ object SafeCubeSpacing {
     val Large: Dp = 16.dp
     val ExtraLarge: Dp = 24.dp
     val Huge: Dp = 32.dp
-    val TouchTarget: Dp = 48.dp
+    val TouchTarget: Dp = 38.dp
+    val TouchTargetHuge: Dp = 48.dp
 }
 
 object SafeCubeElevation {

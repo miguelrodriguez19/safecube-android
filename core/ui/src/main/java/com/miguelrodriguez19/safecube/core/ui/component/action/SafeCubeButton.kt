@@ -1,5 +1,12 @@
 package com.miguelrodriguez19.safecube.core.ui.component.action
 
+import android.content.res.Configuration
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Surface
+import androidx.compose.ui.tooling.preview.Preview
+import com.miguelrodriguez19.safecube.core.ui.theme.SafeCubeTheme
+
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.tween
@@ -174,6 +181,31 @@ fun SafeCubeIconButton(
                 CircularProgressIndicator(
                     modifier = Modifier.size(SafeCubeIconSize.Medium),
                     strokeWidth = 2.dp,
+                )
+            }
+        }
+    }
+}
+
+@Preview(name = "SafeCubeButtons · EN light", locale = "en", uiMode = Configuration.UI_MODE_NIGHT_NO)
+@Preview(name = "SafeCubeButtons · ES dark", locale = "es", uiMode = Configuration.UI_MODE_NIGHT_YES)
+@Composable
+private fun SafeCubeButtonsPreview() {
+    SafeCubeTheme {
+        Surface(color = MaterialTheme.colorScheme.background) {
+            Column(
+                modifier = Modifier.padding(SafeCubeSpacing.Medium),
+                verticalArrangement = Arrangement.spacedBy(SafeCubeSpacing.Small),
+            ) {
+                SafeCubeButtonVariant.entries.forEach { variant ->
+                    SafeCubeButton(text = stringResource(R.string.vault_create_action), onClick = {}, variant = variant)
+                }
+                SafeCubeButton(text = stringResource(R.string.vault_create_action), onClick = {}, loading = true)
+                SafeCubeButton(text = stringResource(R.string.vault_create_action), onClick = {}, enabled = false)
+                SafeCubeIconButton(
+                    imageVector = com.miguelrodriguez19.safecube.core.ui.theme.SafeCubeIcons.Close,
+                    contentDescription = stringResource(R.string.design_system_dismiss_notice),
+                    onClick = {},
                 )
             }
         }

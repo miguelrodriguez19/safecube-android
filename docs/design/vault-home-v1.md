@@ -106,6 +106,10 @@ until re-entry. No periodic refresh, retries or protocol behavior are introduced
 
 ## Items and accessibility
 
+`VaultHomeList.kt` includes private content/empty development previews, each in EN light
+and ES dark. Content uses deterministic synthetic normal, pending-draft and conflict items;
+previews invoke the list directly with no ViewModel or services.
+
 Home sorts visible items by their final `displayHint` after applying draft overlays. It uses the
 current locale's `Collator.PRIMARY`, making case and accents equivalent for ordering; canonical
 UUID text is the deterministic tie-breaker. Create drafts participate with their draft title, and

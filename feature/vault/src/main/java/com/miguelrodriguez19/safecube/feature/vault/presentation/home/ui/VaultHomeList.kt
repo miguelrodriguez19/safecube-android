@@ -1,5 +1,15 @@
 package com.miguelrodriguez19.safecube.feature.vault.presentation.home.ui
 
+import android.content.res.Configuration
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.material3.Surface
+import androidx.compose.ui.tooling.preview.Preview
+import com.miguelrodriguez19.safecube.core.ui.theme.SafeCubeTheme
+import com.miguelrodriguez19.safecube.core.vault.domain.model.secureitem.SecureItemDraftType
+import com.miguelrodriguez19.safecube.core.vault.domain.model.secureitem.SecureItemDraftSyncStatus
+import com.miguelrodriguez19.safecube.feature.vault.presentation.home.state.VaultItemSummaryUiModel
+import java.time.Instant
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
@@ -47,6 +57,52 @@ import com.miguelrodriguez19.safecube.core.ui.R as UiR
 import com.miguelrodriguez19.safecube.feature.vault.R as VaultR
 
 private val VaultHomeListMaxWidth = 640.dp
+
+@Preview(name = "List · Content · EN light", locale = "en", widthDp = 360, heightDp = 640, uiMode = Configuration.UI_MODE_NIGHT_NO)
+@Preview(name = "Lista · Con datos · ES oscuro", locale = "es", widthDp = 360, heightDp = 640, uiMode = Configuration.UI_MODE_NIGHT_YES)
+@Composable
+private fun VaultHomeListWithDataPreview() {
+    val items = (1..3).map { index ->
+        VaultItemSummaryUiModel(
+            logicalItemId = UUID(0L, index.toLong()),
+            displayHint = "example-$index.test",
+            itemType = if (index == 2) SecureItemType.NOTE else SecureItemType.PASSWORD,
+            updatedAt = Instant.parse("2025-01-01T00:00:00Z"),
+            hasDraft = index > 1,
+            draftType = if (index > 1) SecureItemDraftType.UPDATE else null,
+            draftSyncStatus = when (index) {
+                2 -> SecureItemDraftSyncStatus.READY_TO_SYNC
+                3 -> SecureItemDraftSyncStatus.CONFLICT
+                else -> null
+            },
+            lastDraftError = null,
+        )
+    }
+    VaultHomeListPreview(VaultHomeUiState(items = items, contentState = VaultHomeContentState.Content))
+}
+
+@Preview(name = "List · Empty · EN light", locale = "en", widthDp = 360, heightDp = 640, uiMode = Configuration.UI_MODE_NIGHT_NO)
+@Preview(name = "Lista · Sin datos · ES oscuro", locale = "es", widthDp = 360, heightDp = 640, uiMode = Configuration.UI_MODE_NIGHT_YES)
+@Composable
+private fun VaultHomeListWithoutDataPreview() {
+    VaultHomeListPreview(VaultHomeUiState(contentState = VaultHomeContentState.Empty))
+}
+
+@Composable
+private fun VaultHomeListPreview(state: VaultHomeUiState) {
+    SafeCubeTheme {
+        Surface(color = MaterialTheme.colorScheme.background) {
+            VaultHomeList(
+                uiState = state,
+                onEditPassword = {},
+                onEditNote = {},
+                listState = rememberLazyListState(),
+                syncBanner = null,
+                onDismissSyncBanner = {},
+            )
+        }
+    }
+}
 
 @Composable
 internal fun VaultHomeList(
