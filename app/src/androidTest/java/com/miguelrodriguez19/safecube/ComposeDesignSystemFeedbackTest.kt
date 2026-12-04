@@ -15,7 +15,6 @@ import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
-import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertHasClickAction
 import androidx.compose.ui.test.assertHeightIsAtLeast
@@ -35,7 +34,7 @@ import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.miguelrodriguez19.safecube.core.ui.R
-import com.miguelrodriguez19.safecube.core.ui.component.feedback.SafeCubeBanner
+import com.miguelrodriguez19.safecube.core.ui.component.feedback.banner.SafeCubeBanner
 import com.miguelrodriguez19.safecube.core.ui.component.feedback.SafeCubeBannerVariant
 import com.miguelrodriguez19.safecube.core.ui.component.feedback.SafeCubeConfirmationDialog
 import com.miguelrodriguez19.safecube.core.ui.component.feedback.SafeCubeEmptyState

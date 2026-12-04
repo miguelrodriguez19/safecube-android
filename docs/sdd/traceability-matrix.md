@@ -158,6 +158,11 @@ de mostrar el aviso. La corrección del banner queda en el diff posterior al com
 
 #### Refinamiento de tarjetas — SCDK-M143 — 2026-12-02
 
+Refactor feedback (2026-12-03): componentes separados y entrada común SafeCubeBanner con
+SafeCubeBannerType.Standard/Mini. Compilación final PASS; instrumentación API30 20/21 PASS,
+fallo de cierre 38dp frente a 48dp del contrato por TouchTarget actual. CI también detecta
+ese contrato y 64/73 referencias distintas; sin actualizar goldens ni cambiar el token previo.
+
 Previews de VaultHomeList (2026-12-03): con/sin datos, EN claro/ES oscuro, junto al composable.
 Fixtures sintéticos deterministas de item normal, borrador y conflicto; sin ViewModel ni servicios.
 
@@ -219,15 +224,18 @@ Se añade prueba instrumentada con 30 items, offset no nulo, retorno desde edito
 casos de banner presente/ausente. La prueba está añadida, pendiente de ejecución solicitada por el
 agente padre.
 
-Paso 5: `SafeCubeMiniBanner` aporta feedback compacto reutilizable en `core:ui`, con mensaje
-localizado aportado por el caller, variante e icono opcionales, anuncio polite configurable y cierre
-canónico opcional de 48dp. La variante Error usa roles `error/onError` para fondo, texto, iconos y
-cierre también con color dinámico; las demás reutilizan el mapeo de paletas existente. El componente
-no decide visibilidad ni se conecta a Home/ViewModels. Previews privadas EN claro/ES oscuro cubren
-Error, Warning, Offline y texto largo al 200%; recursos de preview mantienen paridad EN/ES.
-`SafeCubeMiniBannerTest` cubre callback/ausencia del cierre, localización, unidad de lectura, escala
-200%, no solapamiento y contraste de texto/cierre. Añadido para validación del agente padre; no se
-ejecutaron builds ni tests por instrucción.
+Paso 5: `SafeCubeBanner(type = Mini)` conserva feedback compacto en `core:ui` bajo el dispatcher
+público común; el renderer es interno y vive en `SafeCubeMiniBanner.kt`. Variante, icono,
+cierre localizado de 48dp, `announceState` y `liveRegionMode` se comparten con Standard. Error usa
+roles `error/onError`; el resto reutiliza la paleta estándar. Acciones contextuales no aplican a Mini
+y se rechazan explícitamente. Las previews EN claro/ES oscuro permanecen junto a cada componente.
+`SafeCubeMiniBannerTest` cubre dispatch, cierre, localización, unidad de lectura, escala 200%, no
+solapamiento y contraste; `DesignSystemContractTest` cubre el guard de acciones. **Refactor follow-up**:
+`SafeCubeFeedback.kt` se dividió en `SafeCubeBanner.kt`, `SafeCubeBannerDefaults.kt`,
+`SafeCubeConfirmationDialog.kt`, `SafeCubeProgress.kt`, `SafeCubeEmptyState.kt` y
+`SafeCubeErrorStates.kt`; no cambian estilos estándar, comportamiento de diálogo, acciones ni estados.
+Los tests fueron migrados; compilación, instrumentación y `ciVerify` quedan pendientes de validación
+por el agente padre, según solicitud.
 ### Vault access SCDK-M142 — 2026-11-23
 
 Long-notice follow-up (2026-11-24): `ComposeDesignSystemFeedbackTest` matches HTML-rendered

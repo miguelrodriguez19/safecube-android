@@ -11,7 +11,6 @@ import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
@@ -37,7 +36,8 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.miguelrodriguez19.safecube.core.ui.R as CoreUiR
 import com.miguelrodriguez19.safecube.core.ui.component.feedback.SafeCubeBannerVariant
-import com.miguelrodriguez19.safecube.core.ui.component.feedback.SafeCubeMiniBanner
+import com.miguelrodriguez19.safecube.core.ui.component.feedback.banner.SafeCubeBanner
+import com.miguelrodriguez19.safecube.core.ui.component.feedback.SafeCubeBannerType
 import com.miguelrodriguez19.safecube.core.ui.theme.AppearanceMode
 import com.miguelrodriguez19.safecube.core.ui.theme.AppearanceSettings
 import com.miguelrodriguez19.safecube.core.ui.theme.SafeCubeTheme
@@ -54,13 +54,30 @@ class SafeCubeMiniBannerTest {
     val composeRule = createComposeRule()
 
     @Test
+    fun miniTypeDispatchesToCompactRenderer() {
+        val message = "Compact synthetic feedback"
+        setMiniBannerContent(localeTag = "en") {
+            SafeCubeBanner(
+                message = message,
+                variant = SafeCubeBannerVariant.Error,
+                type = SafeCubeBannerType.Mini,
+            )
+        }
+
+        composeRule.onNodeWithText(message).assertIsDisplayed()
+        composeRule.onNodeWithText("Error").assertDoesNotExist()
+    }
+
+    @Test
     fun dismissActionIsLocalizedAccessibleAndInvokesCallbackOnce() {
         var dismissCount = 0
         val closeLabel = localizedContext("es").getString(CoreUiR.string.design_system_dismiss_notice)
 
         setMiniBannerContent(localeTag = "es") {
-            SafeCubeMiniBanner(
+            SafeCubeBanner(
                 message = "No se pudo completar un cambio local.",
+                variant = SafeCubeBannerVariant.Error,
+                type = SafeCubeBannerType.Mini,
                 onDismiss = { dismissCount++ },
             )
         }
@@ -79,7 +96,11 @@ class SafeCubeMiniBannerTest {
     fun dismissActionIsOmittedWithoutCallback() {
         val closeLabel = localizedContext("en").getString(CoreUiR.string.design_system_dismiss_notice)
         setMiniBannerContent(localeTag = "en") {
-            SafeCubeMiniBanner(message = "A local change could not be completed.")
+            SafeCubeBanner(
+                message = "A local change could not be completed.",
+                variant = SafeCubeBannerVariant.Error,
+                type = SafeCubeBannerType.Mini,
+            )
         }
 
         composeRule.onNodeWithContentDescription(closeLabel).assertDoesNotExist()
@@ -108,7 +129,12 @@ class SafeCubeMiniBannerTest {
             ) {
                 expectedContainer = MaterialTheme.colorScheme.error
                 expectedContent = MaterialTheme.colorScheme.onError
-                SafeCubeMiniBanner(message = message, onDismiss = {})
+                SafeCubeBanner(
+                    message = message,
+                    variant = SafeCubeBannerVariant.Error,
+                    type = SafeCubeBannerType.Mini,
+                    onDismiss = {},
+                )
             }
 
             val layouts = mutableListOf<androidx.compose.ui.text.TextLayoutResult>()
@@ -142,7 +168,12 @@ class SafeCubeMiniBannerTest {
 
         setMiniBannerContent(localeTag = "en", fontScale = 2f) {
             androidx.compose.foundation.layout.Box(modifier = androidx.compose.ui.Modifier.width(240.dp)) {
-                SafeCubeMiniBanner(message = message, onDismiss = {})
+                SafeCubeBanner(
+                    message = message,
+                    variant = SafeCubeBannerVariant.Error,
+                    type = SafeCubeBannerType.Mini,
+                    onDismiss = {},
+                )
             }
         }
 
@@ -164,7 +195,12 @@ class SafeCubeMiniBannerTest {
         val message = "A local change could not be completed."
         val announceState = mutableStateOf(true)
         setMiniBannerContent(localeTag = "en") {
-            SafeCubeMiniBanner(message = message, announceState = announceState.value)
+                SafeCubeBanner(
+                    message = message,
+                    variant = SafeCubeBannerVariant.Error,
+                    type = SafeCubeBannerType.Mini,
+                    announceState = announceState.value,
+                )
         }
 
         composeRule.onNodeWithText(message)

@@ -23,7 +23,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import com.miguelrodriguez19.safecube.R
-import com.miguelrodriguez19.safecube.core.ui.component.feedback.SafeCubeBanner
+import com.miguelrodriguez19.safecube.core.ui.component.feedback.banner.SafeCubeBanner
 import com.miguelrodriguez19.safecube.core.ui.component.feedback.SafeCubeBannerVariant
 import com.miguelrodriguez19.safecube.core.ui.component.navigation.SafeCubeBottomNavigation
 import com.miguelrodriguez19.safecube.core.ui.component.action.SafeCubeButton

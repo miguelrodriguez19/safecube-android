@@ -3,7 +3,7 @@ package com.miguelrodriguez19.safecube.feature.auth.presentation.component
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import com.miguelrodriguez19.safecube.core.ui.component.feedback.SafeCubeBanner
+import com.miguelrodriguez19.safecube.core.ui.component.feedback.banner.SafeCubeBanner
 import com.miguelrodriguez19.safecube.core.ui.component.feedback.SafeCubeBannerVariant
 import com.miguelrodriguez19.safecube.core.ui.component.feedback.SafeCubeRetryableError
 import com.miguelrodriguez19.safecube.core.ui.component.feedback.SafeCubeTerminalError

@@ -1,4 +1,4 @@
-package com.miguelrodriguez19.safecube.core.ui.component.feedback
+package com.miguelrodriguez19.safecube.core.ui.component.feedback.banner
 
 import android.content.res.Configuration
 import androidx.compose.foundation.background
@@ -18,55 +18,51 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.Density
 import com.miguelrodriguez19.safecube.core.ui.R
 import com.miguelrodriguez19.safecube.core.ui.component.action.SafeCubeIconButton
+import com.miguelrodriguez19.safecube.core.ui.component.feedback.SafeCubeBannerType
+import com.miguelrodriguez19.safecube.core.ui.component.feedback.SafeCubeBannerVariant
+import com.miguelrodriguez19.safecube.core.ui.component.feedback.icon
+import com.miguelrodriguez19.safecube.core.ui.component.feedback.miniPalette
 import com.miguelrodriguez19.safecube.core.ui.theme.SafeCubeIcons
 import com.miguelrodriguez19.safecube.core.ui.theme.SafeCubeIconSize
 import com.miguelrodriguez19.safecube.core.ui.theme.SafeCubeShape
 import com.miguelrodriguez19.safecube.core.ui.theme.SafeCubeSpacing
 import com.miguelrodriguez19.safecube.core.ui.theme.SafeCubeTheme
 
-/**
- * Compact feedback row. The caller owns its visibility and supplies already localized [message].
- * The message is exposed as one reading unit; the optional close action remains independently
- * accessible.
- */
+/** Internal renderer selected by [SafeCubeBanner] with type Mini. */
 @Composable
-fun SafeCubeMiniBanner(
+internal fun SafeCubeMiniBanner(
     message: String,
-    modifier: Modifier = Modifier,
-    variant: SafeCubeBannerVariant = SafeCubeBannerVariant.Error,
-    onDismiss: (() -> Unit)? = null,
-    icon: ImageVector? = null,
-    announceState: Boolean = true,
+    modifier: Modifier,
+    variant: SafeCubeBannerVariant,
+    onDismiss: (() -> Unit)?,
+    dismissLabel: String,
+    icon: ImageVector?,
+    announceState: Boolean,
+    liveRegionMode: LiveRegionMode?,
 ) {
     require(message.isNotBlank()) { "message must not be blank" }
-
     val palette = variant.miniPalette()
     val defaultIcon = if (variant == SafeCubeBannerVariant.Error) {
         SafeCubeIcons.Warning
     } else {
         variant.icon()
     }
-    val dismissLabel = if (onDismiss != null) {
-        stringResource(R.string.design_system_dismiss_notice)
-    } else {
-        null
-    }
-
     CompositionLocalProvider(LocalContentColor provides palette.content) {
         Row(
             modifier = modifier
                 .fillMaxWidth()
                 .background(color = palette.container, shape = SafeCubeShape.Medium)
                 .semantics(mergeDescendants = true) {
-                    if (announceState) liveRegion = LiveRegionMode.Polite
+                    if (announceState && liveRegionMode != null) liveRegion = liveRegionMode
                 }
                 .padding(SafeCubeSpacing.Small),
             horizontalArrangement = Arrangement.spacedBy(SafeCubeSpacing.Small),
@@ -84,7 +80,7 @@ fun SafeCubeMiniBanner(
                 style = MaterialTheme.typography.bodySmall,
                 color = palette.content,
             )
-            if (onDismiss != null && dismissLabel != null) {
+            if (onDismiss != null) {
                 SafeCubeIconButton(
                     imageVector = SafeCubeIcons.Close,
                     contentDescription = dismissLabel,
@@ -96,25 +92,15 @@ fun SafeCubeMiniBanner(
     }
 }
 
-@Composable
-private fun SafeCubeBannerVariant.miniPalette(): SafeCubeFeedbackPalette =
-    if (this == SafeCubeBannerVariant.Error) {
-        val colors = MaterialTheme.colorScheme
-        SafeCubeFeedbackPalette(
-            container = colors.error,
-            content = colors.onError,
-        )
-    } else {
-        palette()
-    }
-
 @Preview(name = "Mini banner · Error · EN light", locale = "en", uiMode = Configuration.UI_MODE_NIGHT_NO)
 @Preview(name = "Mini banner · Error · ES dark", locale = "es", uiMode = Configuration.UI_MODE_NIGHT_YES)
 @Composable
 private fun SafeCubeMiniBannerErrorPreview() {
     SafeCubeTheme {
-        SafeCubeMiniBanner(
+        SafeCubeBanner(
             message = stringResource(R.string.design_system_mini_banner_preview_error),
+            variant = SafeCubeBannerVariant.Error,
+            type = SafeCubeBannerType.Mini,
             onDismiss = {},
         )
     }
@@ -130,37 +116,36 @@ private fun SafeCubeMiniBannerVariantsPreview() {
                 modifier = Modifier.padding(SafeCubeSpacing.Medium),
                 verticalArrangement = Arrangement.spacedBy(SafeCubeSpacing.Small),
             ) {
-                SafeCubeMiniBanner(
+                SafeCubeBanner(
                     message = stringResource(R.string.design_system_mini_banner_preview_warning),
                     variant = SafeCubeBannerVariant.Warning,
+                    type = SafeCubeBannerType.Mini,
                     onDismiss = {},
                 )
-                SafeCubeMiniBanner(
+                SafeCubeBanner(
                     message = stringResource(R.string.design_system_mini_banner_preview_offline),
                     variant = SafeCubeBannerVariant.Offline,
+                    type = SafeCubeBannerType.Mini,
                 )
             }
         }
     }
 }
 
-@Preview(
-    name = "Mini banner · Long · ES dark · 200%",
-    locale = "es",
-    uiMode = Configuration.UI_MODE_NIGHT_YES,
-    widthDp = 320,
-)
+@Preview(name = "Mini banner · Long · ES dark · 200%", locale = "es", uiMode = Configuration.UI_MODE_NIGHT_YES, widthDp = 320)
 @Composable
 private fun SafeCubeMiniBannerLongPreview() {
     SafeCubeTheme {
-        val density = androidx.compose.ui.platform.LocalDensity.current
+        val density = LocalDensity.current
         val longMessage = stringResource(R.string.design_system_mini_banner_preview_long)
-        androidx.compose.runtime.CompositionLocalProvider(
-            androidx.compose.ui.platform.LocalDensity provides
-                androidx.compose.ui.unit.Density(density.density, 2f),
+        CompositionLocalProvider(
+            LocalDensity provides
+                    Density(density.density, 2f),
         ) {
-            SafeCubeMiniBanner(
+            SafeCubeBanner(
                 message = longMessage,
+                variant = SafeCubeBannerVariant.Error,
+                type = SafeCubeBannerType.Mini,
                 onDismiss = {},
             )
         }

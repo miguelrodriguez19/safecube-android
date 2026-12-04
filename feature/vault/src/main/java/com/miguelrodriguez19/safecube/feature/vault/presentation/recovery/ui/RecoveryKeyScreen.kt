@@ -35,7 +35,7 @@ import androidx.compose.ui.text.fromHtml
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.miguelrodriguez19.safecube.core.ui.R as UiR
-import com.miguelrodriguez19.safecube.core.ui.component.feedback.SafeCubeBanner
+import com.miguelrodriguez19.safecube.core.ui.component.feedback.banner.SafeCubeBanner
 import com.miguelrodriguez19.safecube.core.ui.component.feedback.SafeCubeBannerVariant
 import com.miguelrodriguez19.safecube.core.ui.component.action.SafeCubeButton
 import com.miguelrodriguez19.safecube.core.ui.component.feedback.SafeCubeConfirmationDialog

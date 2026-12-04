@@ -7,6 +7,10 @@ Task: `SCDK-M139`. Normative sources: [SPEC-UI-V1](../specs/features/ui-brand-mo
 
 ## Ownership and composition
 
+The common banner entry lives in `component.feedback.banner.SafeCubeBanner`; Standard and
+Mini renderers are separate internal implementations. ConfirmationDialog, Progress, EmptyState
+and ErrorStates each have their own files in `component.feedback`, with colocated previews.
+
 Secret text field, button/icon button, floating action button and recovery-key components
 also provide private colocated EN-light/ES-dark development previews. Values are synthetic;
 recovery stays hidden by default. These previews do not add golden references.
@@ -49,8 +53,8 @@ No component defines a feature-specific palette or domain state machine.
 | `SafeCubeScaffold` (M140/M143) | Top/bottom bars, snackbar, optional floating action and content slots | Single-owner safe insets and 16dp content margins; FAB sits above navigation; state and navigation remain with callers |
 | `SafeCubeSnackbar`, `SafeCubeSnackbarHost` (M143) | Standard message/action/dismiss or custom content; configurable alignment/width | `textAlign` defaults to `Center`; supports `Left`/`Right`. `widthMode` defaults to `Content` (600dp cap); `Screen` fills available parent width. Both retain 12dp outer gutters. Host centers the surface; canonical action/close controls wrap when needed. Material queue, announcements and accessible timeout retained; error emphasis stays legible on the inverse surface. Callers own content/results |
 | `SafeCubeCard`, `SafeCubeItemRow` | Static or actionable; enabled/disabled; interaction feedback; optional row status | Static content has no click action; actionable content has 48dp target; row status is textual and announced |
-| `SafeCubeBanner` | Info, warning, error, offline, draft, conflict, success; optional enabled/loading action and optional close | Localized label and message form one reading unit, without a duplicate state description. Polite live region and independently accessible action/upper-right close. Close has a localized label and 48dp target. Static content uses `announceState = false` to disable live announcements |
-| `SafeCubeMiniBanner` (M143 step 5) | Compact single-row feedback for any banner variant; optional caller-owned dismissal and optional icon override | Localized message is one polite live-region reading unit by default; icon is decorative; optional close action has the localized dismiss label and 48dp target. Error uses the theme `error/onError` roles, including dynamic color; other variants reuse the banner palette mapping. Caller owns visibility and error classification |
+| `SafeCubeBanner(type = Standard)` | Info, warning, error, offline, draft, conflict, success; optional enabled/loading action, close and icon override | Localized label and message form one reading unit. Polite live region and independently accessible contextual action/close. Close has a localized label and 48dp target. Static content uses `announceState = false` to disable live announcements |
+| `SafeCubeBanner(type = Mini)` | Compact single-row feedback for any banner variant; optional caller-owned dismissal and icon override | Localized message is one live-region reading unit by default; icon is decorative; close has the localized dismiss label and 48dp target. Error uses theme `error/onError`; other variants reuse the standard palette. Contextual action parameters must remain null and are rejected if supplied |
 | `SafeCubeConfirmationDialog` | Normal/destructive, confirming/loading; optional acknowledgement-only action | Heading, confirm/dismiss callbacks; loading blocks duplicate confirmation and dismissal. System dismissal may be handled separately from the explicit dismiss button; existing defaults are retained |
 | `SafeCubeProgress` | Indeterminate or explicitly determined | Message and progress semantics |
 | `SafeCubeEmptyState` | Empty, optional action | Heading, explanation and optional named action |
@@ -60,9 +64,12 @@ No component defines a feature-specific palette or domain state machine.
 Snackbar development previews are colocated in `SafeCubeSnackbar.kt`: standalone EN light/ES
 dark and an EN/ES matrix of Left/Center/Right × Content/Screen. They are independent of the
 catalog's selected golden families below and do not add reference images automatically.
-`SafeCubeMiniBanner.kt` also keeps private EN-light/ES-dark previews for Error, Warning, Offline
-and a long Spanish message at 200% font scale. Preview copy has matching core UI resources; these
-previews do not add golden references automatically.
+Feedback components are split into cohesive files. `SafeCubeBanner.kt` owns the public Standard/Mini
+dispatcher and Standard rendering; `SafeCubeMiniBanner.kt` owns the internal compact renderer
+and private EN-light/ES-dark previews for Error, Warning, Offline and a long Spanish message at 200%
+font scale. Confirmation dialog, progress, empty state and retry/terminal errors keep their previews
+beside their component. Preview copy has matching core UI resources where applicable; previews do
+not add golden references automatically.
 
 Error is `N/A` for navigation and action-only buttons: validation belongs to the associated field
 or feedback surface. Press/focus are `N/A` for static cards, banners without actions, progress and

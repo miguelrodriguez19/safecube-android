@@ -1,6 +1,8 @@
 package com.miguelrodriguez19.safecube.core.ui.component
 
 import java.io.File
+import com.miguelrodriguez19.safecube.core.ui.component.feedback.SafeCubeBannerType
+import com.miguelrodriguez19.safecube.core.ui.component.feedback.requireBannerTypeAction
 import javax.xml.parsers.DocumentBuilderFactory
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -56,6 +58,31 @@ class DesignSystemContractTest {
         }
         val buildFile = module.resolve("build.gradle.kts").readText()
         assertFalse("core:ui must not depend on app or features", Regex(":(app|feature:)").containsMatchIn(buildFile))
+    }
+
+    @Test
+    fun `mini banner rejects contextual action while standard keeps paired action contract`() {
+        requireBannerTypeAction(SafeCubeBannerType.Mini, actionLabel = null, onAction = null)
+        requireBannerTypeAction(SafeCubeBannerType.Standard, actionLabel = "Retry", onAction = {})
+
+        val miniPairedAction = runCatching {
+            requireBannerTypeAction(SafeCubeBannerType.Mini, actionLabel = "Retry", onAction = {})
+        }
+
+        val labelOnly = runCatching {
+            requireBannerTypeAction(SafeCubeBannerType.Mini, actionLabel = "Retry", onAction = null)
+        }
+        val callbackOnly = runCatching {
+            requireBannerTypeAction(SafeCubeBannerType.Mini, actionLabel = null, onAction = {})
+        }
+        val standardUnpaired = runCatching {
+            requireBannerTypeAction(SafeCubeBannerType.Standard, actionLabel = "Retry", onAction = null)
+        }
+
+        assertTrue(labelOnly.isFailure)
+        assertTrue(miniPairedAction.isFailure)
+        assertTrue(callbackOnly.isFailure)
+        assertTrue(standardUnpaired.isFailure)
     }
 
     private fun strings(directory: File): Map<String, String> {

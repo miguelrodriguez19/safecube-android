@@ -1,5 +1,5 @@
 # Package Structure
-Updated: 03-12-2026 04:44:16
+Updated: 04-12-2026 11:48:17
 
 ```
 safecube-android/
@@ -754,8 +754,15 @@ safecube-android/
 │   │   │   │   │   │   │   ├── SafeCubeButton.kt
 │   │   │   │   │   │   │   └── SafeCubeFloatingActionButton.kt
 │   │   │   │   │   │   ├── feedback/
-│   │   │   │   │   │   │   ├── SafeCubeFeedback.kt
-│   │   │   │   │   │   │   ├── SafeCubeMiniBanner.kt
+│   │   │   │   │   │   │   ├── banner/
+│   │   │   │   │   │   │   │   ├── SafeCubeBanner.kt
+│   │   │   │   │   │   │   │   ├── SafeCubeMiniBanner.kt
+│   │   │   │   │   │   │   │   └── SafeCubeStandardBanner.kt
+│   │   │   │   │   │   │   ├── SafeCubeBannerDefaults.kt
+│   │   │   │   │   │   │   ├── SafeCubeConfirmationDialog.kt
+│   │   │   │   │   │   │   ├── SafeCubeEmptyState.kt
+│   │   │   │   │   │   │   ├── SafeCubeErrorStates.kt
+│   │   │   │   │   │   │   ├── SafeCubeProgress.kt
 │   │   │   │   │   │   │   └── SafeCubeSnackbar.kt
 │   │   │   │   │   │   ├── input/
 │   │   │   │   │   │   │   ├── SafeCubeSearchBar.kt
