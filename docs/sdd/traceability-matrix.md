@@ -158,6 +158,11 @@ de mostrar el aviso. La corrección del banner queda en el diff posterior al com
 
 #### Refinamiento de tarjetas — SCDK-M143 — 2026-12-02
 
+Error actions (2026-12-04): opción 2 aprobada por el owner, nueva variante ErrorOutlined
+en SafeCubeButton y adopción en SafeCubeErrorStates. Fondo error, acción transparente con
+borde/texto/loading onError; conserva callbacks/disabled/loading y TouchTarget=38dp del owner.
+Previews EN claro/ES oscuro junto al botón; tests de contraste y callbacks específicos.
+
 Refactor feedback (2026-12-03): componentes separados y entrada común SafeCubeBanner con
 SafeCubeBannerType.Standard/Mini. Compilación final PASS; instrumentación API30 20/21 PASS,
 fallo de cierre 38dp frente a 48dp del contrato por TouchTarget actual. CI también detecta

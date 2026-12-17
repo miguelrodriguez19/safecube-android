@@ -7,6 +7,13 @@ Task: `SCDK-M139`. Normative sources: [SPEC-UI-V1](../specs/features/ui-brand-mo
 
 ## Ownership and composition
 
+`SafeCubeButtonVariant.ErrorOutlined` is the owner-selected action style for error surfaces:
+transparent container, onError outline/text and onError progress indicator. Disabled controls
+retain the error-surface hue with reduced opacity; loading stays legible while blocking duplicate
+callbacks. Retryable and terminal error states use error/onError surfaces and this variant.
+It is a contextual action style, not a destructive action. Colocated EN-light/ES-dark previews
+cover enabled/loading/disabled on the correct error background. Other button variants are unchanged.
+
 The common banner entry lives in `component.feedback.banner.SafeCubeBanner`; Standard and
 Mini renderers are separate internal implementations. ConfirmationDialog, Progress, EmptyState
 and ErrorStates each have their own files in `component.feedback`, with colocated previews.

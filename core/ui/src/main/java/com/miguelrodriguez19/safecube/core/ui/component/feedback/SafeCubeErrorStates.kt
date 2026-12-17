@@ -47,10 +47,12 @@ fun SafeCubeRetryableError(
         SafeCubeButton(
             text = retryLabel,
             onClick = onRetry,
-            variant = SafeCubeButtonVariant.Primary,
+            variant = SafeCubeButtonVariant.ErrorOutlined,
             enabled = !retrying,
             loading = retrying,
-            modifier = Modifier.align(Alignment.End).heightIn(min = SafeCubeSpacing.TouchTarget),
+            modifier = Modifier
+                .align(Alignment.End)
+                .heightIn(min = SafeCubeSpacing.TouchTarget),
         )
     }
 }
@@ -69,8 +71,10 @@ fun SafeCubeTerminalError(
             SafeCubeButton(
                 text = actionLabel,
                 onClick = onAction,
-                variant = SafeCubeButtonVariant.Primary,
-                modifier = Modifier.align(Alignment.End).heightIn(min = SafeCubeSpacing.TouchTarget),
+                variant = SafeCubeButtonVariant.ErrorOutlined,
+                modifier = Modifier
+                    .align(Alignment.End)
+                    .heightIn(min = SafeCubeSpacing.TouchTarget),
             )
         }
     }
@@ -84,18 +88,21 @@ private fun SafeCubeStateSurface(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val stateLabel = stringResource(SafeCubeBannerVariant.Error.labelRes())
-    val palette = SafeCubeBannerVariant.Error.palette()
     Surface(
-        modifier = modifier.fillMaxWidth().semantics(mergeDescendants = true) {
-            liveRegion = LiveRegionMode.Polite
-        },
-        color = palette.container,
-        contentColor = palette.content,
+        modifier = modifier
+            .fillMaxWidth()
+            .semantics(mergeDescendants = true) {
+                liveRegion = LiveRegionMode.Polite
+            },
+        color = MaterialTheme.colorScheme.error,
+        contentColor = MaterialTheme.colorScheme.onError,
         shape = SafeCubeShape.Medium,
         tonalElevation = SafeCubeElevation.Level1,
     ) {
         Column(
-            modifier = Modifier.fillMaxWidth().padding(SafeCubeSpacing.Large),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(SafeCubeSpacing.Large),
             verticalArrangement = Arrangement.spacedBy(SafeCubeSpacing.Small),
         ) {
             Row(
@@ -109,8 +116,16 @@ private fun SafeCubeStateSurface(
                 )
                 Text(text = stateLabel, style = MaterialTheme.typography.labelLarge)
             }
-            Text(text = title, modifier = Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineSmall)
-            Text(text = message, style = MaterialTheme.typography.bodyMedium)
+            Text(
+                text = title,
+                modifier = Modifier.semantics { heading() },
+                style = MaterialTheme.typography.headlineSmall
+            )
+            Text(
+                modifier = Modifier.padding(bottom = SafeCubeSpacing.Small),
+                text = message,
+                style = MaterialTheme.typography.bodyMedium
+            )
             content()
         }
     }
@@ -122,7 +137,9 @@ private fun SafeCubeStateSurface(
 private fun SafeCubeErrorStatesPreview() {
     SafeCubeTheme {
         Column(
-            modifier = Modifier.padding(16.dp).verticalScroll(rememberScrollState()),
+            modifier = Modifier
+                .padding(16.dp)
+                .verticalScroll(rememberScrollState()),
             verticalArrangement = Arrangement.spacedBy(SafeCubeSpacing.Medium),
         ) {
             SafeCubeRetryableError(

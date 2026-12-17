@@ -1,5 +1,7 @@
 package com.miguelrodriguez19.safecube.core.ui.component.action
 
+import androidx.compose.ui.graphics.Color
+
 import android.content.res.Configuration
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
@@ -57,6 +59,7 @@ enum class SafeCubeButtonVariant {
     Secondary,
     Text,
     Destructive,
+    ErrorOutlined,
 }
 
 enum class SafeCubeIconButtonLoadingIndicator {
@@ -85,7 +88,15 @@ fun SafeCubeButton(
             }
         }
     val content: @Composable RowScope.() -> Unit = {
-        SafeCubeButtonContent(text = text, loading = loading)
+        SafeCubeButtonContent(
+            text = text,
+            loading = loading,
+            progressColor = if (variant == SafeCubeButtonVariant.ErrorOutlined) {
+                MaterialTheme.colorScheme.onError
+            } else {
+                MaterialTheme.colorScheme.primary
+            },
+        )
     }
 
     when (variant) {
@@ -119,6 +130,25 @@ fun SafeCubeButton(
             ),
             content = content,
         )
+
+        SafeCubeButtonVariant.ErrorOutlined -> {
+            val foreground = MaterialTheme.colorScheme.onError
+            val displayedForeground = if (enabled || loading) foreground else foreground.copy(alpha = 0.38f)
+            OutlinedButton(
+                onClick = { if (effectiveEnabled) onClick() },
+                modifier = buttonModifier,
+                enabled = effectiveEnabled,
+                interactionSource = interactionSource,
+                colors = ButtonDefaults.outlinedButtonColors(
+                    containerColor = Color.Transparent,
+                    contentColor = foreground,
+                    disabledContainerColor = Color.Transparent,
+                    disabledContentColor = displayedForeground,
+                ),
+                border = BorderStroke(1.dp, displayedForeground),
+                content = content,
+            )
+        }
 
         SafeCubeButtonVariant.Destructive -> Button(
             onClick = { if (effectiveEnabled) onClick() },
@@ -197,7 +227,7 @@ private fun SafeCubeButtonsPreview() {
                 modifier = Modifier.padding(SafeCubeSpacing.Medium),
                 verticalArrangement = Arrangement.spacedBy(SafeCubeSpacing.Small),
             ) {
-                SafeCubeButtonVariant.entries.forEach { variant ->
+                SafeCubeButtonVariant.entries.filter { it != SafeCubeButtonVariant.ErrorOutlined }.forEach { variant ->
                     SafeCubeButton(text = stringResource(R.string.vault_create_action), onClick = {}, variant = variant)
                 }
                 SafeCubeButton(text = stringResource(R.string.vault_create_action), onClick = {}, loading = true)
@@ -249,6 +279,7 @@ private fun rememberLoadingIconRotation(loading: Boolean): Animatable<Float, and
 private fun SafeCubeButtonContent(
     text: String,
     loading: Boolean,
+    progressColor: Color,
 ) {
     Box(
         modifier = Modifier.defaultMinSize(minHeight = SafeCubeSpacing.TouchTarget),
@@ -261,9 +292,34 @@ private fun SafeCubeButtonContent(
             Text(text = text)
             if (loading) {
                 CircularProgressIndicator(
+                    color = progressColor,
                     modifier = Modifier.size(SafeCubeIconSize.Medium),
                     strokeWidth = 2.dp,
                 )
+            }
+        }
+    }
+}
+
+@Preview(name = "Error outlined · EN light", locale = "en", uiMode = Configuration.UI_MODE_NIGHT_NO)
+@Preview(name = "Error outlined · ES dark", locale = "es", uiMode = Configuration.UI_MODE_NIGHT_YES)
+@Composable
+private fun SafeCubeErrorOutlinedButtonPreview() {
+    SafeCubeTheme {
+        Surface(color = MaterialTheme.colorScheme.error, contentColor = MaterialTheme.colorScheme.onError) {
+            Column(
+                modifier = Modifier.padding(SafeCubeSpacing.Large),
+                verticalArrangement = Arrangement.spacedBy(SafeCubeSpacing.Small),
+            ) {
+                listOf(true to false, true to true, false to false).forEach { (enabled, loading) ->
+                    SafeCubeButton(
+                        text = stringResource(R.string.design_system_feedback_retry),
+                        onClick = {},
+                        variant = SafeCubeButtonVariant.ErrorOutlined,
+                        enabled = enabled,
+                        loading = loading,
+                    )
+                }
             }
         }
     }
